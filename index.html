@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oppty TechHub - One Suite. Infinite Possibilities.</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* High Density Theme Design System */
+    :root {
+      --bg-primary: #F7FAFF;
+      --bg-secondary: #EEF4FF;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      
+      --accent-primary: #FF6B00;
+      --accent-secondary: #FF8533;
+      --accent-glow: rgba(255, 107, 0, 0.15);
+      
+      --text-dark: #071A45;
+      --text-medium: #0F2D6B;
+      --text-light: #5B6F9A;
+      --text-gray: #4A5568;
+      --white: #FFFFFF;
+      
+      --font-sans: 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', var(--font-sans);
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --transition-smooth: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-premium: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-premium: 0 4px 12px rgba(7, 26, 69, 0.03);
+      --shadow-hover: 0 12px 24px rgba(7, 26, 69, 0.1);
+      --border-glass: 1px solid rgba(238, 244, 255, 0.8);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Background visual effects */
+    .bg-mesh-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+      pointer-events: none;
+    }
+
+    .bg-mesh-container::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 70% 30%, #e0eaff 0%, transparent 40%), 
+        radial-gradient(circle at 30% 70%, #fff0e6 0%, transparent 40%);
+      z-index: -2;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#d1dcf5 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.4;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Animated blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .blob-orange {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #FF6B00 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: blobFloat1 12s ease-in-out infinite alternate;
+    }
+    .blob-blue {
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, #3B82F6 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      animation: blobFloat2 15s ease-in-out infinite alternate;
+    }
+    .blob-purple {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+      top: 40%; left: 40%;
+      animation: blobFloat3 18s ease-in-out infinite alternate;
+    }
+    @keyframes blobFloat1 { from { transform: translate(0,0) scale(1); } to { transform: translate(40px, 60px) scale(1.1); } }
+    @keyframes blobFloat2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-30px, -50px) scale(1.08); } }
+    @keyframes blobFloat3 { from { transform: translate(0,0) scale(1); } to { transform: translate(50px, -40px) scale(0.95); } }
+
+    /* Floating Glassmorphism Navbar */
+    .navbar-wrapper {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 980px;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      transition: var(--transition-premium);
+    }
+
+    .navbar {
+      width: 100%;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: 0 10px 30px -10px rgba(7, 26, 69, 0.1);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0 20px;
+      box-shadow: 0 12px 32px -10px rgba(7, 26, 69, 0.15);
+    }
+
+    .logo-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      height: 32px;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+      padding: 6px 4px;
+    }
+
+    .nav-link:hover, .nav-item.active .nav-link {
+      opacity: 1;
+      color: var(--accent-primary);
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--accent-primary);
+    }
+
+    .cta-button {
+      background: var(--text-dark);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 15px rgba(7, 26, 69, 0.2);
+      transition: var(--transition-smooth);
+    }
+
+    .cta-button:hover {
+      background: var(--accent-primary);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
+    }
+
+    /* Hero Layout */
+    .hero-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .hero {
+      display: flex;
+      height: 100vh;
+      min-height: 800px;
+      padding-top: 100px;
+      padding-bottom: 24px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+    }
+
+    /* BRAND STORY PANEL */
+    .brand-story {
+      width: 42%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 16px;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideInLeft {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .label-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-label {
+      color: var(--accent-primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .label-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-primary);
+      animation: pulseDot 2s infinite alternate;
+    }
+
+    @keyframes pulseDot {
+      from { opacity: 0.5; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+
+    .brand-story h1 {
+      font-size: 48px;
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -1.5px;
+      color: var(--text-dark);
+    }
+
+    .brand-story h1 .highlight {
+      color: var(--accent-primary);
+    }
+
+    .brand-subheading {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-gray);
+      margin-bottom: 32px;
+      max-width: 440px;
+    }
+
+    .brand-blocks-list {
+      border-left: 2px solid var(--accent-primary);
+      padding-left: 20px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .essence-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .essence-icon {
+      display: none;
+    }
+
+    .essence-body h4 {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .essence-body p {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    .promise-highlight {
+      font-weight: 700;
+    }
+
+    .promise-word {
+      display: inline;
+    }
+
+    .button-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .button-actions .cta-button {
+      background: var(--accent-primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      box-shadow: 0 4px 15px rgba(255, 107, 0, 0.2);
+      transition: var(--transition-smooth);
+    }
+
+    .button-actions .cta-button:hover {
+      background: var(--accent-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #E2E8F0;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-dark);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      border-color: #CBD5E1;
+      background-color: var(--bg-secondary);
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT PANEL: ECOSYSTEM GRID */
+    .product-ecosystem {
+      width: 55%;
+      height: calc(100vh - 120px);
+      min-height: 656px;
+      display: flex;
+      align-items: center;
+      padding-left: 12px;
+    }
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Premium Card */
+    .premium-card {
+      background: white;
+      border: 1px solid #EEF4FF;
+      border-radius: 16px;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      position: relative;
+      box-shadow: var(--shadow-premium);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: cardFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .premium-card:nth-child(1) { animation-delay: 0.05s; }
+    .premium-card:nth-child(2) { animation-delay: 0.1s; }
+    .premium-card:nth-child(3) { animation-delay: 0.15s; }
+    .premium-card:nth-child(4) { animation-delay: 0.2s; }
+    .premium-card:nth-child(5) { animation-delay: 0.25s; }
+    .premium-card:nth-child(6) { animation-delay: 0.3s; }
+    .premium-card:nth-child(7) { animation-delay: 0.35s; }
+    .premium-card:nth-child(8) { animation-delay: 0.4s; }
+
+    @keyframes cardFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    [data-category="Taskly"] .product-icon-wrapper { background: #3B82F6; }
+    [data-category="Chatly"] .product-icon-wrapper { background: #10B981; }
+    [data-category="Peoplely"] .product-icon-wrapper { background: #8B5CF6; }
+    [data-category="Cliently"] .product-icon-wrapper { background: #EF4444; }
+    [data-category="Meetly"] .product-icon-wrapper { background: #F59E0B; }
+    [data-category="Hirely"] .product-icon-wrapper { background: #06B6D4; }
+    [data-category="Learnly"] .product-icon-wrapper { background: #6366F1; }
+    [data-category="Supportly"] .product-icon-wrapper { background: #EC4899; }
+
+    .product-icon-wrapper {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white !important;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .product-icon-wrapper svg {
+      width: 14px;
+      height: 14px;
+      stroke: white !important;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-secondary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .premium-card:hover .product-icon-wrapper {
+      transform: scale(1.1);
+    }
+
+    .product-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .product-category {
+      font-size: 10px;
+      color: var(--text-gray);
+      font-weight: 500;
+    }
+
+    .dashboard-mask {
+      flex-grow: 1;
+      background: #f8fafc;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 6px 0;
+      border: 1px solid #f1f5f9;
+      position: relative;
+    }
+
+    .dashboard-track {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-screen {
+      height: 140px;
+      width: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .track-1 { animation: scrollVertical 22s linear infinite; }
+    .track-2 { animation: scrollVertical 25s linear infinite; }
+    .track-3 { animation: scrollVertical 28s linear infinite; }
+    .track-4 { animation: scrollVertical 23s linear infinite; }
+    .track-5 { animation: scrollVertical 26s linear infinite; }
+    .track-6 { animation: scrollVertical 21s linear infinite; }
+    .track-7 { animation: scrollVertical 29s linear infinite; }
+    .track-8 { animation: scrollVertical 24s linear infinite; }
+
+    @keyframes scrollVertical {
+      0%   { transform: translateY(0); }
+      20%  { transform: translateY(0); }
+      25%  { transform: translateY(-140px); }
+      45%  { transform: translateY(-140px); }
+      50%  { transform: translateY(-280px); }
+      70%  { transform: translateY(-280px); }
+      75%  { transform: translateY(-420px); }
+      95%  { transform: translateY(-420px); }
+      100% { transform: translateY(-560px); }
+    }
+
+    .premium-card:hover .dashboard-track {
+      animation-play-state: paused;
+    }
+
+    .product-bottom {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .benefit-dot {
+      display: none;
+    }
+
+    .benefit-text {
+      font-size: 10px;
+      color: var(--text-gray);
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .benefit-text::before {
+      content: '✓';
+      color: var(--accent-primary);
+      margin-right: 6px;
+      font-weight: 900;
+    }
+
+    .premium-card:hover .benefit-text {
+      color: var(--text-dark);
+    }
+
+    .brand-credits {
+      position: absolute;
+      bottom: 12px;
+      left: 40px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-gray);
+      opacity: 0.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .hero { gap: 20px; }
+    }
+
+    @media (max-width: 1023px) {
+      body { overflow-y: auto; }
+      .navbar-wrapper {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+      }
+      .navbar { padding: 0 16px; }
+      .nav-menu { display: none; }
+      .hero {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+        padding-top: 100px;
+        padding-bottom: 60px;
+        gap: 48px;
+        overflow: visible;
+      }
+      .brand-story {
+        width: 100%;
+        height: auto;
+        padding-right: 0;
+        justify-content: flex-start;
+      }
+      .product-ecosystem {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding-left: 0;
+      }
+      .ecosystem-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: 16px;
+      }
+      .premium-card { height: 320px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-container { padding: 0 16px; }
+      .brand-story h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+      }
+      .ecosystem-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .button-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-secondary, .button-actions .cta-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Animated Mesh & Tech Grid -->
+  <div class="bg-mesh-container">
+    <div class="blob blob-orange"></div>
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-purple"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Floating Glassmorphism Navbar -->
+  <div class="navbar-wrapper">
+    <nav class="navbar" id="navbar">
+      
+      <!-- Logo -->
+      <a href="#" class="logo-btn" id="logo">
+        <div class="logo-container">
+          <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none" />
+            <path d="M13.5 28.5 L7 35" stroke="#071A45" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M36 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M51 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M64 14.5 H72" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M79 14.5 L84 24.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <path d="M89 7 H98 V16" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <div style="width:1px;height:26px;background:rgba(15,45,107,0.15);margin:0 12px;"></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.15em;color:var(--text-dark);text-transform:uppercase;">TechHub</span>
+            <span style="font-family:var(--font-sans);font-size:7.5px;font-weight:600;letter-spacing:0.08em;color:var(--text-light);text-transform:uppercase;">Private Limited</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="nav-menu">
+        <li class="nav-item active"><a href="#" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Solutions</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Platforms</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Who We Are</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Leadership</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Careers</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Connect</a></li>
+      </ul>
+
+      <!-- CTA Button -->
+      <div>
+        <button class="cta-button" onclick="window.location.hash='#consultation'">Book Consultation</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <main class="hero-container">
+    <section class="hero" id="hero">
+      
+      <!-- LEFT: Brand Story -->
+      <div class="brand-story">
+        
+        <div class="label-container">
+          <div class="label-dot"></div>
+          <span class="badge-label">OPPTY SAAS ECOSYSTEM</span>
+        </div>
+
+        <h1>One Suite.<br><span class="highlight">Infinite Possibilities.</span></h1>
+        
+        <p class="brand-subheading">
+          A unified ecosystem of intelligent SaaS products designed to help organizations manage work, connect teams and grow businesses.
+        </p>
+
+        <div class="brand-blocks-list">
+          
+          <div class="essence-item" data-essence="work">
+            <div class="essence-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+              </svg>
+            </div>
+            <div class="essence-body">
+              <h4>Who We Are</h4>
+              <p>A technology-driven company building innovative SaaS solutions for the future.</p>
+            </div>
+          </div>
+
+          <div class="essence-item" data-essence="connect">
+            <div class="essence-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="essence-body">
+              <h4>What We Do</h4>
+              <p>We build products that simplify work, connect teams and accelerate business growth.</p>
+            </div>
+          </div>
+
+          <div class="essence-item" data-essence="grow">
+            <div class="essence-icon" style="color:var(--accent-primary);background:rgba(255,107,0,0.08);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.886H3.873l5.037 3.66L6.998 18.43 12 14.77l5.002 3.66-1.912-5.884 5.037-3.66h-6.215z" />
+              </svg>
+            </div>
+            <div class="essence-body">
+              <h4>Brand Promise</h4>
+              <p class="promise-highlight card-promise-text">
+                Manage <span class="promise-word work">Work.</span> 
+                Connect <span class="promise-word teams">Teams.</span> 
+                Grow <span class="promise-word grow">Businesses.</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="button-actions">
+          <a href="#" class="btn-secondary">Explore Platform</a>
+          <button class="cta-button" style="padding:14px 28px;" onclick="window.location.hash='#consultation'">Book Consultation</button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Product Ecosystem Wall -->
+      <div class="product-ecosystem">
+        <div class="ecosystem-grid">
+          
+          <!-- CARD 1: TASKLY -->
+          <article class="premium-card" data-category="Taskly">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><path d="m9 12 2 2 4-4" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Taskly</span>
+                <span class="product-category">Task Management</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-1">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=350&q=80" alt="Taskly 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=350&q=80" alt="Taskly 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=350&q=80" alt="Taskly 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=350&q=80" alt="Taskly 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=350&q=80" alt="Taskly repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Plan projects efficiently</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Track deadlines effortlessly</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 2: CHATLY -->
+          <article class="premium-card" data-category="Chatly">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Chatly</span>
+                <span class="product-category">Team Chat</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-2">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=350&q=80" alt="Chatly 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=350&q=80" alt="Chatly 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=350&q=80" alt="Chatly 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=350&q=80" alt="Chatly 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=350&q=80" alt="Chatly repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Real-time team communication</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Instant collaboration</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 3: PEOPLELY -->
+          <article class="premium-card" data-category="Peoplely">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Peoplely</span>
+                <span class="product-category">HRMS</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-3">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=350&q=80" alt="Peoplely 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=350&q=80" alt="Peoplely 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1554200876-56c2f25224fa?auto=format&fit=crop&w=350&q=80" alt="Peoplely 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=350&q=80" alt="Peoplely 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=350&q=80" alt="Peoplely repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">HR management</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Attendance and payroll</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 4: CLIENTLY -->
+          <article class="premium-card" data-category="Cliently">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v2L14 12v7l-4 3v-10L3 5z" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Cliently</span>
+                <span class="product-category">CRM</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-4">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=350&q=80" alt="Cliently 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=350&q=80" alt="Cliently 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=350&q=80" alt="Cliently 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=350&q=80" alt="Cliently 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=350&q=80" alt="Cliently repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Customer relationships</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Sales pipeline tracking</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 5: MEETLY -->
+          <article class="premium-card" data-category="Meetly">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z" /><rect x="2" y="6" width="14" height="12" rx="3" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Meetly</span>
+                <span class="product-category">Video Meetings</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-5">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=350&q=80" alt="Meetly 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1616587894289-86480e533129?auto=format&fit=crop&w=350&q=80" alt="Meetly 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=350&q=80" alt="Meetly 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=350&q=80" alt="Meetly 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=350&q=80" alt="Meetly repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">HD video conferencing</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Remote collaboration</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 6: HIRELY -->
+          <article class="premium-card" data-category="Hirely">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z" /><path d="m9 14 2 2 4-4" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Hirely</span>
+                <span class="product-category">Recruitment ATS</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-6">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=350&q=80" alt="Hirely 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=350&q=80" alt="Hirely 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=350&q=80" alt="Hirely 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=350&q=80" alt="Hirely 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=350&q=80" alt="Hirely repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Recruitment automation</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Candidate tracking</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 7: LEARNLY -->
+          <article class="premium-card" data-category="Learnly">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Learnly</span>
+                <span class="product-category">LMS</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-7">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=350&q=80" alt="Learnly 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=350&q=80" alt="Learnly 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=350&q=80" alt="Learnly 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=350&q=80" alt="Learnly 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=350&q=80" alt="Learnly repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Employee upskilling</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Learning management</span></div>
+            </div>
+          </article>
+
+          <!-- CARD 8: SUPPORTLY -->
+          <article class="premium-card" data-category="Supportly">
+            <div class="product-top">
+              <div class="product-icon-wrapper">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z" /><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" /></svg>
+              </div>
+              <div class="product-meta">
+                <span class="product-name">Supportly</span>
+                <span class="product-category">Helpdesk</span>
+              </div>
+            </div>
+            <div class="dashboard-mask">
+              <div class="dashboard-track track-8">
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=350&q=80" alt="Supportly 1" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1549923746-c502d488f3aa?auto=format&fit=crop&w=350&q=80" alt="Supportly 2" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1521791136368-1a46827d0515?auto=format&fit=crop&w=350&q=80" alt="Supportly 3" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=350&q=80" alt="Supportly 4" />
+                <img class="dashboard-screen" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=350&q=80" alt="Supportly repeat" />
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Helpdesk ticketing</span></div>
+              <div class="benefit-item"><span class="benefit-dot"></span><span class="benefit-text">Reliable customer support</span></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="brand-credits">
+    OPPTY TECHHUB PRIVATE LIMITED &copy; 2026. ALL RIGHTS RESERVED.
+  </footer>
+
+  <script>
+    // Oppty TechHub Interactive Dynamics
+
+    // Sticky Glassmorphism Navbar Shrink Scroll Effect
+    function initNavbarScroll() {
+      const navbar = document.getElementById('navbar');
+      if (!navbar) return;
+      const handleScroll = () => {
+        if (window.scrollY > 15) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      };
+      handleScroll();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
+    // Card Spotlight Glow - Tracks cursor positions
+    function initMouseSpotlights() {
+      const cards = document.querySelectorAll('.premium-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--mouse-x', `-100px`);
+          card.style.setProperty('--mouse-y', `-100px`);
+        });
+      });
+    }
+
+    // Active Navigation Link Toggle
+    function initActiveLinks() {
+      const navItems = document.querySelectorAll('.nav-item');
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (href === '#' || href.startsWith('#')) {
+            e.preventDefault();
+          }
+          navItems.forEach(item => item.classList.remove('active'));
+          link.parentElement.classList.add('active');
+        });
+      });
+    }
+
+    // Brand Story Hover Interaction
+    function initBrandStoryInteraction() {
+      const essenceItems = document.querySelectorAll('.essence-item');
+      const cards = document.querySelectorAll('.premium-card');
+
+      essenceItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+          const type = item.getAttribute('data-essence');
+          if (!type) return;
+
+          cards.forEach(card => {
+            const category = card.getAttribute('data-category').toLowerCase();
+            if (type === 'work' && (category.includes('task') || category.includes('crm') || category.includes('helpdesk') || category.includes('cliently') || category.includes('supportly'))) {
+              highlightCard(card);
+            } else if (type === 'connect' && (category.includes('chat') || category.includes('meeting') || category.includes('learning') || category.includes('chatly') || category.includes('meetly') || category.includes('learnly'))) {
+              highlightCard(card);
+            } else if (type === 'grow' && (category.includes('hrms') || category.includes('recruitment') || category.includes('peoplely') || category.includes('hirely'))) {
+              highlightCard(card);
+            } else {
+              tintCard(card);
+            }
+          });
+        });
+
+        item.addEventListener('mouseleave', () => {
+          cards.forEach(card => resetCard(card));
+        });
+      });
+
+      function highlightCard(card) {
+        card.style.transform = 'translateY(-6px) scale(1.03)';
+        card.style.borderColor = 'rgba(255, 107, 0, 0.5)';
+        card.style.boxShadow = '0 18px 40px rgba(255, 107, 0, 0.12)';
+      }
+      function tintCard(card) {
+        card.style.opacity = '0.4';
+        card.style.filter = 'blur(0.5px) grayscale(10%)';
+      }
+      function resetCard(card) {
+        card.style.transform = '';
+        card.style.borderColor = '';
+        card.style.boxShadow = '';
+        card.style.opacity = '';
+        card.style.filter = '';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initNavbarScroll();
+      initMouseSpotlights();
+      initActiveLinks();
+      initBrandStoryInteraction();
+    });
+  </script>
+</body>
+</html>
