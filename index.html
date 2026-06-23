@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oppty TechHub — One Suite. Infinite Possibilities.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ═══════════════════════════════════════════
+   OPPTY TECHHUB — HIGH DENSITY THEME
+═══════════════════════════════════════════ */
+        :root {
+            --bg-primary: #F7FAFF;
+            --bg-secondary: #EEF4FF;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --accent-primary: #FF6B00;
+            --accent-secondary: #FF8533;
+            --accent-glow: rgba(255, 107, 0, 0.15);
+            --text-dark: #071A45;
+            --text-medium: #0F2D6B;
+            --text-light: #5B6F9A;
+            --text-gray: #4A5568;
+            --white: #FFFFFF;
+            --blue-deep: #0C2280;
+            --blue: #1A3BC0;
+            --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            --font-display: 'Space Grotesk', var(--font-sans);
+            --font-mono: 'JetBrains Mono', monospace;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-sm: 0 4px 12px rgba(7, 26, 69, 0.03);
+            --shadow-md: 0 8px 24px rgba(7, 26, 69, 0.08);
+            --shadow-hover: 0 12px 24px rgba(7, 26, 69, 0.1);
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --gap: clamp(60px, 9vw, 120px);
+            --border-glass: 1px solid rgba(238, 244, 255, 0.8);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        ul {
+            list-style: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 3px
+        }
+
+        /* BG MESH */
+        .bg-mesh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+            background: var(--bg-primary);
+            pointer-events: none
+        }
+
+        .bg-mesh-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, #e0eaff 0%, transparent 40%), radial-gradient(circle at 30% 70%, #fff0e6 0%, transparent 40%);
+            z-index: -2
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#d1dcf5 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: .4;
+            z-index: -1;
+            pointer-events: none
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .25;
+            pointer-events: none
+        }
+
+        .blob-orange {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #FF6B00 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation: blobFloat1 12s ease-in-out infinite alternate
+        }
+
+        .blob-blue {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #3B82F6 0%, transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            animation: blobFloat2 15s ease-in-out infinite alternate
+        }
+
+        .blob-purple {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+            top: 40%;
+            left: 40%;
+            animation: blobFloat3 18s ease-in-out infinite alternate
+        }
+
+        @keyframes blobFloat1 {
+            from {
+                transform: translate(0, 0) scale(1)
+            }
+
+            to {
+                transform: translate(40px, 60px) scale(1.1)
+            }
+        }
+
+        @keyframes blobFloat2 {
+            from {
+                transform: translate(0, 0) scale(1)
+            }
+
+            to {
+                transform: translate(-30px, -50px) scale(1.08)
+            }
+        }
+
+        @keyframes blobFloat3 {
+            from {
+                transform: translate(0, 0) scale(1)
+            }
+
+            to {
+                transform: translate(50px, -40px) scale(.95)
+            }
+        }
+
+        /* NAVBAR */
+        .navbar-wrapper {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 48px);
+            max-width: 980px;
+            z-index: 1000;
+            display: flex;
+            justify-content: center
+        }
+
+        .navbar {
+            width: 100%;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            box-shadow: 0 10px 30px -10px rgba(7, 26, 69, 0.1);
+            transition: all .4s var(--ease)
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 12px 32px -10px rgba(7, 26, 69, 0.15)
+        }
+
+        .logo-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dark);
+            opacity: .7;
+            transition: opacity .2s, color .2s;
+            padding: 6px 4px
+        }
+
+        .nav-link:hover,
+        .nav-item.active .nav-link {
+            opacity: 1;
+            color: var(--accent-primary)
+        }
+
+        .nav-item {
+            position: relative
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-primary)
+        }
+
+        .cta-button {
+            background: var(--text-dark);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(7, 26, 69, 0.2);
+            transition: .2s var(--ease)
+        }
+
+        .cta-button:hover {
+            background: var(--accent-primary);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35)
+        }
+
+        /* UTILS */
+        .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(18px, 5vw, 64px)
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 16px
+        }
+
+        .eyebrow::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            flex-shrink: 0;
+            animation: pulseDot 2s infinite alternate
+        }
+
+        @keyframes pulseDot {
+            from {
+                opacity: .5;
+                transform: scale(.9)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.1)
+            }
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-dark);
+            letter-spacing: -1px
+        }
+
+        .section-title .accent {
+            color: var(--accent-primary)
+        }
+
+        .section-title .blue {
+            color: var(--blue)
+        }
+
+        .lead {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            max-width: 540px
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s var(--ease), transform .7s var(--ease)
+        }
+
+        .reveal.left {
+            transform: translateX(-30px)
+        }
+
+        .reveal.right {
+            transform: translateX(30px)
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translate(0)
+        }
+
+        /* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(18px, 5vw, 64px)
+        }
+
+        .hero {
+            display: flex;
+            min-height: 100vh;
+            height: auto;
+            padding-top: max(100px, 12vh);
+            padding-bottom: clamp(40px, 6vh, 80px);
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            position: relative
+        }
+
+        .brand-story {
+            width: 42%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft .8s var(--ease) forwards
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .label-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+
+        .badge-label {
+            color: var(--accent-primary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .label-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            animation: pulseDot 2s infinite alternate
+        }
+
+        .brand-story h1 {
+            font-family: var(--font-display);
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1.5px;
+            color: var(--text-dark)
+        }
+
+        .brand-story h1 .highlight {
+            color: var(--accent-primary)
+        }
+
+        .brand-subheading {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+            max-width: 440px
+        }
+
+        .brand-blocks-list {
+            border-left: 2px solid var(--accent-primary);
+            padding-left: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .essence-body h4 {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            margin-bottom: 2px
+        }
+
+        .essence-body p {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.35
+        }
+
+        .button-actions {
+            display: flex;
+            gap: 12px
+        }
+
+        .button-actions .cta-button {
+            background: var(--accent-primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.2)
+        }
+
+        .button-actions .cta-button:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35)
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #E2E8F0;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            transition: .2s var(--ease)
+        }
+
+        .btn-secondary:hover {
+            border-color: #CBD5E1;
+            background: var(--bg-secondary);
+            transform: translateY(-2px)
+        }
+
+        /* ECOSYSTEM GRID */
+        .product-ecosystem {
+            width: 55%;
+            height: auto;
+            max-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding-left: 12px
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%
+        }
+
+        .premium-card {
+            background: white;
+            border: 1px solid #EEF4FF;
+            border-radius: 16px;
+            height: clamp(240px, 38vh, 310px);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: cardFadeUp .6s var(--ease) forwards
+        }
+
+        .premium-card:nth-child(1) {
+            animation-delay: .05s
+        }
+
+        .premium-card:nth-child(2) {
+            animation-delay: .1s
+        }
+
+        .premium-card:nth-child(3) {
+            animation-delay: .15s
+        }
+
+        .premium-card:nth-child(4) {
+            animation-delay: .2s
+        }
+
+        .premium-card:nth-child(5) {
+            animation-delay: .25s
+        }
+
+        .premium-card:nth-child(6) {
+            animation-delay: .3s
+        }
+
+        .premium-card:nth-child(7) {
+            animation-delay: .35s
+        }
+
+        .premium-card:nth-child(8) {
+            animation-delay: .4s
+        }
+
+        @keyframes cardFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-secondary);
+            box-shadow: var(--shadow-hover)
+        }
+
+        [data-category="Taskly"] .product-icon-wrapper {
+            background: #3B82F6
+        }
+
+        [data-category="Chatly"] .product-icon-wrapper {
+            background: #10B981
+        }
+
+        [data-category="Peoplely"] .product-icon-wrapper {
+            background: #8B5CF6
+        }
+
+        [data-category="Cliently"] .product-icon-wrapper {
+            background: #EF4444
+        }
+
+        [data-category="Meetly"] .product-icon-wrapper {
+            background: #F59E0B
+        }
+
+        [data-category="Hirely"] .product-icon-wrapper {
+            background: #06B6D4
+        }
+
+        [data-category="Learnly"] .product-icon-wrapper {
+            background: #6366F1
+        }
+
+        [data-category="Supportly"] .product-icon-wrapper {
+            background: #EC4899
+        }
+
+        .product-icon-wrapper {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white !important;
+            flex-shrink: 0;
+            transition: transform .2s ease
+        }
+
+        .product-icon-wrapper svg {
+            width: 14px;
+            height: 14px;
+            stroke: white !important
+        }
+
+        .premium-card:hover .product-icon-wrapper {
+            transform: scale(1.1)
+        }
+
+        .product-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px
+        }
+
+        .product-meta {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark)
+        }
+
+        .product-category {
+            font-size: 10px;
+            color: var(--text-gray);
+            font-weight: 500
+        }
+
+        .dashboard-mask {
+            flex-grow: 1;
+            background: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 6px 0;
+            border: 1px solid #f1f5f9;
+            position: relative
+        }
+
+        .dashboard-track {
+            display: flex;
+            flex-direction: column
+        }
+
+        .dashboard-screen {
+            height: 140px;
+            width: 100%;
+            object-fit: cover;
+            flex-shrink: 0
+        }
+
+        .track-1 {
+            animation: scrollV 22s linear infinite
+        }
+
+        .track-2 {
+            animation: scrollV 25s linear infinite
+        }
+
+        .track-3 {
+            animation: scrollV 28s linear infinite
+        }
+
+        .track-4 {
+            animation: scrollV 23s linear infinite
+        }
+
+        .track-5 {
+            animation: scrollV 26s linear infinite
+        }
+
+        .track-6 {
+            animation: scrollV 21s linear infinite
+        }
+
+        .track-7 {
+            animation: scrollV 29s linear infinite
+        }
+
+        .track-8 {
+            animation: scrollV 24s linear infinite
+        }
+
+        @keyframes scrollV {
+
+            0%,
+            20% {
+                transform: translateY(0)
+            }
+
+            25%,
+            45% {
+                transform: translateY(-140px)
+            }
+
+            50%,
+            70% {
+                transform: translateY(-280px)
+            }
+
+            75%,
+            95% {
+                transform: translateY(-420px)
+            }
+
+            100% {
+                transform: translateY(-560px)
+            }
+        }
+
+        .premium-card:hover .dashboard-track {
+            animation-play-state: paused
+        }
+
+        .product-bottom {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px
+        }
+
+        .benefit-text {
+            font-size: 10px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            line-height: 1.3
+        }
+
+        .benefit-text::before {
+            content: '✓';
+            color: var(--accent-primary);
+            margin-right: 6px;
+            font-weight: 900
+        }
+
+        .premium-card:hover .benefit-text {
+            color: var(--text-dark)
+        }
+
+        /* ═══════════════════════════════════════════
+   SECTION — PRODUCTS
+═══════════════════════════════════════════ */
+        .products {
+            padding: var(--gap) 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: clamp(36px, 5vw, 64px);
+            flex-wrap: wrap;
+            gap: 20px
+        }
+
+        .carousel-outer {
+            position: relative;
+            overflow: hidden
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            transition: transform .55s var(--ease);
+            will-change: transform
+        }
+
+        .product-carousel-card {
+            flex: 0 0 calc(25% - 15px);
+            min-width: 0;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            border: 1px solid #EEF4FF;
+            box-shadow: var(--shadow-sm);
+            cursor: default;
+            transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .product-carousel-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s var(--ease)
+        }
+
+        .product-carousel-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-hover)
+        }
+
+        .product-carousel-card:hover::after {
+            transform: scaleX(1)
+        }
+
+        .pc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+            transition: transform .35s, box-shadow .35s
+        }
+
+        .product-carousel-card:hover .pc-icon {
+            transform: scale(1.1) rotate(4deg);
+            box-shadow: 0 6px 20px var(--accent-glow)
+        }
+
+        .pc-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 6px
+        }
+
+        .pc-name {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px
+        }
+
+        .pc-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.65
+        }
+
+        .pc-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue);
+            transition: gap .25s, color .25s
+        }
+
+        .pc-link svg {
+            width: 13px;
+            height: 13px
+        }
+
+        .product-carousel-card:hover .pc-link {
+            gap: 9px;
+            color: var(--accent-primary)
+        }
+
+        .carousel-nav {
+            display: flex;
+            gap: 10px
+        }
+
+        .c-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 1px solid #EEF4FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-sm);
+            transition: .25s var(--ease)
+        }
+
+        .c-btn:hover {
+            background: var(--accent-primary);
+            color: #fff;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 16px var(--accent-glow);
+            transform: scale(1.08)
+        }
+
+        .c-btn:disabled {
+            opacity: .35;
+            pointer-events: none
+        }
+
+        .c-btn svg {
+            width: 17px;
+            height: 17px
+        }
+
+        .carousel-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 28px
+        }
+
+        .cp-bar {
+            flex: 1;
+            height: 3px;
+            background: rgba(7, 26, 69, 0.06);
+            border-radius: 3px;
+            overflow: hidden
+        }
+
+        .cp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--accent-primary));
+            border-radius: 3px;
+            transition: width .4s var(--ease)
+        }
+
+        .cp-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        /* ═══════════════════════════════════════════
+   SECTION — ABOUT / WHY
+═══════════════════════════════════════════ */
+        .about-why {
+            padding: var(--gap) 0
+        }
+
+        .vm-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: clamp(48px, 6vw, 80px)
+        }
+
+        .vm-card {
+            border-radius: var(--radius-xl);
+            padding: clamp(32px, 4vw, 52px);
+            position: relative;
+            overflow: hidden
+        }
+
+        .vm-card.vision {
+            background: var(--blue-deep);
+            color: #fff
+        }
+
+        .vm-card.mission {
+            background: rgba(255, 107, 0, 0.06);
+            border: 1px solid rgba(255, 107, 0, 0.15)
+        }
+
+        .vm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding: 6px 14px;
+            border-radius: 100px
+        }
+
+        .vm-card.vision .vm-badge {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.75)
+        }
+
+        .vm-card.mission .vm-badge {
+            background: var(--accent-primary);
+            color: #fff
+        }
+
+        .vm-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 2.8vw, 2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px
+        }
+
+        .vm-card.vision .vm-title {
+            color: #fff
+        }
+
+        .vm-card.mission .vm-title {
+            color: var(--text-dark)
+        }
+
+        .vm-body {
+            font-size: 14px;
+            line-height: 1.75
+        }
+
+        .vm-card.vision .vm-body {
+            color: rgba(255, 255, 255, 0.6)
+        }
+
+        .vm-card.mission .vm-body {
+            color: var(--text-gray)
+        }
+
+        .vm-card::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            pointer-events: none
+        }
+
+        .vm-card.vision::after {
+            background: rgba(255, 255, 255, 0.04)
+        }
+
+        .vm-card.mission::after {
+            background: rgba(255, 107, 0, 0.07)
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: clamp(48px, 6vw, 80px)
+        }
+
+        .why-card {
+            background: var(--white);
+            border: 1px solid #EEF4FF;
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform .35s, border-color .35s, box-shadow .35s
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-hover)
+        }
+
+        .why-num {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--accent-primary), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .why-title {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark)
+        }
+
+        .why-body {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.65
+        }
+
+        .unique-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center
+        }
+
+        .unique-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 100px;
+            background: var(--white);
+            color: var(--text-gray);
+            border: 1px solid #EEF4FF;
+            box-shadow: var(--shadow-sm);
+            cursor: default;
+            transition: .3s var(--ease)
+        }
+
+        .chip-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            flex-shrink: 0
+        }
+
+        .chip:hover {
+            background: var(--text-dark);
+            color: #fff;
+            border-color: var(--text-dark);
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: var(--shadow-hover)
+        }
+
+        .chip:hover .chip-dot {
+            background: #fff
+        }
+
+        .unique-img-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 12px
+        }
+
+        .ui-item {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            position: relative
+        }
+
+        .ui-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s var(--ease)
+        }
+
+        .ui-item:hover img {
+            transform: scale(1.05)
+        }
+
+        .ui-item:first-child {
+            grid-row: span 2
+        }
+
+        .ui-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 100px;
+            background: var(--accent-primary);
+            color: #fff;
+            box-shadow: 0 2px 12px var(--accent-glow)
+        }
+
+        /* ═══════════════════════════════════════════
+   SECTION — CTA (Premium Light)
+═══════════════════════════════════════════ */
+        .brand-cta {
+            padding: var(--gap) 0;
+            background: linear-gradient(165deg, #FFF7F0 0%, #FFF0E5 25%, #F7FAFF 60%, #EEF4FF 100%);
+            position: relative;
+            overflow: hidden
+        }
+
+        .brand-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 107, 0, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            pointer-events: none
+        }
+
+        .cta-glow-1 {
+            position: absolute;
+            top: -120px;
+            right: -80px;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.08), transparent 60%);
+            pointer-events: none;
+            animation: blobFloat1 12s ease-in-out infinite alternate
+        }
+
+        .cta-glow-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -60px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.06), transparent 60%);
+            pointer-events: none;
+            animation: blobFloat2 15s ease-in-out infinite alternate
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: clamp(40px, 6vw, 100px);
+            align-items: center
+        }
+
+        .cta-promise {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-dark);
+            margin: 20px 0 32px
+        }
+
+        .cta-promise .p-orange {
+            background: linear-gradient(135deg, var(--accent-primary), #ff9a40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .cta-lead {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.75;
+            margin-bottom: 44px;
+            max-width: 460px
+        }
+
+        .cta-stats {
+            display: flex;
+            gap: clamp(20px, 4vw, 52px);
+            flex-wrap: wrap;
+            margin-bottom: 44px
+        }
+
+        .cta-stat {
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 0, 0.1);
+            border-radius: var(--radius-md);
+            transition: transform .3s var(--ease), box-shadow .3s var(--ease)
+        }
+
+        .cta-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255, 107, 0, 0.1)
+        }
+
+        .cta-stat strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), #ff9a40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .cta-stat span {
+            font-size: 12px;
+            color: var(--text-light);
+            letter-spacing: .5px;
+            font-weight: 600
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .btn-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 14px 28px;
+            border-radius: 99px;
+            background: var(--accent-primary);
+            color: #fff;
+            border: 2px solid var(--accent-primary);
+            box-shadow: 0 8px 32px rgba(255, 107, 0, 0.25);
+            transition: .3s var(--ease)
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 52px rgba(255, 107, 0, 0.35);
+            background: #e56100
+        }
+
+        .btn-cta-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 13px 26px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            color: var(--text-dark);
+            border: 1.5px solid rgba(7, 26, 69, 0.12);
+            transition: .3s var(--ease)
+        }
+
+        .btn-cta-ghost:hover {
+            border-color: var(--accent-primary);
+            background: rgba(255, 107, 0, 0.06);
+            color: var(--accent-primary);
+            transform: translateY(-3px)
+        }
+
+        .btn-cta-ghost svg,
+        .btn-cta-primary svg {
+            width: 17px;
+            height: 17px
+        }
+
+        .cta-slider-wrap {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(7, 26, 69, 0.12), 0 0 0 1px rgba(7, 26, 69, 0.06);
+            aspect-ratio: 4/3;
+            position: relative
+        }
+
+        .cta-slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform .6s var(--ease)
+        }
+
+        .cta-slide {
+            min-width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            position: relative
+        }
+
+        .cta-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .cta-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(7, 26, 69, 0.55), transparent)
+        }
+
+        .cta-slide-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            color: #fff
+        }
+
+        .cta-slide-info h4 {
+            font-family: var(--font-display);
+            font-size: 14px;
+            margin-bottom: 3px
+        }
+
+        .cta-slide-info p {
+            font-size: 11px;
+            opacity: .7
+        }
+
+        .cta-slider-dots {
+            position: absolute;
+            bottom: 84px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .csd-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .csd-dot.active {
+            background: var(--accent-primary);
+            transform: scale(1.4);
+            box-shadow: 0 0 8px rgba(255, 107, 0, 0.4)
+        }
+
+        /* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+        .footer {
+            background: var(--text-dark);
+            padding: clamp(56px, 6vw, 80px) 0 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--accent-primary), var(--blue))
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.4fr 1.4fr;
+            gap: clamp(28px, 4vw, 56px);
+            padding-bottom: clamp(40px, 5vw, 60px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px
+        }
+
+        .footer-logo .logo-o {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
+
+        .footer-logo .logo-o::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary)
+        }
+
+        .footer-tag {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.65;
+            margin-bottom: 28px
+        }
+
+        .footer-tag .o {
+            color: var(--accent-primary)
+        }
+
+        .f-socials {
+            display: flex;
+            gap: 10px
+        }
+
+        .f-soc {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.45);
+            transition: .3s var(--ease)
+        }
+
+        .f-soc svg {
+            width: 14px;
+            height: 14px
+        }
+
+        .f-soc:hover {
+            background: var(--accent-primary);
+            color: #fff;
+            border-color: var(--accent-primary);
+            transform: translateY(-3px)
+        }
+
+        .f-col-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px
+        }
+
+        .f-links li {
+            margin-bottom: 9px
+        }
+
+        .f-links a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.35);
+            transition: color .2s, padding-left .2s;
+            display: inline-block
+        }
+
+        .f-links a:hover {
+            color: var(--accent-primary);
+            padding-left: 5px
+        }
+
+        .f-contact li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.35)
+        }
+
+        .f-contact svg {
+            width: 13px;
+            height: 13px;
+            color: var(--accent-primary);
+            flex-shrink: 0
+        }
+
+        .f-contact a {
+            color: rgba(255, 255, 255, 0.35);
+            transition: color .2s
+        }
+
+        .f-contact a:hover {
+            color: var(--accent-primary)
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 0 28px;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .f-copy {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2)
+        }
+
+        .f-motto {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .f-motto .o {
+            color: var(--accent-primary)
+        }
+
+        .f-motto .w {
+            color: rgba(255, 255, 255, 0.4)
+        }
+
+        /* SCROLL TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 999;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 6px 28px var(--accent-glow);
+            opacity: 0;
+            transform: translateY(16px) scale(.85);
+            transition: .3s var(--ease)
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            transform: translateY(0) scale(1)
+        }
+
+        .scroll-top:hover {
+            box-shadow: 0 12px 40px var(--accent-glow);
+            transform: translateY(-3px) scale(1.06)
+        }
+
+        .scroll-top svg {
+            width: 18px;
+            height: 18px
+        }
+
+        /* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+        @media(max-width:1100px) {
+            .product-carousel-card {
+                flex: 0 0 calc(33.33% - 14px)
+            }
+        }
+
+        @media(max-width:1023px) {
+            .navbar-wrapper {
+                width: calc(100% - 24px)
+            }
+
+            .nav-menu {
+                display: none
+            }
+
+            .hero {
+                flex-direction: column;
+                height: auto;
+                min-height: auto;
+                padding-top: 100px;
+                padding-bottom: 60px;
+                gap: 48px
+            }
+
+            .brand-story {
+                width: 100%;
+                padding-right: 0
+            }
+
+            .product-ecosystem {
+                width: 100%;
+                height: auto;
+                min-height: auto;
+                padding-left: 0
+            }
+
+            .ecosystem-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px
+            }
+        }
+
+        @media(max-width:900px) {
+            .vm-row {
+                grid-template-columns: 1fr
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .unique-row {
+                grid-template-columns: 1fr
+            }
+
+            .cta-inner {
+                grid-template-columns: 1fr
+            }
+
+            .cta-slider-wrap {
+                aspect-ratio: 16/9
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px
+            }
+
+            .product-carousel-card {
+                flex: 0 0 calc(50% - 10px)
+            }
+        }
+
+        @media(max-width:640px) {
+            .hero-container {
+                padding: 0 16px
+            }
+
+            .brand-story h1 {
+                font-size: 32px;
+                letter-spacing: -1px
+            }
+
+            .ecosystem-grid {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr
+            }
+
+            .sec-head {
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .product-carousel-card {
+                flex: 0 0 80vw
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center
+            }
+
+            .cta-stats {
+                gap: 24px
+            }
+
+            .cta-btns {
+                flex-direction: column
+            }
+
+            .unique-img-grid {
+                grid-template-columns: 1fr
+            }
+
+            .button-actions {
+                flex-direction: column;
+                width: 100%
+            }
+
+            .btn-secondary,
+            .button-actions .cta-button {
+                width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BG MESH -->
+    <div class="bg-mesh-container">
+        <div class="blob blob-orange"></div>
+        <div class="blob blob-blue"></div>
+        <div class="blob blob-purple"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar-wrapper">
+        <nav class="navbar" id="navbar">
+            <a href="#" class="logo-btn">
+                <div style="display:flex;align-items:center;height:32px">
+                    <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none" />
+                        <path d="M13.5 28.5 L7 35" stroke="#071A45" stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M36 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+                        <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#071A45"
+                            stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <path d="M51 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+                        <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#071A45"
+                            stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#071A45" stroke-width="3.8"
+                            stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <path d="M64 14.5 H72" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+                        <path d="M79 14.5 L84 24.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" />
+                        <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#071A45" stroke-width="3.8"
+                            stroke-linecap="round" fill="none" />
+                        <path d="M89 7 H98 V16" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"
+                            stroke-linejoin="round" fill="none" />
+                    </svg>
+                    <div style="width:1px;height:26px;background:rgba(15,45,107,0.15);margin:0 12px;"></div>
+                    <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+                        <span
+                            style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.15em;color:var(--text-dark);text-transform:uppercase;">TechHub</span>
+                        <span
+                            style="font-size:7.5px;font-weight:600;letter-spacing:0.08em;color:var(--text-light);text-transform:uppercase;">Private
+                            Limited</span>
+                    </div>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="#hero" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#products" class="nav-link">Products</a></li>
+                <li class="nav-item"><a href="#about-why" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#brand-cta" class="nav-link">Connect</a></li>
+            </ul>
+            <div><button class="cta-button">Book Consultation</button></div>
+        </nav>
+    </div>
+
+    <!-- ═══════ HERO ═══════ -->
+    <main class="hero-container">
+        <section class="hero" id="hero">
+            <div class="brand-story">
+                <div class="label-container">
+                    <div class="label-dot"></div><span class="badge-label">OPPTY SAAS ECOSYSTEM</span>
+                </div>
+                <h1>One Suite.<br><span class="highlight">Infinite Possibilities.</span></h1>
+                <p class="brand-subheading">A unified ecosystem of intelligent SaaS products designed to help
+                    organizations manage work, connect teams and grow businesses.</p>
+                <div class="brand-blocks-list">
+                    <div class="essence-item" data-essence="work">
+                        <div class="essence-body">
+                            <h4>Who We Are</h4>
+                            <p>A technology-driven company building innovative SaaS solutions for the future.</p>
+                        </div>
+                    </div>
+                    <div class="essence-item" data-essence="connect">
+                        <div class="essence-body">
+                            <h4>What We Do</h4>
+                            <p>We build products that simplify work, connect teams and accelerate business growth.</p>
+                        </div>
+                    </div>
+                    <div class="essence-item" data-essence="grow">
+                        <div class="essence-body">
+                            <h4>Brand Promise</h4>
+                            <p style="font-weight:700">Manage <span>Work.</span> Connect <span>Teams.</span> Grow
+                                <span>Businesses.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-actions">
+                    <a href="#products" class="btn-secondary">Explore Platform</a>
+                    <button class="cta-button" style="padding:14px 28px;">Book Consultation</button>
+                </div>
+            </div>
+
+            <div class="product-ecosystem">
+                <div class="ecosystem-grid">
+                    <article class="premium-card" data-category="Taskly">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Taskly</span><span
+                                    class="product-category">Task Management</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-1"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">Plan projects efficiently</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Track deadlines effortlessly</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Chatly">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Chatly</span><span
+                                    class="product-category">Team Chat</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-2"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">Real-time communication</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Instant collaboration</span></div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Peoplely">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Peoplely</span><span
+                                    class="product-category">HRMS</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-3"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1554200876-56c2f25224fa?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">HR management</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Attendance and payroll</span></div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Cliently">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 3h18v2L14 12v7l-4 3v-10L3 5z" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Cliently</span><span
+                                    class="product-category">CRM</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-4"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">Customer relationships</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Sales pipeline tracking</span></div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Meetly">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="m22 8-6 4 6 4V8Z" />
+                                    <rect x="2" y="6" width="14" height="12" rx="3" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Meetly</span><span
+                                    class="product-category">Video Meetings</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-5"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1616587894289-86480e533129?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">HD video conferencing</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Remote collaboration</span></div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Hirely">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                    <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z" />
+                                    <path d="m9 14 2 2 4-4" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Hirely</span><span
+                                    class="product-category">Recruitment ATS</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-6"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">Recruitment automation</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Candidate tracking</span></div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Learnly">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Learnly</span><span
+                                    class="product-category">LMS</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-7"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">Employee upskilling</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Learning management</span></div>
+                        </div>
+                    </article>
+                    <article class="premium-card" data-category="Supportly">
+                        <div class="product-top">
+                            <div class="product-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z" />
+                                    <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                                </svg></div>
+                            <div class="product-meta"><span class="product-name">Supportly</span><span
+                                    class="product-category">Helpdesk</span></div>
+                        </div>
+                        <div class="dashboard-mask">
+                            <div class="dashboard-track track-8"><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1549923746-c502d488f3aa?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1521791136368-1a46827d0515?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /><img class="dashboard-screen"
+                                    src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=350&q=80"
+                                    alt="" /></div>
+                        </div>
+                        <div class="product-bottom">
+                            <div class="benefit-item"><span class="benefit-text">Helpdesk ticketing</span></div>
+                            <div class="benefit-item"><span class="benefit-text">Reliable customer support</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════ SHOWCASE SLIDER ═══════ -->
+    <section class="products" id="showcase" style="background:var(--white)">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="reveal up">
+                    <div class="eyebrow">Platform Showcase</div>
+                    <h2 class="section-title">See Oppty <span class="accent">In Action</span></h2>
+                </div>
+                <div class="reveal up" style="transition-delay:.1s">
+                    <div class="carousel-nav">
+                        <button class="c-btn" id="mainPrev" aria-label="Previous"><svg viewBox="0 0 20 20" fill="none">
+                                <path d="M13 4L7 10L13 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                        <button class="c-btn" id="mainNext" aria-label="Next"><svg viewBox="0 0 20 20" fill="none">
+                                <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal up" style="transition-delay:.15s">
+                <div
+                    style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-hover);aspect-ratio:16/9;position:relative;background:#e2e8f0">
+                    <div
+                        style="position:absolute;top:0;left:0;right:0;height:3px;background:rgba(7,26,69,0.06);z-index:10">
+                        <div id="mainProgressBar"
+                            style="height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary));width:0%">
+                        </div>
+                    </div>
+                    <div id="mainTrack" style="display:flex;height:100%;transition:transform .6s var(--ease)">
+                        <div class="slide active"
+                            style="min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt=""
+                                style="width:100%;height:100%;object-fit:cover" />
+                            <div
+                                style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,26,69,0.72) 100%)">
+                            </div>
+                            <div style="position:absolute;bottom:0;left:0;right:0;padding:28px 28px 24px;color:#fff">
+                                <h3
+                                    style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:4px">
+                                    Taskly — Smart Work Management</h3>
+                                <p style="font-size:13px;opacity:.7">Plan, organize and track every task with clarity.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="slide"
+                            style="min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80" alt=""
+                                style="width:100%;height:100%;object-fit:cover" />
+                            <div
+                                style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,26,69,0.72) 100%)">
+                            </div>
+                            <div style="position:absolute;bottom:0;left:0;right:0;padding:28px 28px 24px;color:#fff">
+                                <h3
+                                    style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:4px">
+                                    Chatly — Team Communication</h3>
+                                <p style="font-size:13px;opacity:.7">Connect your team with instant, organized
+                                    messaging.</p>
+                            </div>
+                        </div>
+                        <div class="slide"
+                            style="min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80" alt=""
+                                style="width:100%;height:100%;object-fit:cover" />
+                            <div
+                                style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,26,69,0.72) 100%)">
+                            </div>
+                            <div style="position:absolute;bottom:0;left:0;right:0;padding:28px 28px 24px;color:#fff">
+                                <h3
+                                    style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:4px">
+                                    Peoplely — HR Made Simple</h3>
+                                <p style="font-size:13px;opacity:.7">Manage people, payroll and performance in one
+                                    place.</p>
+                            </div>
+                        </div>
+                        <div class="slide"
+                            style="min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=900&q=80" alt=""
+                                style="width:100%;height:100%;object-fit:cover" />
+                            <div
+                                style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,26,69,0.72) 100%)">
+                            </div>
+                            <div style="position:absolute;bottom:0;left:0;right:0;padding:28px 28px 24px;color:#fff">
+                                <h3
+                                    style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:4px">
+                                    Cliently — CRM that Converts</h3>
+                                <p style="font-size:13px;opacity:.7">Build stronger customer relationships and close
+                                    more deals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="mainDots"
+                        style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10">
+                    </div>
+                </div>
+                <div id="thumbStrip" style="display:flex;gap:10px;margin-top:16px">
+                    <div class="thumb active"
+                        style="flex:1;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;border:2px solid var(--accent-primary);transition:.3s">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=240&q=70" alt=""
+                            style="width:100%;height:100%;object-fit:cover" />
+                    </div>
+                    <div class="thumb"
+                        style="flex:1;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.3s">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=240&q=70" alt=""
+                            style="width:100%;height:100%;object-fit:cover" />
+                    </div>
+                    <div class="thumb"
+                        style="flex:1;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.3s">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=240&q=70" alt=""
+                            style="width:100%;height:100%;object-fit:cover" />
+                    </div>
+                    <div class="thumb"
+                        style="flex:1;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.3s">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=240&q=70" alt=""
+                            style="width:100%;height:100%;object-fit:cover" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ PRODUCTS CAROUSEL ═══════ -->
+    <section class="products" id="products">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="reveal up">
+                    <div class="eyebrow">What We Offer</div>
+                    <h2 class="section-title">Our Suite of <span class="accent">Products</span></h2>
+                </div>
+                <div class="reveal up" style="transition-delay:.1s">
+                    <div class="carousel-nav"><button class="c-btn" id="carPrev" aria-label="Previous"><svg
+                                viewBox="0 0 20 20" fill="none">
+                                <path d="M13 4L7 10L13 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button><button class="c-btn" id="carNext" aria-label="Next"><svg viewBox="0 0 20 20"
+                                fill="none">
+                                <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button></div>
+                </div>
+            </div>
+            <div class="carousel-outer reveal up" style="transition-delay:.15s">
+                <div class="carousel-track" id="carTrack">
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(59,130,246,0.1)">📋</div>
+                        <div class="pc-cat">Task Management</div>
+                        <h3 class="pc-name">Taskly</h3>
+                        <p class="pc-desc">Plan, organize and track tasks with efficiency and clarity across your entire
+                            team.</p><a href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(16,185,129,0.1)">💬</div>
+                        <div class="pc-cat">Team Chat</div>
+                        <h3 class="pc-name">Chatly</h3>
+                        <p class="pc-desc">Communicate instantly and collaborate in real-time across channels and
+                            projects.</p><a href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(139,92,246,0.1)">👥</div>
+                        <div class="pc-cat">HRMS</div>
+                        <h3 class="pc-name">Peoplely</h3>
+                        <p class="pc-desc">Manage employees, attendance, payroll and performance seamlessly.</p><a
+                            href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(6,182,212,0.1)">🎯</div>
+                        <div class="pc-cat">Recruitment ATS</div>
+                        <h3 class="pc-name">Hirely</h3>
+                        <p class="pc-desc">Streamline hiring from job posting to onboarding with smart automation.</p><a
+                            href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(239,68,68,0.1)">🤝</div>
+                        <div class="pc-cat">CRM</div>
+                        <h3 class="pc-name">Cliently</h3>
+                        <p class="pc-desc">Build stronger customer relationships and power your sales pipeline.</p><a
+                            href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(99,102,241,0.1)">🎓</div>
+                        <div class="pc-cat">Learning Management</div>
+                        <h3 class="pc-name">Learnly</h3>
+                        <p class="pc-desc">Create and deliver engaging learning experiences for your workforce.</p><a
+                            href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(245,158,11,0.1)">📹</div>
+                        <div class="pc-cat">Video Meetings</div>
+                        <h3 class="pc-name">Meetly</h3>
+                        <p class="pc-desc">Host secure, feature-rich video meetings and webinars for distributed teams.
+                        </p><a href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                    <div class="product-carousel-card tilt">
+                        <div class="pc-icon" style="background:rgba(236,72,153,0.1)">🛠️</div>
+                        <div class="pc-cat">Helpdesk</div>
+                        <h3 class="pc-name">Supportly</h3>
+                        <p class="pc-desc">Deliver exceptional customer support with smart ticketing and automation.</p>
+                        <a href="#" class="pc-link">Learn more <svg viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-progress reveal up" style="transition-delay:.2s">
+                <div class="cp-bar">
+                    <div class="cp-fill" id="carFill"></div>
+                </div><span class="cp-label" id="carLabel">1 of 8</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ ABOUT / WHY ═══════ -->
+    <section class="about-why" id="about-why">
+        <div class="wrap">
+            <div class="vm-row">
+                <div class="vm-card vision reveal left">
+                    <div class="vm-badge">Our Vision</div>
+                    <h3 class="vm-title">Empowering organizations through intelligent software.</h3>
+                    <p class="vm-body">We believe work should feel effortless. Our vision is to empower every
+                        organization with connected, human-centric solutions that remove friction and create real
+                        opportunities.</p>
+                </div>
+                <div class="vm-card mission reveal right" style="transition-delay:.1s">
+                    <div class="vm-badge">Our Mission</div>
+                    <h3 class="vm-title">Simplify how businesses operate and grow.</h3>
+                    <p class="vm-body">To build a unified suite of smart, scalable and secure SaaS products that make
+                        every business function — from hiring to helpdesk — faster and more effective.</p>
+                </div>
+            </div>
+            <div style="text-align:center;margin-bottom:clamp(32px,4vw,52px)" class="reveal up">
+                <div class="eyebrow">The Oppty Advantage</div>
+                <h2 class="section-title">Why Choose <span class="blue">Oppty</span></h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal up">
+                    <div class="why-num">01</div>
+                    <div class="why-title">One Unified Suite</div>
+                    <p class="why-body">All business tools under one ecosystem — no more juggling disconnected apps or
+                        duplicate data.</p>
+                </div>
+                <div class="why-card reveal up" style="transition-delay:80ms">
+                    <div class="why-num">02</div>
+                    <div class="why-title">Seamless Integrations</div>
+                    <p class="why-body">Every product shares data and workflows intelligently, so your team always has
+                        the full picture.</p>
+                </div>
+                <div class="why-card reveal up" style="transition-delay:160ms">
+                    <div class="why-num">03</div>
+                    <div class="why-title">Modern & Intuitive</div>
+                    <p class="why-body">Designed for real people, not IT teams. Beautiful interfaces that teams actually
+                        enjoy using.</p>
+                </div>
+                <div class="why-card reveal up" style="transition-delay:240ms">
+                    <div class="why-num">04</div>
+                    <div class="why-title">Startup to Enterprise</div>
+                    <p class="why-body">Scales from 5-person startups to global enterprises without changing tools or
+                        workflows.</p>
+                </div>
+                <div class="why-card reveal up" style="transition-delay:320ms">
+                    <div class="why-num">05</div>
+                    <div class="why-title">Security at the Core</div>
+                    <p class="why-body">Enterprise-grade security, compliance, and reliability baked in from day one —
+                        not bolted on.</p>
+                </div>
+                <div class="why-card reveal up" style="transition-delay:400ms">
+                    <div class="why-num">06</div>
+                    <div class="why-title">People-First Design</div>
+                    <p class="why-body">Every feature starts with a human need. Technology that empowers people to do
+                        their best work.</p>
+                </div>
+            </div>
+            <div class="unique-row" style="margin-top:clamp(52px,7vw,96px)">
+                <div class="unique-text reveal left">
+                    <div class="eyebrow">Our Differentiators</div>
+                    <h2 class="section-title">What Makes Oppty <span class="accent">Unique</span></h2>
+                    <p class="lead" style="margin:16px 0 0">We don't just build tools — we build a connected ecosystem
+                        that evolves with your business.</p>
+                    <div class="unique-chips">
+                        <div class="chip"><span class="chip-dot"></span>Unified Platform</div>
+                        <div class="chip"><span class="chip-dot"></span>Smart & Scalable</div>
+                        <div class="chip"><span class="chip-dot"></span>Secure & Reliable</div>
+                        <div class="chip"><span class="chip-dot"></span>People-Centric</div>
+                        <div class="chip"><span class="chip-dot"></span>Connected Ecosystem</div>
+                        <div class="chip"><span class="chip-dot"></span>Innovative</div>
+                        <div class="chip"><span class="chip-dot"></span>Trustworthy</div>
+                        <div class="chip"><span class="chip-dot"></span>Collaborative</div>
+                    </div>
+                </div>
+                <div class="unique-img-grid reveal right" style="transition-delay:.12s">
+                    <div class="ui-item" style="min-height:260px"><img
+                            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="" />
+                        <div class="ui-badge">Connected</div>
+                    </div>
+                    <div class="ui-item" style="min-height:120px"><img
+                            src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&q=80" alt="" />
+                        <div class="ui-badge">Scalable</div>
+                    </div>
+                    <div class="ui-item" style="min-height:120px"><img
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80" alt="" />
+                        <div class="ui-badge">Smart</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ CTA ═══════ -->
+    <section class="brand-cta" id="brand-cta">
+        <div class="cta-glow-1"></div>
+        <div class="cta-glow-2"></div>
+        <div class="wrap">
+            <div class="cta-inner">
+                <div class="cta-left reveal left">
+                    <div class="eyebrow" style="color:var(--text-light); text-shadow: none;">Brand Promise</div>
+                    <div class="cta-promise">Manage <span class="p-orange">Work.</span><br>Connect Teams.<br>Grow <span
+                            class="p-orange">Businesses.</span></div>
+                    <p class="cta-lead">Oppty SaaS Suite is more than a set of products — it's a complete ecosystem
+                        built to transform the way you work and grow.</p>
+                    <div class="cta-stats">
+                        <div class="cta-stat"><strong>8</strong><span>Products</span></div>
+                        <div class="cta-stat"><strong>1</strong><span>Ecosystem</span></div>
+                        <div class="cta-stat"><strong>∞</strong><span>Possibilities</span></div>
+                    </div>
+                    <div class="cta-btns">
+                        <a href="https://oppty.in" target="_blank" rel="noopener" class="btn-cta-primary"><span>Explore
+                                Oppty Suite</span><svg viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                        <a href="mailto:info@oppty.in" class="btn-cta-ghost"><span>Contact Us</span></a>
+                    </div>
+                </div>
+                <div class="reveal right" style="transition-delay:.15s">
+                    <div class="cta-slider-wrap" id="ctaSlider">
+                        <div class="cta-slider-track" id="ctaTrack">
+                            <div class="cta-slide"><img
+                                    src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=80" alt="" />
+                                <div class="cta-slide-overlay"></div>
+                                <div class="cta-slide-info">
+                                    <h4>Manage Work Efficiently</h4>
+                                    <p>Taskly + Chatly + Meetly working in sync</p>
+                                </div>
+                            </div>
+                            <div class="cta-slide"><img
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80"
+                                    alt="" />
+                                <div class="cta-slide-overlay"></div>
+                                <div class="cta-slide-info">
+                                    <h4>Connect Every Team</h4>
+                                    <p>Peoplely + Hirely + Learnly — your people platform</p>
+                                </div>
+                            </div>
+                            <div class="cta-slide"><img
+                                    src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80" alt="" />
+                                <div class="cta-slide-overlay"></div>
+                                <div class="cta-slide-info">
+                                    <h4>Grow Your Business</h4>
+                                    <p>Cliently + Supportly driving revenue and loyalty</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cta-slider-dots" id="ctaDots"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo" style="margin-bottom: 20px;">
+                        <a href="#" class="logo-btn" style="text-decoration:none; display:inline-flex;">
+                            <div style="display:flex;align-items:center;height:32px">
+                                <svg width="105" height="42" viewBox="0 0 105 42" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none" />
+                                    <path d="M13.5 28.5 L7 35" stroke="#fff" stroke-width="4.5"
+                                        stroke-linecap="round" />
+                                    <path d="M36 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round" />
+                                    <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#fff"
+                                        stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                    <path d="M51 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round" />
+                                    <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#fff"
+                                        stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                    <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#fff" stroke-width="3.8"
+                                        stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                    <path d="M64 14.5 H72" stroke="#fff" stroke-width="3.8" stroke-linecap="round" />
+                                    <path d="M79 14.5 L84 24.5" stroke="#fff" stroke-width="3.8"
+                                        stroke-linecap="round" />
+                                    <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#fff" stroke-width="3.8"
+                                        stroke-linecap="round" fill="none" />
+                                    <path d="M89 7 H98 V16" stroke="#fff" stroke-width="3.8" stroke-linecap="round"
+                                        stroke-linejoin="round" fill="none" />
+                                </svg>
+                                <div style="width:1px;height:26px;background:rgba(255,255,255,0.15);margin:0 12px;">
+                                </div>
+                                <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+                                    <span
+                                        style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.15em;color:#fff;text-transform:uppercase;">TechHub</span>
+                                    <span
+                                        style="font-size:7.5px;font-weight:600;letter-spacing:0.08em;color:rgba(255,255,255,0.6);text-transform:uppercase;">Private
+                                        Limited</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="footer-tag">One Suite. <span class="o">Infinite Possibilities.</span></p>
+                    <div class="f-socials">
+                        <a href="#" class="f-soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7H10v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg></a>
+                        <a href="#" class="f-soc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg></a>
+                        <a href="#" class="f-soc" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                            </svg></a>
+                        <a href="#" class="f-soc" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="f-col-title">Company</h4>
+                    <ul class="f-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Solutions</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="f-col-title">Products</h4>
+                    <ul class="f-links">
+                        <li><a href="#">Taskly</a></li>
+                        <li><a href="#">Chatly</a></li>
+                        <li><a href="#">Peoplely</a></li>
+                        <li><a href="#">Hirely</a></li>
+                        <li><a href="#">Cliently</a></li>
+                        <li><a href="#">Learnly</a></li>
+                        <li><a href="#">Meetly</a></li>
+                        <li><a href="#">Supportly</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="f-col-title">Get in Touch</h4>
+                    <ul class="f-links f-contact">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" />
+                            </svg><a href="https://www.oppty.in" target="_blank" rel="noopener">www.oppty.in</a></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg><a href="mailto:info@oppty.in">info@oppty.in</a></li>
+                    </ul>
+                    <div
+                        style="margin-top:28px;padding:20px;border-radius:14px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.18)">
+                        <p
+                            style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">
+                            Ready to start?</p>
+                        <a href="https://oppty.in" target="_blank" rel="noopener"
+                            style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent-primary)">Explore
+                            the Suite <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
+                                <path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="f-copy">© 2026 Oppty TechHub Private Limited. All rights reserved.</p>
+                <p class="f-motto"><span class="o">Innovate.</span><span class="w"> Transform.</span><span class="o">
+                        Empower.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg></button>
+
+    <script>
+        'use strict';
+        /* ═════════════════════════════
+           REVEAL OBSERVER
+        ═════════════════════════════ */
+        const revObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+        /* ═════════════════════════════
+           NAVBAR SCROLL
+        ═════════════════════════════ */
+        (function () {
+            const navbar = document.getElementById('navbar');
+            if (!navbar) return;
+            const handle = () => navbar.classList.toggle('scrolled', window.scrollY > 15);
+            handle();
+            window.addEventListener('scroll', handle, { passive: true });
+        })();
+
+        /* ═════════════════════════════
+           NAV LINKS
+        ═════════════════════════════ */
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (href === '#' || href.startsWith('#')) e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                link.parentElement.classList.add('active');
+            });
+        });
+
+        /* ═════════════════════════════
+           GENERIC SLIDER FACTORY
+           — auto-scrolls, pauses on hover
+        ═════════════════════════════ */
+        function createSlider({ trackId, dotsId, prevId, nextId, thumbStripId, progressBarId, interval = 4500 }) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            const dotsWrap = dotsId ? document.getElementById(dotsId) : null;
+            const progressBar = progressBarId ? document.getElementById(progressBarId) : null;
+            const thumbs = thumbStripId ? document.querySelectorAll('#' + thumbStripId + ' .thumb') : [];
+            const slides = track.children;
+            const total = slides.length;
+            let cur = 0, timer, paused = false;
+
+            // Build dots
+            if (dotsWrap) {
+                for (let i = 0; i < total; i++) {
+                    const d = document.createElement('button');
+                    d.className = (dotsWrap.classList.contains('cta-slider-dots') ? 'csd-dot' : 'sl-dot') + (i === 0 ? ' active' : '');
+                    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+                    d.addEventListener('click', () => go(i));
+                    dotsWrap.appendChild(d);
+                }
+            }
+
+            function updateUI() {
+                track.style.transform = 'translateX(-' + cur * 100 + '%)';
+                if (dotsWrap) {
+                    const dotClass = dotsWrap.classList.contains('cta-slider-dots') ? '.csd-dot' : '.sl-dot';
+                    dotsWrap.querySelectorAll(dotClass).forEach((d, i) => d.classList.toggle('active', i === cur));
+                }
+                thumbs.forEach((t, i) => t.classList.toggle('active', i === cur));
+                Array.from(slides).forEach((s, i) => s.classList.toggle('active', i === cur));
+            }
+
+            function startProgress() {
+                if (!progressBar) return;
+                progressBar.style.transition = 'none';
+                progressBar.style.width = '0%';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        progressBar.style.transition = 'width ' + interval + 'ms linear';
+                        progressBar.style.width = '100%';
+                    });
+                });
+            }
+
+            function go(idx) {
+                cur = (idx % total + total) % total;
+                updateUI();
+                clearInterval(timer);
+                startProgress();
+                if (!paused) timer = setInterval(() => go(cur + 1), interval);
+            }
+
+            // Controls
+            const prev = prevId ? document.getElementById(prevId) : null;
+            const next = nextId ? document.getElementById(nextId) : null;
+            if (prev) prev.addEventListener('click', () => go(cur - 1));
+            if (next) next.addEventListener('click', () => go(cur + 1));
+            thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+
+            // Pause on hover
+            const wrap = track.parentElement;
+            if (wrap) {
+                wrap.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
+                wrap.addEventListener('mouseleave', () => { paused = false; go(cur); });
+            }
+
+            go(0);
+        }
+
+        /* ═════════════════════════════
+           INIT SLIDERS
+        ═════════════════════════════ */
+        createSlider({
+            trackId: 'mainTrack', dotsId: 'mainDots',
+            prevId: 'mainPrev', nextId: 'mainNext',
+            thumbStripId: 'thumbStrip', progressBarId: 'mainProgressBar',
+            interval: 4500
+        });
+        createSlider({
+            trackId: 'ctaTrack', dotsId: 'ctaDots',
+            interval: 4000
+        });
+
+        /* ═════════════════════════════
+           PRODUCTS CAROUSEL
+           — auto-scrolls, pauses on hover
+        ═════════════════════════════ */
+        (function productCarousel() {
+            const track = document.getElementById('carTrack');
+            if (!track) return;
+            const fill = document.getElementById('carFill');
+            const label = document.getElementById('carLabel');
+            const cards = track.querySelectorAll('.product-carousel-card');
+            const total = cards.length;
+            let pos = 0, timer, paused = false;
+
+            function visibleCount() {
+                const w = window.innerWidth;
+                if (w < 640) return 1;
+                if (w < 900) return 2;
+                if (w < 1100) return 3;
+                return 4;
+            }
+            function maxPos() { return Math.max(0, total - visibleCount()); }
+
+            function update() {
+                pos = Math.min(pos, maxPos());
+                const cardW = cards[0].offsetWidth + 20;
+                track.style.transform = 'translateX(-' + pos * cardW + 'px)';
+                const pct = maxPos() > 0 ? (pos / maxPos()) * 100 : 100;
+                if (fill) fill.style.width = pct + '%';
+                if (label) label.textContent = (pos + 1) + ' of ' + total;
+                const prevBtn = document.getElementById('carPrev');
+                const nextBtn = document.getElementById('carNext');
+                if (prevBtn) prevBtn.disabled = pos === 0;
+                if (nextBtn) nextBtn.disabled = pos >= maxPos();
+            }
+
+            function autoAdvance() {
+                if (paused) return;
+                pos = pos >= maxPos() ? 0 : pos + 1;
+                update();
+            }
+
+            const prevBtn = document.getElementById('carPrev');
+            const nextBtn = document.getElementById('carNext');
+            if (prevBtn) prevBtn.addEventListener('click', () => { pos--; update(); resetTimer(); });
+            if (nextBtn) nextBtn.addEventListener('click', () => { pos++; update(); resetTimer(); });
+
+            function resetTimer() {
+                clearInterval(timer);
+                if (!paused) timer = setInterval(autoAdvance, 3500);
+            }
+
+            // Pause on hover
+            const outer = track.closest('.carousel-outer');
+            if (outer) {
+                outer.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
+                outer.addEventListener('mouseleave', () => { paused = false; resetTimer(); });
+            }
+
+            window.addEventListener('resize', update, { passive: true });
+            update();
+            resetTimer();
+        })();
+
+        /* ═════════════════════════════
+           HERO CARD SPOTLIGHTS
+        ═════════════════════════════ */
+        document.querySelectorAll('.premium-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.setProperty('--mouse-x', '-100px');
+                card.style.setProperty('--mouse-y', '-100px');
+            });
+        });
+
+        /* ═════════════════════════════
+           BRAND STORY ↔ CARD INTERACTION
+        ═════════════════════════════ */
+        (function () {
+            const items = document.querySelectorAll('.essence-item');
+            const cards = document.querySelectorAll('.premium-card');
+            const workSet = ['taskly', 'cliently', 'supportly'];
+            const connectSet = ['chatly', 'meetly', 'learnly'];
+            const growSet = ['peoplely', 'hirely'];
+
+            items.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    const t = item.getAttribute('data-essence');
+                    if (!t) return;
+                    const set = t === 'work' ? workSet : t === 'connect' ? connectSet : growSet;
+                    cards.forEach(c => {
+                        const cat = (c.getAttribute('data-category') || '').toLowerCase();
+                        if (set.includes(cat)) {
+                            c.style.transform = 'translateY(-6px) scale(1.03)';
+                            c.style.borderColor = 'rgba(255,107,0,0.5)';
+                            c.style.boxShadow = '0 18px 40px rgba(255,107,0,0.12)';
+                        } else {
+                            c.style.opacity = '0.4';
+                            c.style.filter = 'blur(0.5px) grayscale(10%)';
+                        }
+                    });
+                });
+                item.addEventListener('mouseleave', () => {
+                    cards.forEach(c => { c.style.transform = ''; c.style.borderColor = ''; c.style.boxShadow = ''; c.style.opacity = ''; c.style.filter = ''; });
+                });
+            });
+        })();
+
+        /* ═════════════════════════════
+           3D TILT on Carousel Cards
+        ═════════════════════════════ */
+        document.querySelectorAll('.tilt').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = 'perspective(800px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg) translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+
+        /* ═════════════════════════════
+           SCROLL TOP
+        ═════════════════════════════ */
+        const stBtn = document.getElementById('scrollTop');
+        if (stBtn) {
+            window.addEventListener('scroll', () => stBtn.classList.toggle('show', window.scrollY > 400), { passive: true });
+            stBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        /* ═════════════════════════════
+           REDUCED MOTION
+        ═════════════════════════════ */
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('*').forEach(el => {
+                el.style.animationDuration = '0.01ms';
+                el.style.transitionDuration = '0.01ms';
+            });
+        }
+
+    </script>
+</body>
+
+</html>
