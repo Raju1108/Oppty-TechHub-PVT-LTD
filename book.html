@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book a Consultation — Oppty TechHub Private Limited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════════════════════════════════
+   OPPTY BOOK CONSULTATION PAGE — DESIGN TOKENS (EXACT MATCH)
+═══════════════════════════════════════════ */
+:root{
+  --bg-primary:#F7FAFF;--bg-secondary:#EEF4FF;--bg-card:rgba(255,255,255,0.9);
+  --accent-primary:#FF6B00;--accent-secondary:#FF8533;--accent-glow:rgba(255,107,0,0.15);
+  --text-dark:#071A45;--text-medium:#0F2D6B;--text-light:#5B6F9A;--text-gray:#4A5568;
+  --white:#FFFFFF;--blue-deep:#0C2280;--blue:#1A3BC0;
+  --font-sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  --font-display:'Space Grotesk',var(--font-sans);
+  --font-mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --shadow-sm:0 4px 12px rgba(7,26,69,0.03);
+  --shadow-md:0 8px 24px rgba(7,26,69,0.08);
+  --shadow-hover:0 12px 24px rgba(7,26,69,0.1);
+  --radius-xl:20px;--radius-lg:16px;--radius-md:12px;--radius-sm:8px;
+  --gap:clamp(60px,9vw,120px);
+  --border-glass:1px solid rgba(238,244,255,0.8);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-dark);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:var(--accent-primary);border-radius:3px}
+
+/* ── NAVBAR (identical to all pages) ── */
+.bk-nav-wrapper{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);max-width:980px;z-index:1000;display:flex;justify-content:center}
+.bk-navbar{width:100%;height:56px;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 10px 30px -10px rgba(7,26,69,0.1);transition:all .4s var(--ease)}
+.bk-navbar.scrolled{background:rgba(255,255,255,0.92);box-shadow:0 12px 32px -10px rgba(7,26,69,0.15)}
+.bk-logo-btn{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer}
+.bk-nav-menu{display:flex;list-style:none;gap:20px}
+.bk-nav-link{font-size:13px;font-weight:500;color:var(--text-dark);opacity:.7;transition:opacity .2s,color .2s;padding:6px 4px}
+.bk-nav-link:hover,.bk-nav-item.active .bk-nav-link{opacity:1;color:var(--accent-primary)}
+.bk-nav-item{position:relative}
+.bk-nav-item.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent-primary)}
+.bk-cta-btn{background:var(--text-dark);color:white;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;border:none;box-shadow:0 4px 15px rgba(7,26,69,0.2);transition:.2s var(--ease)}
+.bk-cta-btn:hover{background:var(--accent-primary);transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,0,0.35)}
+
+/* ── UTILITIES ── */
+.bk-wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+.bk-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-primary);margin-bottom:16px}
+.bk-eyebrow::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--accent-primary);flex-shrink:0;animation:bkPulseDot 2s infinite alternate}
+@keyframes bkPulseDot{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+.bk-section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;color:var(--text-dark);letter-spacing:-1px}
+.bk-section-title .bk-accent{color:var(--accent-primary)}
+.bk-section-title .bk-blue{color:var(--blue)}
+.bk-lead{font-size:15px;color:var(--text-gray);line-height:1.7;max-width:560px}
+.bk-reveal{opacity:0;transform:translateY(30px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.bk-reveal.bk-left{transform:translateX(-30px)}
+.bk-reveal.bk-right{transform:translateX(30px)}
+.bk-reveal.bk-up{transform:translateY(30px)}
+.bk-reveal.bk-scale{transform:scale(.94)}
+.bk-reveal.bk-in{opacity:1;transform:translate(0) scale(1)}
+
+@keyframes bkBlobF1{from{transform:translate(0,0)}to{transform:translate(36px,46px)}}
+@keyframes bkBlobF2{from{transform:translate(0,0)}to{transform:translate(-24px,-34px)}}
+
+/* ════════════════════════════════════════
+   SECTION 1 — HERO (100vh, dashboard scanning theme)
+════════════════════════════════════════ */
+.bk-hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.bk-hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(135deg,#030d26 0%,#071A45 35%,#0a1e52 65%,#071A45 100%)}
+.bk-hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.bk-hero-overlay{position:absolute;inset:0;z-index:1;background:rgba(7,26,69,0.75)}
+.bk-hero-overlay-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(7,26,69,0.25) 0%,transparent 45%,rgba(7,26,69,0.35) 100%)}
+.bk-hero-beam{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bk-beam-strip{position:absolute;top:-20%;width:2px;height:140%;background:linear-gradient(180deg,transparent,rgba(255,107,0,0.35),transparent);filter:blur(1px)}
+.bk-beam-strip.bk-bs1{left:18%;animation:bkBeamFall 5s ease-in-out infinite}
+.bk-beam-strip.bk-bs2{left:46%;animation:bkBeamFall 6.5s ease-in-out 1.4s infinite}
+.bk-beam-strip.bk-bs3{left:72%;animation:bkBeamFall 5.8s ease-in-out .7s infinite}
+.bk-beam-strip.bk-bs4{left:88%;animation:bkBeamFall 7.2s ease-in-out 2.1s infinite;opacity:.6}
+@keyframes bkBeamFall{0%{transform:translateY(-15%) scaleY(.6);opacity:0}45%{opacity:1}100%{transform:translateY(15%) scaleY(1);opacity:0}}
+.bk-hero-grid{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.035) 1px,transparent 1px);background-size:40px 40px}
+.bk-hero-inner{position:relative;z-index:10;width:100%;display:flex;align-items:center;justify-content:space-between;gap:48px;padding:130px clamp(18px,5vw,64px) 80px;max-width:1280px;margin:0 auto}
+.bk-hero-left{flex:1;max-width:540px;opacity:0;transform:translateX(-24px);animation:bkSlideInL .9s var(--ease) .2s forwards}
+@keyframes bkSlideInL{to{opacity:1;transform:translateX(0)}}
+.bk-hero-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);backdrop-filter:blur(8px);border-radius:99px;padding:6px 16px}
+.bk-hero-label-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-primary);animation:bkPulseDot 1.8s infinite alternate}
+.bk-hero-h1{font-family:var(--font-display);font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;line-height:1.08;letter-spacing:-1.5px;color:#fff;margin-bottom:20px}
+.bk-hero-h1 .bk-h1-accent{color:var(--accent-primary)}
+.bk-hero-sub{font-size:clamp(14px,1.6vw,16px);color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:36px;max-width:460px}
+.bk-hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.bk-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent-primary);color:#fff;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,107,0,0.35);transition:.25s var(--ease)}
+.bk-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,0,0.45);background:var(--accent-secondary)}
+.bk-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);color:#fff;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:.25s var(--ease)}
+.bk-btn-ghost:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.35);transform:translateY(-2px)}
+
+/* RIGHT: Premium Consultation Dashboard */
+.bk-hero-right{flex-shrink:0;width:clamp(290px,36vw,440px);opacity:0;transform:translateX(24px);animation:bkSlideInR .9s var(--ease) .45s forwards}
+@keyframes bkSlideInR{to{opacity:1;transform:translateX(0)}}
+.bk-dash-panel{background:rgba(255,255,255,0.08);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,0.16);border-radius:var(--radius-xl);padding:24px;box-shadow:0 30px 70px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.12);position:relative;overflow:hidden}
+.bk-dash-panel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.08) 0%,transparent 55%)}
+.bk-dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:2}
+.bk-dash-title{font-family:var(--font-display);font-size:13px;font-weight:700;color:#fff;letter-spacing:.3px}
+.bk-dash-live{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.bk-dash-live-dot{width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,.5);animation:bkLiveDotPulse 2s infinite}
+@keyframes bkLiveDotPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.bk-dash-rows{display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.bk-dash-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:11px 13px;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.bk-dash-row:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,107,0,0.3)}
+.bk-dash-row-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bk-dash-row-icon svg{width:15px;height:15px}
+.bk-dash-row-text{flex:1;min-width:0}
+.bk-dash-row-name{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:2px}
+.bk-dash-row-sub{font-size:10px;color:rgba(255,255,255,0.45)}
+.bk-dash-row-bar{width:54px;height:4px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden;flex-shrink:0}
+.bk-dash-row-fill{height:100%;width:0%;border-radius:3px;transition:width 1.6s var(--ease)}
+.bk-dash-panel.bk-anim .bk-dash-row-fill{width:var(--w)}
+.bk-dash-foot{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.bk-dash-foot-label{font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4)}
+.bk-dash-foot-val{font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--accent-primary)}
+.bk-dash-loader{display:flex;gap:3px;align-items:center}
+.bk-dash-loader span{width:3px;height:10px;background:rgba(255,107,0,0.5);border-radius:2px;animation:bkLoaderBar 1s ease-in-out infinite}
+.bk-dash-loader span:nth-child(2){animation-delay:.15s}
+.bk-dash-loader span:nth-child(3){animation-delay:.3s}
+@keyframes bkLoaderBar{0%,100%{height:5px;opacity:.4}50%{height:13px;opacity:1}}
+
+/* ════════════════════════════════════════
+   SECTION 2 — WHY BOOK A CONSULTATION (6 cards, radar/roadmap/etc animations)
+════════════════════════════════════════ */
+.bk-why{background:#fff;padding:var(--gap) 0;overflow:hidden}
+.bk-why-head{text-align:center;margin-bottom:clamp(44px,6vw,72px)}
+.bk-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bk-why-card{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(28px,3.4vw,36px);position:relative;overflow:hidden;cursor:default;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.bk-why-card:hover{transform:translateY(-7px);border-color:var(--accent-primary);box-shadow:0 20px 48px rgba(7,26,69,0.1)}
+.bk-why-icon{width:54px;height:54px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative;z-index:2}
+.bk-why-icon svg{width:25px;height:25px}
+.bk-why-title{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--text-dark);margin-bottom:9px;position:relative;z-index:2}
+.bk-why-desc{font-size:13.5px;color:var(--text-gray);line-height:1.65;position:relative;z-index:2}
+
+/* Card 1 — Business Assessment: radar scan */
+.bk-c1 .bk-why-icon{background:rgba(255,107,0,0.1)}
+.bk-c1 .bk-why-icon svg{stroke:#FF6B00}
+.bk-radar-wrap{position:absolute;bottom:-30px;right:-30px;width:120px;height:120px;pointer-events:none;opacity:.5}
+.bk-radar-ring{fill:none;stroke:rgba(255,107,0,0.18);stroke-width:1}
+.bk-radar-sweep{transform-origin:60px 60px;animation:bkRadarSpin 3.2s linear infinite}
+.bk-radar-blip{fill:rgba(255,107,0,0.7);animation:bkBlipPulse 3.2s ease-in-out infinite}
+@keyframes bkRadarSpin{to{transform:rotate(360deg)}}
+@keyframes bkBlipPulse{0%,80%,100%{opacity:0}85%,95%{opacity:1}}
+
+/* Card 2 — Technology Roadmap: drawing line */
+.bk-c2 .bk-why-icon{background:rgba(26,59,192,0.08)}
+.bk-c2 .bk-why-icon svg{stroke:#1A3BC0}
+.bk-roadmap-wrap{position:absolute;bottom:0;left:0;right:0;height:50px;pointer-events:none}
+.bk-roadmap-path{fill:none;stroke:rgba(26,59,192,0.22);stroke-width:2;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 2.2s var(--ease)}
+.bk-why-card.bk-in .bk-roadmap-path{stroke-dashoffset:0}
+.bk-roadmap-dot{fill:#1A3BC0;opacity:0}
+.bk-why-card.bk-in .bk-roadmap-dot{animation:bkRoadDot 2.2s var(--ease) forwards}
+@keyframes bkRoadDot{0%{opacity:0}15%{opacity:1}95%{opacity:1}100%{opacity:0}}
+
+/* Card 3 — Workflow Optimization: flow visualization */
+.bk-c3 .bk-why-icon{background:rgba(16,185,129,0.1)}
+.bk-c3 .bk-why-icon svg{stroke:#10B981}
+.bk-flow-wrap{position:absolute;inset:0;pointer-events:none}
+.bk-flow-line{stroke:rgba(16,185,129,0.16);stroke-width:1.4;fill:none;stroke-dasharray:5 6;animation:bkDashFlow 2.6s linear infinite}
+@keyframes bkDashFlow{to{stroke-dashoffset:-22}}
+.bk-flow-node{fill:rgba(16,185,129,0.55)}
+
+/* Card 4 — Product Recommendations: card stack */
+.bk-c4 .bk-why-icon{background:rgba(139,92,246,0.1)}
+.bk-c4 .bk-why-icon svg{stroke:#8B5CF6}
+.bk-stack-wrap{position:absolute;bottom:-18px;right:14px;width:64px;height:54px;pointer-events:none}
+.bk-stack-card{position:absolute;width:46px;height:30px;border-radius:6px;background:#fff;border:1px solid rgba(139,92,246,0.25);box-shadow:0 4px 10px rgba(139,92,246,0.12);transition:transform .4s var(--ease)}
+.bk-stack-card:nth-child(1){bottom:0;left:9px;transform:translateY(0) rotate(0deg)}
+.bk-stack-card:nth-child(2){bottom:6px;left:5px;transform:translateY(0) rotate(-6deg)}
+.bk-stack-card:nth-child(3){bottom:12px;left:1px;transform:translateY(0) rotate(-12deg)}
+.bk-why-card:hover .bk-stack-card:nth-child(1){transform:translateY(-4px) rotate(2deg)}
+.bk-why-card:hover .bk-stack-card:nth-child(2){transform:translateY(-9px) rotate(-9deg)}
+.bk-why-card:hover .bk-stack-card:nth-child(3){transform:translateY(-14px) rotate(-16deg)}
+
+/* Card 5 — Growth Strategy: growth graph */
+.bk-c5 .bk-why-icon{background:rgba(245,158,11,0.1)}
+.bk-c5 .bk-why-icon svg{stroke:#F59E0B}
+.bk-growth-wrap{position:absolute;bottom:0;left:0;right:0;height:46px;pointer-events:none}
+.bk-growth-path{fill:none;stroke:rgba(245,158,11,0.25);stroke-width:2;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 2s var(--ease)}
+.bk-why-card.bk-in .bk-growth-path{stroke-dashoffset:0}
+.bk-growth-fill{fill:rgba(245,158,11,0.08);opacity:0;transition:opacity 1.2s var(--ease) .6s}
+.bk-why-card.bk-in .bk-growth-fill{opacity:1}
+
+/* Card 6 — Implementation Planning: blueprint reveal */
+.bk-c6 .bk-why-icon{background:rgba(236,72,153,0.1)}
+.bk-c6 .bk-why-icon svg{stroke:#EC4899}
+.bk-blueprint-wrap{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
+.bk-why-card:hover .bk-blueprint-wrap{opacity:1}
+.bk-blueprint-line{stroke:rgba(236,72,153,0.16);stroke-width:1;fill:none;stroke-dasharray:4 4}
+
+/* ════════════════════════════════════════
+   SECTION 3 — CONSULTATION JOURNEY (horizontal timeline)
+════════════════════════════════════════ */
+.bk-journey{background:#EEF4FF;padding:var(--gap) 0;overflow:hidden}
+.bk-journey-head{text-align:center;margin-bottom:clamp(48px,6vw,80px)}
+.bk-journey-track-wrap{position:relative}
+.bk-journey-line-svg{position:absolute;top:27px;left:0;width:100%;height:6px;pointer-events:none}
+.bk-jline-bg{stroke:rgba(7,26,69,0.08);stroke-width:2;fill:none}
+.bk-jline-fill{stroke:var(--accent-primary);stroke-width:2;fill:none;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2.4s var(--ease)}
+.bk-journey-track-wrap.bk-in .bk-jline-fill{stroke-dashoffset:0}
+.bk-jline-trail{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,107,0,0.7))}
+.bk-journey-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative;z-index:2}
+.bk-jstep{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.bk-journey-track-wrap.bk-in .bk-jstep{opacity:1;transform:translateY(0)}
+.bk-journey-track-wrap.bk-in .bk-jstep:nth-child(1){transition-delay:.05s}
+.bk-journey-track-wrap.bk-in .bk-jstep:nth-child(2){transition-delay:.3s}
+.bk-journey-track-wrap.bk-in .bk-jstep:nth-child(3){transition-delay:.55s}
+.bk-journey-track-wrap.bk-in .bk-jstep:nth-child(4){transition-delay:.8s}
+.bk-journey-track-wrap.bk-in .bk-jstep:nth-child(5){transition-delay:1.05s}
+.bk-journey-track-wrap.bk-in .bk-jstep:nth-child(6){transition-delay:1.3s}
+.bk-jstep-dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2.5px solid #d8e3f8;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--text-light);margin-bottom:16px;transition:border-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
+.bk-journey-track-wrap.bk-in .bk-jstep .bk-jstep-dot{border-color:var(--accent-primary);color:var(--accent-primary);box-shadow:0 0 0 6px rgba(255,107,0,0.1);transform:scale(1.04)}
+.bk-jstep-title{font-family:var(--font-display);font-size:13.5px;font-weight:700;color:var(--text-dark);margin-bottom:6px}
+.bk-jstep-desc{font-size:11.5px;color:var(--text-light);line-height:1.5}
+
+/* ════════════════════════════════════════
+   SECTION 4 — DISCOVER OPPTY SOLUTIONS (interactive spotlight)
+════════════════════════════════════════ */
+.bk-discover{background:#fff;padding:var(--gap) 0;overflow:hidden}
+.bk-discover-head{text-align:center;margin-bottom:clamp(44px,6vw,68px)}
+.bk-discover-layout{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}
+.bk-prod-tabs{display:flex;flex-direction:column;gap:6px}
+.bk-prod-tab{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:var(--radius-md);cursor:pointer;border:1px solid transparent;transition:.3s var(--ease);background:transparent}
+.bk-prod-tab:hover{background:var(--bg-secondary)}
+.bk-prod-tab.active{background:#fff;border-color:#e8eeff;box-shadow:var(--shadow-sm)}
+.bk-prod-tab-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s var(--ease)}
+.bk-prod-tab.active .bk-prod-tab-icon{transform:scale(1.08)}
+.bk-prod-tab-icon svg{width:16px;height:16px;stroke:#fff}
+.bk-prod-tab-text{display:flex;flex-direction:column;line-height:1.25}
+.bk-prod-tab-name{font-size:13.5px;font-weight:700;color:var(--text-dark)}
+.bk-prod-tab-cat{font-size:10.5px;color:var(--text-light);font-weight:500}
+.bk-prod-tab-bar{margin-left:auto;width:3px;height:0;background:var(--accent-primary);border-radius:2px;transition:height .3s var(--ease)}
+.bk-prod-tab.active .bk-prod-tab-bar{height:24px}
+
+.bk-spotlight{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:clamp(28px,4vw,44px);min-height:380px;position:relative;overflow:hidden}
+.bk-spotlight-glass{position:absolute;top:-40%;left:-10%;width:60%;height:180%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.5) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.bk-spotlight.bk-glass-sweep .bk-spotlight-glass{animation:bkGlassSweep 1.1s ease}
+@keyframes bkGlassSweep{to{transform:translateX(220%)}}
+.bk-spotlight-pane{display:none;position:relative;z-index:2}
+.bk-spotlight-pane.active{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;animation:bkPaneIn .5s var(--ease)}
+@keyframes bkPaneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.bk-spotlight-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.bk-spotlight-name{font-family:var(--font-display);font-size:1.7rem;font-weight:800;color:var(--text-dark);margin-bottom:14px;letter-spacing:-.5px}
+.bk-spotlight-desc{font-size:14px;color:var(--text-gray);line-height:1.75;margin-bottom:18px}
+.bk-spotlight-benefit{display:flex;align-items:flex-start;gap:10px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:14px 16px}
+.bk-spotlight-benefit svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.bk-spotlight-benefit-text{font-size:13px;font-weight:600;color:var(--text-dark);line-height:1.5}
+.bk-spotlight-visual{background:#F7FAFF;border-radius:var(--radius-lg);padding:20px;border:1px solid #EEF4FF;min-height:220px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.bk-sv-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;padding:10px 12px;box-shadow:var(--shadow-sm);opacity:0;transform:translateX(-10px);animation:bkSvRowIn .5s var(--ease) forwards}
+.bk-sv-row:nth-child(1){animation-delay:.05s}
+.bk-sv-row:nth-child(2){animation-delay:.15s}
+.bk-sv-row:nth-child(3){animation-delay:.25s}
+.bk-sv-row:nth-child(4){animation-delay:.35s}
+@keyframes bkSvRowIn{to{opacity:1;transform:translateX(0)}}
+.bk-sv-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bk-sv-label{font-size:11.5px;font-weight:600;color:var(--text-dark);flex:1}
+.bk-sv-bar-mini{width:42px;height:5px;border-radius:3px;background:#EEF4FF;overflow:hidden}
+.bk-sv-bar-mini-fill{height:100%;border-radius:3px;width:0%;transition:width 1.2s var(--ease) .4s}
+.bk-spotlight-visual.bk-sv-anim .bk-sv-bar-mini-fill{width:var(--w)}
+
+/* ════════════════════════════════════════
+   SECTION 5 — BOOKING EXPERIENCE (form + benefits)
+════════════════════════════════════════ */
+.bk-booking{position:relative;padding:var(--gap) 0;overflow:hidden;background:linear-gradient(160deg,#fff 0%,#FFF7F0 35%,#EEF4FF 70%,#fff 100%)}
+.bk-booking-glow1{position:absolute;top:-80px;right:-60px;width:460px;height:460px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,107,0,0.08),transparent 65%);animation:bkBlobF1 12s ease-in-out infinite alternate}
+.bk-booking-glow2{position:absolute;bottom:-70px;left:-50px;width:400px;height:400px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(26,59,192,0.07),transparent 65%);animation:bkBlobF2 15s ease-in-out infinite alternate}
+.bk-booking-head{text-align:center;margin-bottom:clamp(44px,6vw,68px);position:relative;z-index:2}
+.bk-booking-split{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,5vw,64px);align-items:start;position:relative;z-index:2}
+
+/* FORM */
+.bk-form-wrap{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(28px,4vw,44px);box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.bk-form-title{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--text-dark);margin-bottom:5px}
+.bk-form-sub{font-size:13px;color:var(--text-light);margin-bottom:26px}
+.bk-form-progress{display:flex;gap:5px;margin-bottom:26px}
+.bk-fp-seg{flex:1;height:3px;border-radius:2px;background:#EEF4FF;overflow:hidden}
+.bk-fp-seg-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary));border-radius:2px;transition:width .4s var(--ease)}
+.bk-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.bk-form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;position:relative}
+.bk-form-group.bk-full{grid-column:1/-1}
+.bk-form-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-light);display:flex;align-items:center;gap:6px}
+.bk-form-label .bk-req{color:var(--accent-primary)}
+.bk-form-input,.bk-form-select,.bk-form-textarea{width:100%;background:#F7FAFF;border:1.5px solid #e8eeff;border-radius:var(--radius-sm);padding:12px 14px;font-family:var(--font-sans);font-size:13.5px;color:var(--text-dark);outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+.bk-form-input:focus,.bk-form-select:focus,.bk-form-textarea:focus{border-color:var(--accent-primary);background:#fff;box-shadow:0 0 0 4px rgba(255,107,0,0.1)}
+.bk-form-input.bk-valid{border-color:#10B981}
+.bk-form-textarea{resize:vertical;min-height:90px;line-height:1.6}
+.bk-form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%235B6F9A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.bk-check-icon{position:absolute;right:13px;top:38px;width:16px;height:16px;opacity:0;transform:scale(.6);transition:.3s var(--ease);pointer-events:none}
+.bk-form-group.bk-checked .bk-check-icon{opacity:1;transform:scale(1)}
+.bk-check-icon svg{stroke:#10B981;width:16px;height:16px}
+
+.bk-form-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent-primary);color:#fff;padding:15px 28px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,107,0,0.3);transition:.25s var(--ease);margin-top:6px;position:relative;overflow:hidden}
+.bk-form-btn:hover{background:var(--accent-secondary);transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,0,0.4)}
+.bk-form-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);transform:translateX(-100%)}
+.bk-form-btn:hover::after{animation:bkLightSweep .55s ease forwards}
+@keyframes bkLightSweep{to{transform:translateX(100%)}}
+
+.bk-form-success{display:none;text-align:center;padding:40px 20px;opacity:0;transform:translateY(10px);transition:.4s var(--ease)}
+.bk-form-success.bk-show{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:1;transform:translateY(0)}
+.bk-success-ring{width:70px;height:70px;border-radius:50%;background:rgba(16,185,129,0.1);border:2px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.bk-success-ring svg{width:30px;height:30px;stroke:#10B981}
+.bk-success-title{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--text-dark)}
+.bk-success-sub{font-size:13px;color:var(--text-gray);max-width:340px}
+
+/* BENEFITS PANEL */
+.bk-benefits-panel{background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(28px,3.6vw,36px);position:sticky;top:100px}
+.bk-bp-title{font-family:var(--font-display);font-size:1.05rem;font-weight:800;color:var(--text-dark);margin-bottom:4px}
+.bk-bp-sub{font-size:12.5px;color:var(--text-light);margin-bottom:22px}
+.bk-bp-list{display:flex;flex-direction:column;gap:4px}
+.bk-bp-item{display:flex;align-items:flex-start;gap:13px;padding:13px 6px;border-bottom:1px solid rgba(7,26,69,0.06);transition:padding-left .3s var(--ease)}
+.bk-bp-item:last-child{border-bottom:none}
+.bk-bp-item:hover{padding-left:6px;background:rgba(255,107,0,0.03);border-radius:8px}
+.bk-bp-num{font-family:var(--font-display);font-size:11px;font-weight:800;color:var(--accent-primary);width:22px;height:22px;border-radius:50%;background:rgba(255,107,0,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.bk-bp-text-title{font-size:13.5px;font-weight:700;color:var(--text-dark);margin-bottom:2px}
+.bk-bp-text-sub{font-size:12px;color:var(--text-gray);line-height:1.5}
+.bk-bp-foot{margin-top:20px;padding-top:18px;border-top:1px solid rgba(7,26,69,0.07);display:flex;align-items:center;gap:10px}
+.bk-bp-foot-icon{width:32px;height:32px;border-radius:8px;background:rgba(16,185,129,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bk-bp-foot-icon svg{width:15px;height:15px;stroke:#10B981}
+.bk-bp-foot-text{font-size:12px;color:var(--text-gray);font-weight:600}
+
+/* ════════════════════════════════════════
+   SECTION 6 — TRUST & SUCCESS (mesh gradient + counters)
+════════════════════════════════════════ */
+.bk-trust{position:relative;padding:var(--gap) 0;overflow:hidden}
+.bk-trust-bg{position:absolute;inset:0;background:linear-gradient(135deg,#071A45 0%,#0C2280 35%,#071A45 65%,#0a1540 100%)}
+.bk-trust-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.025) 1px,transparent 1px);background-size:36px 36px}
+.bk-trust-glow-orange{position:absolute;top:-100px;right:-60px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,0.2),transparent 60%);animation:bkGlowDrift 9s ease-in-out infinite alternate;pointer-events:none}
+.bk-trust-glow-blue{position:absolute;bottom:-80px;left:-40px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(26,59,192,0.24),transparent 60%);animation:bkGlowDrift 12s ease-in-out infinite alternate-reverse;pointer-events:none}
+@keyframes bkGlowDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(34px,42px) scale(1.1)}}
+.bk-trust-inner{position:relative;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.bk-trust-headline{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:#fff;margin-bottom:18px}
+.bk-trust-headline .bk-tha{color:var(--accent-primary)}
+.bk-trust-desc{font-size:14.5px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:36px;max-width:420px}
+.bk-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bk-stat-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:22px;backdrop-filter:blur(8px);transition:transform .35s var(--ease),background .35s var(--ease)}
+.bk-stat-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.09)}
+.bk-stat-num{font-family:var(--font-display);font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:800;color:#fff;line-height:1;margin-bottom:6px;display:block}
+.bk-stat-num .bk-stat-accent{color:var(--accent-primary)}
+.bk-stat-label{font-size:11.5px;font-weight:600;letter-spacing:.6px;color:rgba(255,255,255,0.5);text-transform:uppercase}
+
+/* Right: connected ecosystem viz */
+.bk-trust-viz-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.bk-trust-svg{width:100%;max-width:420px;height:auto;overflow:visible}
+.bk-tv-path{fill:none;stroke:rgba(255,107,0,0.22);stroke-width:1.5;stroke-dasharray:6 6;animation:bkDashFlow2 3s linear infinite}
+@keyframes bkDashFlow2{to{stroke-dashoffset:-24}}
+.bk-tv-node-bg{fill:rgba(255,255,255,0.07);stroke:rgba(255,255,255,0.14);stroke-width:1}
+.bk-tv-node-text{font-family:'Space Grotesk',sans-serif;font-size:8.5px;font-weight:700;fill:rgba(255,255,255,0.8);text-anchor:middle;dominant-baseline:central}
+.bk-tv-center-bg{fill:rgba(255,107,0,0.16);stroke:rgba(255,107,0,0.4);stroke-width:1.5}
+.bk-tv-center-text{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.bk-tv-ring{fill:none;stroke:rgba(255,107,0,0.12);stroke-width:1;animation:bkRingGrow 4s ease-in-out infinite}
+@keyframes bkRingGrow{0%,100%{r:34;opacity:.35}50%{r:42;opacity:.85}}
+.bk-tv-dot{fill:rgba(255,107,0,0.9);filter:drop-shadow(0 0 3px rgba(255,107,0,.7));opacity:0}
+
+/* ════════════════════════════════════════
+   FINAL CTA
+════════════════════════════════════════ */
+.bk-cta{position:relative;padding:var(--gap) 0 0;overflow:hidden;margin-top:clamp(40px,6vw,70px);background:linear-gradient(165deg,#FFF7F0 0%,#FFF0E5 25%,#F7FAFF 60%,#EEF4FF 100%)}
+.bk-cta::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,107,0,0.04) 1px,transparent 1px);background-size:32px 32px}
+.bk-cta-glow1{position:absolute;top:-100px;right:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,0.08),transparent 60%);pointer-events:none;animation:bkBlobF1 12s ease-in-out infinite alternate}
+.bk-cta-glow2{position:absolute;bottom:-90px;left:-60px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,0.06),transparent 60%);pointer-events:none;animation:bkBlobF2 15s ease-in-out infinite alternate}
+.bk-cta-inner{position:relative;z-index:2;text-align:center;max-width:700px;margin:0 auto;padding-bottom:clamp(60px,7vw,90px)}
+.bk-cta-headline{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;line-height:1.1;color:var(--text-dark);margin-bottom:16px;letter-spacing:-1px}
+.bk-cta-headline .bk-cha{color:var(--accent-primary)}
+.bk-cta-sub{font-size:15px;color:var(--text-gray);line-height:1.8;margin-bottom:40px}
+.bk-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.bk-cta-mag-btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;padding:14px 28px;border-radius:99px;cursor:pointer;border:none;transition:.25s var(--ease);position:relative;overflow:hidden}
+.bk-cta-mag-btn.bk-primary{background:var(--accent-primary);color:#fff;box-shadow:0 8px 32px rgba(255,107,0,0.3)}
+.bk-cta-mag-btn.bk-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,107,0,0.4)}
+.bk-cta-mag-btn.bk-secondary{background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);color:var(--text-dark);border:1.5px solid rgba(7,26,69,0.12)}
+.bk-cta-mag-btn.bk-secondary:hover{border-color:var(--accent-primary);color:var(--accent-primary);transform:translateY(-3px)}
+.bk-cta-mag-btn::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%)}
+.bk-cta-mag-btn:hover::after{animation:bkLightSweep .5s ease forwards}
+
+/* ════════════════════════════════════════
+   FOOTER (exact homepage copy)
+════════════════════════════════════════ */
+.bk-footer{background:var(--text-dark);padding:clamp(56px,6vw,80px) 0 0;position:relative;overflow:hidden}
+.bk-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent-primary),var(--blue))}
+.bk-footer-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr 1.4fr;gap:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,60px);border-bottom:1px solid rgba(255,255,255,0.07)}
+.bk-footer-tag{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.65;margin-bottom:28px}
+.bk-footer-tag .o{color:var(--accent-primary)}
+.bk-f-socials{display:flex;gap:10px}
+.bk-f-soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);transition:.3s var(--ease)}
+.bk-f-soc svg{width:14px;height:14px}
+.bk-f-soc:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:translateY(-3px)}
+.bk-f-col-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:20px}
+.bk-f-links li{margin-bottom:9px}
+.bk-f-links a{font-size:13px;color:rgba(255,255,255,0.35);transition:color .2s,padding-left .2s;display:inline-block}
+.bk-f-links a:hover{color:var(--accent-primary);padding-left:5px}
+.bk-f-contact li{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;color:rgba(255,255,255,0.35)}
+.bk-f-contact svg{width:13px;height:13px;color:var(--accent-primary);flex-shrink:0}
+.bk-f-contact a{color:rgba(255,255,255,0.35);transition:color .2s}
+.bk-f-contact a:hover{color:var(--accent-primary)}
+.bk-footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0 28px;flex-wrap:wrap;gap:12px}
+.bk-f-copy{font-size:11px;color:rgba(255,255,255,0.2)}
+.bk-f-motto{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:1px}
+.bk-f-motto .o{color:var(--accent-primary)}
+.bk-f-motto .w{color:rgba(255,255,255,0.4)}
+
+.bk-scroll-top{position:fixed;bottom:32px;right:32px;z-index:999;width:44px;height:44px;border-radius:50%;background:var(--accent-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 28px var(--accent-glow);opacity:0;transform:translateY(16px) scale(.85);transition:.3s var(--ease)}
+.bk-scroll-top.show{opacity:1;transform:translateY(0) scale(1)}
+.bk-scroll-top:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 40px var(--accent-glow)}
+.bk-scroll-top svg{width:18px;height:18px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1023px){
+  .bk-nav-wrapper{width:calc(100% - 24px)}
+  .bk-nav-menu{display:none}
+  .bk-hero-inner{flex-direction:column;padding-top:110px;gap:40px}
+  .bk-hero-left{max-width:560px;text-align:center;align-items:center;display:flex;flex-direction:column}
+  .bk-hero-btns{justify-content:center}
+  .bk-why-grid{grid-template-columns:1fr 1fr}
+  .bk-journey-steps{grid-template-columns:repeat(3,1fr);row-gap:36px}
+  .bk-journey-line-svg{display:none}
+  .bk-discover-layout{grid-template-columns:1fr}
+  .bk-prod-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .bk-prod-tab{flex-direction:column;text-align:center;gap:8px;padding:12px 8px}
+  .bk-prod-tab-text{align-items:center}
+  .bk-prod-tab-bar{display:none}
+  .bk-spotlight-pane.active{grid-template-columns:1fr}
+  .bk-booking-split{grid-template-columns:1fr}
+  .bk-benefits-panel{position:static}
+  .bk-trust-inner{grid-template-columns:1fr}
+  .bk-trust-viz-wrap{display:none}
+  .bk-footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:640px){
+  .bk-hero-h1{font-size:clamp(1.9rem,8vw,2.3rem)}
+  .bk-why-grid{grid-template-columns:1fr}
+  .bk-journey-steps{grid-template-columns:repeat(2,1fr)}
+  .bk-prod-tabs{grid-template-columns:repeat(2,1fr)}
+  .bk-form-row{grid-template-columns:1fr}
+  .bk-stat-grid{grid-template-columns:1fr 1fr}
+  .bk-footer-grid{grid-template-columns:1fr}
+  .bk-footer-bottom{flex-direction:column;text-align:center}
+  .bk-cta-btns{flex-direction:column;align-items:center}
+  .bk-hero-btns{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div class="bk-nav-wrapper">
+  <nav class="bk-navbar" id="bkNavbar">
+    <a href="index.html" class="bk-logo-btn">
+      <div style="display:flex;align-items:center;height:32px">
+        <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
+          <path d="M13.5 28.5 L7 35" stroke="#071A45" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M36 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M51 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M64 14.5 H72" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M79 14.5 L84 24.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          <path d="M89 7 H98 V16" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div style="width:1px;height:26px;background:rgba(15,45,107,0.15);margin:0 12px;"></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+          <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--text-dark);text-transform:uppercase;">TechHub</span>
+          <span style="font-size:7.5px;font-weight:600;letter-spacing:.08em;color:var(--text-light);text-transform:uppercase;">Private Limited</span>
+        </div>
+      </div>
+    </a>
+    <ul class="bk-nav-menu">
+    <li class="bk-nav-item">
+        <a href="index.html" class="bk-nav-link">Home</a>
+    </li>
+
+    <li class="bk-nav-item">
+        <a href="products.html" class="bk-nav-link">Products</a>
+    </li>
+
+    <li class="bk-nav-item">
+        <a href="about.html" class="bk-nav-link">About</a>
+    </li>
+
+    <li class="bk-nav-item">
+        <a href="connect.html" class="bk-nav-link">Connect</a>
+    </li>
+</ul>
+    <div>
+    <button class="bk-cta-btn"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Book Consultation
+    </button>
+</div>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════ -->
+<section class="bk-hero" id="bkHero">
+  <div class="bk-hero-bg">
+    <canvas id="bkParticleCanvas" class="bk-hero-canvas"></canvas>
+  </div>
+  <div class="bk-hero-overlay"></div>
+  <div class="bk-hero-overlay-grad"></div>
+  <div class="bk-hero-beam">
+    <div class="bk-beam-strip bk-bs1"></div>
+    <div class="bk-beam-strip bk-bs2"></div>
+    <div class="bk-beam-strip bk-bs3"></div>
+    <div class="bk-beam-strip bk-bs4"></div>
+  </div>
+  <div class="bk-hero-grid"></div>
+
+  <div class="bk-hero-inner">
+    <div class="bk-hero-left">
+      <div class="bk-hero-label">
+        <span class="bk-hero-label-dot"></span>
+        BOOK CONSULTATION
+      </div>
+      <h1 class="bk-hero-h1">Let's Build Your<br><span class="bk-h1-accent">Digital Future Together</span></h1>
+      <p class="bk-hero-sub">Discover how Oppty's ecosystem of intelligent business solutions can help streamline operations, empower teams and accelerate growth.</p>
+      <div class="bk-hero-btns">
+        <button class="bk-btn-primary" onclick="document.getElementById('bkBookingSection').scrollIntoView({behavior:'smooth'})">
+          Schedule Consultation
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="bk-btn-ghost" onclick="document.getElementById('bkDiscover').scrollIntoView({behavior:'smooth'})">Explore Solutions</button>
+      </div>
+    </div>
+
+    <!-- Premium Consultation Dashboard -->
+    <div class="bk-hero-right">
+      <div class="bk-dash-panel" id="bkDashPanel">
+        <div class="bk-dash-head">
+          <div class="bk-dash-title">Consultation Snapshot</div>
+          <div class="bk-dash-live"><span class="bk-dash-live-dot"></span>LIVE</div>
+        </div>
+        <div class="bk-dash-rows">
+          <div class="bk-dash-row">
+            <div class="bk-dash-row-icon" style="background:#FF6B00"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div class="bk-dash-row-text"><div class="bk-dash-row-name">Business Assessment</div><div class="bk-dash-row-sub">Analyzing workflows</div></div>
+            <div class="bk-dash-row-bar"><div class="bk-dash-row-fill" style="--w:88%;background:linear-gradient(90deg,#FF6B00,#FF8533)"></div></div>
+          </div>
+          <div class="bk-dash-row">
+            <div class="bk-dash-row-icon" style="background:#1A3BC0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+            <div class="bk-dash-row-text"><div class="bk-dash-row-name">Technology Roadmap</div><div class="bk-dash-row-sub">Planning next steps</div></div>
+            <div class="bk-dash-row-bar"><div class="bk-dash-row-fill" style="--w:64%;background:linear-gradient(90deg,#1A3BC0,#3b5fe0)"></div></div>
+          </div>
+          <div class="bk-dash-row">
+            <div class="bk-dash-row-icon" style="background:#10B981"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+            <div class="bk-dash-row-text"><div class="bk-dash-row-name">Workflow Optimization</div><div class="bk-dash-row-sub">Reducing inefficiency</div></div>
+            <div class="bk-dash-row-bar"><div class="bk-dash-row-fill" style="--w:76%;background:linear-gradient(90deg,#10B981,#34d399)"></div></div>
+          </div>
+          <div class="bk-dash-row">
+            <div class="bk-dash-row-icon" style="background:#8B5CF6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <div class="bk-dash-row-text"><div class="bk-dash-row-name">Product Ecosystem</div><div class="bk-dash-row-sub">Matching ideal fit</div></div>
+            <div class="bk-dash-row-bar"><div class="bk-dash-row-fill" style="--w:92%;background:linear-gradient(90deg,#8B5CF6,#a78bfa)"></div></div>
+          </div>
+        </div>
+        <div class="bk-dash-foot">
+          <div><div class="bk-dash-foot-label">Growth Strategy</div><div class="bk-dash-foot-val">Aligning now</div></div>
+          <div class="bk-dash-loader"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — WHY BOOK A CONSULTATION
+═══════════════════════════════════════ -->
+<section class="bk-why" id="bkWhy">
+  <div class="bk-wrap">
+    <div class="bk-why-head bk-reveal bk-up">
+      <div class="bk-eyebrow" style="justify-content:center">WHY CONSULT</div>
+      <h2 class="bk-section-title">More Than A Meeting.<br><span class="bk-accent">A Strategic Growth Conversation.</span></h2>
+    </div>
+
+    <div class="bk-why-grid">
+
+      <!-- Card 1: Business Assessment — radar scan -->
+      <div class="bk-why-card bk-c1 bk-reveal bk-up">
+        <div class="bk-radar-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="50" class="bk-radar-ring"/>
+            <circle cx="60" cy="60" r="32" class="bk-radar-ring"/>
+            <circle cx="60" cy="60" r="14" class="bk-radar-ring"/>
+            <g class="bk-radar-sweep">
+              <path d="M60 60 L60 10 A50 50 0 0 1 95 25 Z" fill="rgba(255,107,0,0.12)"/>
+            </g>
+            <circle cx="78" cy="38" r="2.5" class="bk-radar-blip"/>
+            <circle cx="40" cy="78" r="2" class="bk-radar-blip" style="animation-delay:1s"/>
+          </svg>
+        </div>
+        <div class="bk-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-8"/></svg></div>
+        <div class="bk-why-title">Business Assessment</div>
+        <p class="bk-why-desc">Analyze existing workflows and identify opportunities for improvement across your organization.</p>
+      </div>
+
+      <!-- Card 2: Technology Roadmap — drawing line -->
+      <div class="bk-why-card bk-c2 bk-reveal bk-up" style="transition-delay:.06s">
+        <div class="bk-roadmap-wrap" aria-hidden="true">
+          <svg viewBox="0 0 320 50" preserveAspectRatio="none" width="100%" height="50">
+            <path class="bk-roadmap-path" d="M0 40 Q40 35 80 25 Q120 15 160 20 Q200 25 240 12 Q280 4 320 8"/>
+            <circle class="bk-roadmap-dot" r="3.5" cx="320" cy="8"/>
+          </svg>
+        </div>
+        <div class="bk-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+        <div class="bk-why-title">Technology Roadmap</div>
+        <p class="bk-why-desc">Build a future-ready digital strategy aligned with where your business is headed.</p>
+      </div>
+
+      <!-- Card 3: Workflow Optimization — flow viz -->
+      <div class="bk-why-card bk-c3 bk-reveal bk-up" style="transition-delay:.12s">
+        <div class="bk-flow-wrap" aria-hidden="true">
+          <svg viewBox="0 0 300 200" width="100%" height="100%" preserveAspectRatio="none">
+            <path class="bk-flow-line" d="M260 30 L210 70 L240 130 L190 180"/>
+            <path class="bk-flow-line" d="M280 90 L230 110" style="animation-delay:.7s"/>
+            <circle class="bk-flow-node" cx="260" cy="30" r="3"/>
+            <circle class="bk-flow-node" cx="210" cy="70" r="3"/>
+            <circle class="bk-flow-node" cx="240" cy="130" r="3"/>
+          </svg>
+        </div>
+        <div class="bk-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <div class="bk-why-title">Workflow Optimization</div>
+        <p class="bk-why-desc">Improve productivity and reduce inefficiencies through smarter, connected processes.</p>
+      </div>
+
+      <!-- Card 4: Product Recommendations — card stack -->
+      <div class="bk-why-card bk-c4 bk-reveal bk-up" style="transition-delay:.18s">
+        <div class="bk-stack-wrap" aria-hidden="true">
+          <div class="bk-stack-card"></div>
+          <div class="bk-stack-card"></div>
+          <div class="bk-stack-card"></div>
+        </div>
+        <div class="bk-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div class="bk-why-title">Product Recommendations</div>
+        <p class="bk-why-desc">Discover the ideal Oppty solutions matched precisely to your business needs.</p>
+      </div>
+
+      <!-- Card 5: Growth Strategy — growth graph -->
+      <div class="bk-why-card bk-c5 bk-reveal bk-up" style="transition-delay:.24s">
+        <div class="bk-growth-wrap" aria-hidden="true">
+          <svg viewBox="0 0 320 46" preserveAspectRatio="none" width="100%" height="46">
+            <path class="bk-growth-fill" d="M0 46 L0 38 Q50 30 100 22 Q150 14 200 18 Q260 10 320 2 L320 46 Z"/>
+            <path class="bk-growth-path" d="M0 38 Q50 30 100 22 Q150 14 200 18 Q260 10 320 2"/>
+          </svg>
+        </div>
+        <div class="bk-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div class="bk-why-title">Growth Strategy</div>
+        <p class="bk-why-desc">Align technology investments with your most important business goals.</p>
+      </div>
+
+      <!-- Card 6: Implementation Planning — blueprint reveal -->
+      <div class="bk-why-card bk-c6 bk-reveal bk-up" style="transition-delay:.3s">
+        <div class="bk-blueprint-wrap" aria-hidden="true">
+          <svg viewBox="0 0 300 200" width="100%" height="100%" preserveAspectRatio="none">
+            <line class="bk-blueprint-line" x1="0" y1="40" x2="300" y2="40"/>
+            <line class="bk-blueprint-line" x1="0" y1="90" x2="300" y2="90"/>
+            <line class="bk-blueprint-line" x1="0" y1="140" x2="300" y2="140"/>
+            <line class="bk-blueprint-line" x1="60" y1="0" x2="60" y2="200"/>
+            <line class="bk-blueprint-line" x1="200" y1="0" x2="200" y2="200"/>
+            <rect x="60" y="40" width="140" height="50" fill="none" stroke="rgba(236,72,153,0.25)" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="bk-why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="bk-why-title">Implementation Planning</div>
+        <p class="bk-why-desc">Create a practical execution roadmap from decision to deployment.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — CONSULTATION JOURNEY
+═══════════════════════════════════════ -->
+<section class="bk-journey" id="bkJourney">
+  <div class="bk-wrap">
+    <div class="bk-journey-head bk-reveal bk-up">
+      <div class="bk-eyebrow" style="justify-content:center">HOW IT WORKS</div>
+      <h2 class="bk-section-title">Simple. Strategic. <span class="bk-accent">Effective.</span></h2>
+    </div>
+
+    <div class="bk-journey-track-wrap" id="bkJourneyTrack">
+      <svg class="bk-journey-line-svg" viewBox="0 0 1200 6" preserveAspectRatio="none">
+        <line class="bk-jline-bg" x1="56" y1="3" x2="1144" y2="3"/>
+        <line class="bk-jline-fill" id="bkJlineFill" x1="56" y1="3" x2="1144" y2="3"/>
+      </svg>
+      <div class="bk-journey-steps">
+        <div class="bk-jstep"><div class="bk-jstep-dot">1</div><div class="bk-jstep-title">Book Consultation</div><div class="bk-jstep-desc">Pick a time that works for you</div></div>
+        <div class="bk-jstep"><div class="bk-jstep-dot">2</div><div class="bk-jstep-title">Business Discovery</div><div class="bk-jstep-desc">We learn about your operations</div></div>
+        <div class="bk-jstep"><div class="bk-jstep-dot">3</div><div class="bk-jstep-title">Needs Assessment</div><div class="bk-jstep-desc">Identify real gaps and goals</div></div>
+        <div class="bk-jstep"><div class="bk-jstep-dot">4</div><div class="bk-jstep-title">Solution Design</div><div class="bk-jstep-desc">Match the right Oppty products</div></div>
+        <div class="bk-jstep"><div class="bk-jstep-dot">5</div><div class="bk-jstep-title">Implementation Roadmap</div><div class="bk-jstep-desc">Plan rollout step by step</div></div>
+        <div class="bk-jstep"><div class="bk-jstep-dot">6</div><div class="bk-jstep-title">Business Growth</div><div class="bk-jstep-desc">Scale with a connected platform</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — DISCOVER OPPTY SOLUTIONS
+═══════════════════════════════════════ -->
+<section class="bk-discover" id="bkDiscover">
+  <div class="bk-wrap">
+    <div class="bk-discover-head bk-reveal bk-up">
+      <div class="bk-eyebrow" style="justify-content:center">WHAT WE EXPLORE</div>
+      <h2 class="bk-section-title">Solutions Tailored <span class="bk-accent">To Your Business</span></h2>
+    </div>
+
+    <div class="bk-discover-layout bk-reveal bk-up" style="transition-delay:.1s">
+      <div class="bk-prod-tabs" id="bkProdTabs">
+        <!-- tabs injected by JS -->
+      </div>
+      <div class="bk-spotlight" id="bkSpotlight">
+        <div class="bk-spotlight-glass"></div>
+        <!-- panes injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — BOOKING EXPERIENCE
+═══════════════════════════════════════ -->
+<section class="bk-booking" id="bkBookingSection">
+  <div class="bk-booking-glow1"></div>
+  <div class="bk-booking-glow2"></div>
+  <div class="bk-wrap">
+    <div class="bk-booking-head bk-reveal bk-up">
+      <div class="bk-eyebrow" style="justify-content:center">SCHEDULE YOUR SESSION</div>
+      <h2 class="bk-section-title">Start Your <span class="bk-accent">Transformation Journey</span></h2>
+    </div>
+
+    <div class="bk-booking-split">
+
+      <!-- LEFT: Form -->
+      <div class="bk-reveal bk-left">
+        <div class="bk-form-wrap">
+          <div class="bk-form-title">Book Your Consultation</div>
+          <div class="bk-form-sub">Tell us about your business — we'll prepare a session tailored to your goals.</div>
+          <div class="bk-form-progress">
+            <div class="bk-fp-seg"><div class="bk-fp-seg-fill" id="bkFpSeg1"></div></div>
+            <div class="bk-fp-seg"><div class="bk-fp-seg-fill" id="bkFpSeg2"></div></div>
+            <div class="bk-fp-seg"><div class="bk-fp-seg-fill" id="bkFpSeg3"></div></div>
+            <div class="bk-fp-seg"><div class="bk-fp-seg-fill" id="bkFpSeg4"></div></div>
+          </div>
+
+          <div id="bkContactForm">
+            <div class="bk-form-row">
+              <div class="bk-form-group" data-field="name">
+                <label class="bk-form-label">Full Name <span class="bk-req">*</span></label>
+                <input type="text" class="bk-form-input" id="bkName" placeholder="Your name" oninput="bkValidate(this)"/>
+                <span class="bk-check-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg></span>
+              </div>
+              <div class="bk-form-group" data-field="email">
+                <label class="bk-form-label">Email Address <span class="bk-req">*</span></label>
+                <input type="email" class="bk-form-input" id="bkEmail" placeholder="you@company.com" oninput="bkValidate(this)"/>
+                <span class="bk-check-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg></span>
+              </div>
+            </div>
+            <div class="bk-form-row">
+              <div class="bk-form-group" data-field="phone">
+                <label class="bk-form-label">Phone Number</label>
+                <input type="tel" class="bk-form-input" id="bkPhone" placeholder="+91 98765 43210" oninput="bkValidate(this)"/>
+              </div>
+              <div class="bk-form-group" data-field="company">
+                <label class="bk-form-label">Company Name <span class="bk-req">*</span></label>
+                <input type="text" class="bk-form-input" id="bkCompany" placeholder="Company name" oninput="bkValidate(this)"/>
+                <span class="bk-check-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/></svg></span>
+              </div>
+            </div>
+            <div class="bk-form-row">
+              <div class="bk-form-group">
+                <label class="bk-form-label">Industry</label>
+                <select class="bk-form-select bk-form-input" id="bkIndustry">
+                  <option value="" disabled selected>Select industry</option>
+                  <option>Technology & Software</option>
+                  <option>Retail & E-commerce</option>
+                  <option>Manufacturing</option>
+                  <option>Healthcare</option>
+                  <option>Education</option>
+                  <option>Financial Services</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="bk-form-group">
+                <label class="bk-form-label">Team Size</label>
+                <select class="bk-form-select bk-form-input" id="bkTeamSize">
+                  <option value="" disabled selected>Select team size</option>
+                  <option>1 — 10</option>
+                  <option>11 — 50</option>
+                  <option>51 — 200</option>
+                  <option>201 — 1000</option>
+                  <option>1000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="bk-form-group bk-full">
+              <label class="bk-form-label">Business Challenges</label>
+              <select class="bk-form-select bk-form-input" id="bkChallenge">
+                <option value="" disabled selected>What's the biggest challenge right now?</option>
+                <option>Disconnected tools & manual workflows</option>
+                <option>Hiring & people management</option>
+                <option>Customer relationship & sales tracking</option>
+                <option>Team communication & collaboration</option>
+                <option>Reporting & business visibility</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="bk-form-row">
+              <div class="bk-form-group bk-full">
+                <label class="bk-form-label">Preferred Consultation Date</label>
+                <input type="date" class="bk-form-input" id="bkDate"/>
+              </div>
+            </div>
+            <div class="bk-form-group bk-full">
+              <label class="bk-form-label">Message</label>
+              <textarea class="bk-form-textarea" id="bkMessage" placeholder="Tell us a bit more about what you're hoping to achieve..."></textarea>
+            </div>
+            <button class="bk-form-btn" id="bkSubmitBtn" onclick="bkHandleSubmit()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Book My Consultation
+            </button>
+          </div>
+
+          <div class="bk-form-success" id="bkFormSuccess">
+            <div class="bk-success-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div class="bk-success-title">Consultation Requested!</div>
+            <div class="bk-success-sub">Thank you. Our team will reach out within one business day to confirm your session.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Benefits Panel -->
+      <div class="bk-reveal bk-right" style="transition-delay:.12s">
+        <div class="bk-benefits-panel">
+          <div class="bk-bp-title">What To Expect</div>
+          <div class="bk-bp-sub">A focused, no-pressure session built around your business.</div>
+          <div class="bk-bp-list">
+            <div class="bk-bp-item"><div class="bk-bp-num">1</div><div><div class="bk-bp-text-title">45-Minute Discovery Session</div><div class="bk-bp-text-sub">A focused conversation about your goals and challenges</div></div></div>
+            <div class="bk-bp-item"><div class="bk-bp-num">2</div><div><div class="bk-bp-text-title">Business Assessment</div><div class="bk-bp-text-sub">A clear-eyed look at your current workflows and gaps</div></div></div>
+            <div class="bk-bp-item"><div class="bk-bp-num">3</div><div><div class="bk-bp-text-title">Technology Recommendations</div><div class="bk-bp-text-sub">Guidance tailored to your size, industry and stage</div></div></div>
+            <div class="bk-bp-item"><div class="bk-bp-num">4</div><div><div class="bk-bp-text-title">Product Walkthrough</div><div class="bk-bp-text-sub">A live look at the Oppty products that fit best</div></div></div>
+            <div class="bk-bp-item"><div class="bk-bp-num">5</div><div><div class="bk-bp-text-title">Growth Roadmap</div><div class="bk-bp-text-sub">A practical plan for what comes next</div></div></div>
+            <div class="bk-bp-item"><div class="bk-bp-num">6</div><div><div class="bk-bp-text-title">Follow-Up Report</div><div class="bk-bp-text-sub">A written summary sent straight to your inbox</div></div></div>
+          </div>
+          <div class="bk-bp-foot">
+            <div class="bk-bp-foot-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="bk-bp-foot-text">No obligation. No pressure. Just clarity.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 6 — TRUST & SUCCESS
+═══════════════════════════════════════ -->
+<section class="bk-trust" id="bkTrust">
+  <div class="bk-trust-bg"></div>
+  <div class="bk-trust-glow-orange"></div>
+  <div class="bk-trust-glow-blue"></div>
+  <div class="bk-wrap">
+    <div class="bk-trust-inner">
+      <div class="bk-reveal bk-left">
+        <div class="bk-eyebrow" style="color:rgba(255,255,255,0.45)">PARTNER WITH OPPTY</div>
+        <h2 class="bk-trust-headline">Helping Organizations<br>Work <span class="bk-tha">Smarter</span></h2>
+        <p class="bk-trust-desc">Every consultation is grounded in a connected ecosystem already trusted to run real business operations.</p>
+        <div class="bk-stat-grid">
+          <div class="bk-stat-card"><span class="bk-stat-num"><span class="bk-count-up" data-target="8" data-suffix="+">0</span></span><span class="bk-stat-label">Integrated Products</span></div>
+          <div class="bk-stat-card"><span class="bk-stat-num"><span class="bk-count-up" data-target="100" data-suffix="%">0</span></span><span class="bk-stat-label">Connected Ecosystem</span></div>
+          <div class="bk-stat-card"><span class="bk-stat-num" style="font-size:1.5rem">Future</span><span class="bk-stat-label">Ready Solutions</span></div>
+          <div class="bk-stat-card"><span class="bk-stat-num">24/7</span><span class="bk-stat-label">Support</span></div>
+        </div>
+      </div>
+
+      <div class="bk-trust-viz-wrap bk-reveal bk-right" style="transition-delay:.15s">
+        <svg class="bk-trust-svg" id="bkTrustSvg" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="190" r="38" class="bk-tv-ring"/>
+          <circle cx="200" cy="190" r="28" class="bk-tv-ring" style="animation-delay:.8s"/>
+          <circle cx="200" cy="190" r="34" class="bk-tv-center-bg"/>
+          <text x="200" y="186" class="bk-tv-center-text" font-size="8.5">OPPTY</text>
+          <text x="200" y="197" class="bk-tv-center-text" font-size="6.5" opacity=".7">ECOSYSTEM</text>
+          <g id="bkTrustNodes"></g>
+          <g id="bkTrustDots"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FINAL CTA
+═══════════════════════════════════════ -->
+<section class="bk-cta" id="bkCta">
+  <div class="bk-cta-glow1"></div>
+  <div class="bk-cta-glow2"></div>
+  <div class="bk-wrap">
+    <div class="bk-cta-inner bk-reveal bk-up">
+      <div class="bk-eyebrow" style="justify-content:center">Ready When You Are</div>
+      <h2 class="bk-cta-headline">Ready To Unlock <span class="bk-cha">New Opportunities?</span></h2>
+      <p class="bk-cta-sub">Let's discuss your goals, challenges and vision for the future.</p>
+      <div class="bk-cta-btns">
+        <button class="bk-cta-mag-btn bk-primary" onclick="document.getElementById('bkBookingSection').scrollIntoView({behavior:'smooth'})">
+          Book Consultation
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a href="connect.html" class="bk-cta-mag-btn bk-secondary">Contact Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER (exact copy from all pages)
+═══════════════════════════════════════ -->
+<footer class="bk-footer">
+  <div class="bk-wrap">
+    <div class="bk-footer-grid">
+      <div>
+        <div style="margin-bottom:20px;">
+          <a href="index.html" style="display:inline-flex;text-decoration:none;">
+            <div style="display:flex;align-items:center;height:32px">
+              <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
+                <path d="M13.5 28.5 L7 35" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M36 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M51 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M64 14.5 H72" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M79 14.5 L84 24.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                <path d="M89 7 H98 V16" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <div style="width:1px;height:26px;background:rgba(255,255,255,0.15);margin:0 12px;"></div>
+              <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+                <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.15em;color:#fff;text-transform:uppercase;">TechHub</span>
+                <span style="font-size:7.5px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,0.6);text-transform:uppercase;">Private Limited</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <p class="bk-footer-tag">One Suite. <span class="o">Infinite Possibilities.</span></p>
+        <div class="bk-f-socials">
+          <a href="#" class="bk-f-soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7H10v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="bk-f-soc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" class="bk-f-soc" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="bk-f-soc" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="bk-f-col-title">Company</h4>
+        <ul class="bk-f-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="#">Solutions</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="connect.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="bk-f-col-title">Products</h4>
+        <ul class="bk-f-links">
+          <li><a href="products.html">Taskly</a></li>
+          <li><a href="products.html">Chatly</a></li>
+          <li><a href="products.html">Peoplely</a></li>
+          <li><a href="products.html">Hirely</a></li>
+          <li><a href="products.html">Cliently</a></li>
+          <li><a href="products.html">Learnly</a></li>
+          <li><a href="products.html">Meetly</a></li>
+          <li><a href="products.html">Supportly</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="bk-f-col-title">Get in Touch</h4>
+        <ul class="bk-f-links bk-f-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+            <a href="https://www.oppty.in" target="_blank" rel="noopener">www.oppty.in</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@oppty.in">info@oppty.in</a>
+          </li>
+        </ul>
+        <div style="margin-top:28px;padding:20px;border-radius:14px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.18)">
+          <p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Ready to start?</p>
+          <a href="https://oppty.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent-primary)">
+            Explore the Suite
+            <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="bk-footer-bottom">
+      <p class="bk-f-copy">© 2026 Oppty TechHub Private Limited. All rights reserved.</p>
+      <p class="bk-f-motto"><span class="o">Innovate.</span><span class="w"> Transform.</span><span class="o"> Empower.</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="bk-scroll-top" id="bkScrollTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+'use strict';
+const bkPrefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── PRODUCT DATA ─── */
+const BK_PRODUCTS = [
+  { name:'Taskly',    tag:'Task Management', color:'#3B82F6', icon:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m9 12 2 2 4-4"/>',
+    desc:'Plan projects, assign tasks and track progress in one centralized workspace built for fast-moving teams.',
+    benefit:'Most teams cut planning time significantly within the first few weeks of adoption.' },
+  { name:'Chatly',    tag:'Team Chat',       color:'#10B981', icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    desc:'Bring real-time messaging, channels and secure collaboration into a single connected experience.',
+    benefit:'Replace scattered chat apps with one place your whole team already trusts.' },
+  { name:'Peoplely',  tag:'HRMS',            color:'#8B5CF6', icon:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    desc:'Manage attendance, payroll and performance from a single, intuitive HR dashboard.',
+    benefit:'Give HR teams hours back every month with automated, accurate records.' },
+  { name:'Cliently',  tag:'CRM',             color:'#EF4444', icon:'<path d="M3 3h18v2L14 12v7l-4 3v-10L3 5z"/>',
+    desc:'Track leads, manage relationships and keep every deal moving through a clear sales pipeline.',
+    benefit:'See exactly where every customer relationship stands, at a glance.' },
+  { name:'Meetly',    tag:'Video Meetings',  color:'#F59E0B', icon:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="3"/>',
+    desc:'Host secure, high-quality meetings and collaborate face-to-face from anywhere.',
+    benefit:'One less subscription to manage — meetings live where your work already lives.' },
+  { name:'Hirely',    tag:'Recruitment ATS', color:'#06B6D4', icon:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/><path d="m9 14 2 2 4-4"/>',
+    desc:'Streamline hiring from job posting to onboarding with a smarter applicant pipeline.',
+    benefit:'Find and place the right talent faster, with far less manual tracking.' },
+  { name:'Learnly',   tag:'LMS',             color:'#6366F1', icon:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    desc:'Deliver training, track course progress and grow every employee&#39;s skills with ease.',
+    benefit:'Turn onboarding and upskilling into a measurable, repeatable process.' },
+  { name:'Supportly', tag:'Helpdesk',        color:'#EC4899', icon:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    desc:'Resolve customer tickets faster with smart routing and SLA-aware queues.',
+    benefit:'Deliver support that actually feels fast, even as your customer base grows.' }
+];
+
+/* ─── REVEAL OBSERVER ─── */
+const bkRevObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bk-in'); bkRevObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.bk-reveal').forEach(el => bkRevObs.observe(el));
+
+/* ─── NAVBAR SCROLL ─── */
+(function(){
+  const nav = document.getElementById('bkNavbar');
+  if (!nav) return;
+  const fn = () => nav.classList.toggle('scrolled', window.scrollY > 15);
+  fn();
+  window.addEventListener('scroll', fn, { passive:true });
+})();
+
+/* ─── SCROLL TOP ─── */
+(function(){
+  const btn = document.getElementById('bkScrollTop');
+  if (!btn) return;
+  window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 400), { passive:true });
+  btn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+})();
+
+/* ─── HERO PARTICLE CANVAS ─── */
+(function(){
+  const canvas = document.getElementById('bkParticleCanvas');
+  if (!canvas || bkPrefersReduced) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize(){ W = canvas.width = canvas.parentElement.offsetWidth; H = canvas.height = canvas.parentElement.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize, { passive:true });
+  const COLORS = ['rgba(255,107,0,','rgba(26,59,192,','rgba(255,255,255,'];
+  function mk(){
+    const color = COLORS[Math.floor(Math.random()*COLORS.length)];
+    return { x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.4, vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3, alpha:Math.random()*0.45+0.08, color };
+  }
+  for (let i=0;i<90;i++) particles.push(mk());
+  function lines(){
+    const maxDist = 115;
+    for (let i=0;i<particles.length;i++){
+      for (let j=i+1;j<particles.length;j++){
+        const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if (d < maxDist){
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(255,255,255,${(1-d/maxDist)*0.045})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    lines();
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if (p.x<0||p.x>W) p.vx*=-1;
+      if (p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color + p.alpha + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ─── HERO DASHBOARD: ANIMATE BARS ON VIEW ─── */
+(function(){
+  const panel = document.getElementById('bkDashPanel');
+  if (!panel) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { panel.classList.add('bk-anim'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.3 });
+  obs.observe(panel);
+})();
+
+/* ─── WHY CARDS: trigger bk-in for SVG draw animations ─── */
+(function(){
+  const cards = document.querySelectorAll('.bk-why-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bk-in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  cards.forEach(c => obs.observe(c));
+})();
+
+/* ─── JOURNEY TIMELINE: reveal + line draw ─── */
+(function(){
+  const wrap = document.getElementById('bkJourneyTrack');
+  if (!wrap) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { wrap.classList.add('bk-in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.25 });
+  obs.observe(wrap);
+})();
+
+/* ─── SECTION 4: INTERACTIVE PRODUCT SPOTLIGHT ─── */
+(function(){
+  const tabsWrap = document.getElementById('bkProdTabs');
+  const spotlight = document.getElementById('bkSpotlight');
+  if (!tabsWrap || !spotlight) return;
+
+  BK_PRODUCTS.forEach((p, i) => {
+    // tab
+    const tab = document.createElement('div');
+    tab.className = 'bk-prod-tab' + (i === 0 ? ' active' : '');
+    tab.dataset.index = i;
+    tab.innerHTML = `
+      <div class="bk-prod-tab-icon" style="background:${p.color}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg></div>
+      <div class="bk-prod-tab-text"><span class="bk-prod-tab-name">${p.name}</span><span class="bk-prod-tab-cat">${p.tag}</span></div>
+      <div class="bk-prod-tab-bar"></div>`;
+    tab.addEventListener('click', () => bkSwitchProduct(i));
+    tabsWrap.appendChild(tab);
+
+    // pane
+    const pane = document.createElement('div');
+    pane.className = 'bk-spotlight-pane' + (i === 0 ? ' active' : '');
+    pane.dataset.index = i;
+    const bars = [
+      { label:'Fit for your business', w: 92 },
+      { label:'Implementation speed', w: 78 },
+      { label:'Team adoption', w: 85 },
+      { label:'Ecosystem connectivity', w: 96 }
+    ];
+    pane.innerHTML = `
+      <div>
+        <div class="bk-spotlight-tag" style="color:${p.color}">${p.tag.toUpperCase()}</div>
+        <h3 class="bk-spotlight-name">${p.name}</h3>
+        <p class="bk-spotlight-desc">${p.desc}</p>
+        <div class="bk-spotlight-benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="${p.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          <span class="bk-spotlight-benefit-text">${p.benefit}</span>
+        </div>
+      </div>
+      <div class="bk-spotlight-visual">
+        ${bars.map(b => `
+          <div class="bk-sv-row">
+            <span class="bk-sv-dot" style="background:${p.color}"></span>
+            <span class="bk-sv-label">${b.label}</span>
+            <span class="bk-sv-bar-mini"><span class="bk-sv-bar-mini-fill" style="--w:${b.w}%;background:${p.color}"></span></span>
+          </div>`).join('')}
+      </div>`;
+    spotlight.appendChild(pane);
+  });
+
+  function bkSwitchProduct(idx){
+    tabsWrap.querySelectorAll('.bk-prod-tab').forEach(t => t.classList.toggle('active', +t.dataset.index === idx));
+    spotlight.querySelectorAll('.bk-spotlight-pane').forEach(p => {
+      const isActive = +p.dataset.index === idx;
+      p.classList.toggle('active', isActive);
+      if (isActive) {
+        const vis = p.querySelector('.bk-spotlight-visual');
+        vis.classList.remove('bk-sv-anim');
+        requestAnimationFrame(() => requestAnimationFrame(() => vis.classList.add('bk-sv-anim')));
+      }
+    });
+    if (!bkPrefersReduced){
+      spotlight.classList.remove('bk-glass-sweep');
+      requestAnimationFrame(() => requestAnimationFrame(() => spotlight.classList.add('bk-glass-sweep')));
+    }
+  }
+
+  // trigger initial bar animation
+  const firstVis = spotlight.querySelector('.bk-spotlight-pane.active .bk-spotlight-visual');
+  if (firstVis) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { firstVis.classList.add('bk-sv-anim'); obs.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    obs.observe(firstVis);
+  }
+})();
+
+/* ─── SECTION 5: FORM PROGRESS + VALIDATION ─── */
+function bkValidate(el){
+  const group = el.closest('.bk-form-group');
+  const valid = el.value.trim().length > 1;
+  group.classList.toggle('bk-checked', valid);
+  el.classList.toggle('bk-valid', valid);
+  bkUpdateProgress();
+}
+function bkUpdateProgress(){
+  const fields = [
+    document.getElementById('bkName'),
+    document.getElementById('bkEmail'),
+    document.getElementById('bkPhone'),
+    document.getElementById('bkCompany')
+  ];
+  const segs = [
+    document.getElementById('bkFpSeg1'),
+    document.getElementById('bkFpSeg2'),
+    document.getElementById('bkFpSeg3'),
+    document.getElementById('bkFpSeg4')
+  ];
+  fields.forEach((f, i) => {
+    segs[i].style.width = (f && f.value.trim().length > 1) ? '100%' : '0%';
+  });
+}
+
+/* ─── SECTION 5: SUBMIT HANDLER ─── */
+function bkHandleSubmit(){
+  const name = document.getElementById('bkName').value.trim();
+  const email = document.getElementById('bkEmail').value.trim();
+  const company = document.getElementById('bkCompany').value.trim();
+
+  if (!name || !email || !company) {
+    [document.getElementById('bkName'), document.getElementById('bkEmail'), document.getElementById('bkCompany')].forEach(el => {
+      if (!el.value.trim()) {
+        el.style.borderColor = 'rgba(255,107,0,0.6)';
+        el.style.background  = 'rgba(255,107,0,0.04)';
+        setTimeout(() => { el.style.borderColor = ''; el.style.background = ''; }, 2400);
+      }
+    });
+    return;
+  }
+
+  const btn = document.getElementById('bkSubmitBtn');
+  btn.textContent = 'Submitting...';
+  btn.style.opacity = '.7';
+  btn.style.pointerEvents = 'none';
+
+  setTimeout(() => {
+    document.getElementById('bkContactForm').style.display = 'none';
+    document.getElementById('bkFormSuccess').classList.add('bk-show');
+
+    const phone = document.getElementById('bkPhone').value;
+    const industry = document.getElementById('bkIndustry').value;
+    const teamSize = document.getElementById('bkTeamSize').value;
+    const challenge = document.getElementById('bkChallenge').value;
+    const date = document.getElementById('bkDate').value;
+    const message = document.getElementById('bkMessage').value;
+
+    const subject = encodeURIComponent('Oppty Consultation Request — ' + company);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\nIndustry: ${industry}\nTeam Size: ${teamSize}\nBusiness Challenge: ${challenge}\nPreferred Date: ${date}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:info@oppty.in?subject=${subject}&body=${body}`;
+  }, 900);
+}
+
+/* ─── SECTION 6: TRUST NETWORK VISUALIZATION ─── */
+(function(){
+  const nodesG = document.getElementById('bkTrustNodes');
+  const dotsG  = document.getElementById('bkTrustDots');
+  if (!nodesG) return;
+
+  const CX = 200, CY = 190;
+  const nodes = [
+    { label:'Growth',   angle: 270, r: 115 },
+    { label:'Strategy', angle: 315, r: 130 },
+    { label:'Scale',    angle:   0, r: 140 },
+    { label:'Impact',   angle:  60, r: 130 },
+    { label:'Partner',  angle: 120, r: 130 },
+    { label:'Build',    angle: 180, r: 140 },
+    { label:'Innovate', angle: 225, r: 130 }
+  ];
+
+  nodes.forEach((n, i) => {
+    const rad = n.angle * Math.PI / 180;
+    const nx = CX + n.r * Math.cos(rad);
+    const ny = CY + n.r * Math.sin(rad);
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg','line');
+    path.setAttribute('x1', CX); path.setAttribute('y1', CY);
+    path.setAttribute('x2', nx); path.setAttribute('y2', ny);
+    path.setAttribute('class','bk-tv-path');
+    path.setAttribute('id', 'bkPath'+i);
+    nodesG.appendChild(path);
+
+    const W = 70, H = 32;
+    const bg = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bg.setAttribute('x', nx - W/2); bg.setAttribute('y', ny - H/2);
+    bg.setAttribute('width', W); bg.setAttribute('height', H);
+    bg.setAttribute('rx','10'); bg.setAttribute('class','bk-tv-node-bg');
+    nodesG.appendChild(bg);
+
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('x', nx); lbl.setAttribute('y', ny+1);
+    lbl.setAttribute('class','bk-tv-node-text');
+    lbl.textContent = n.label;
+    nodesG.appendChild(lbl);
+
+    if (!bkPrefersReduced){
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('r','3'); dot.setAttribute('class','bk-tv-dot');
+      const motion = document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      motion.setAttribute('path', `M${CX},${CY} L${nx},${ny}`);
+      motion.setAttribute('dur', (2.2 + i*0.3) + 's');
+      motion.setAttribute('repeatCount','indefinite');
+      motion.setAttribute('begin', (i*0.4) + 's');
+      const op = document.createElementNS('http://www.w3.org/2000/svg','animate');
+      op.setAttribute('attributeName','opacity');
+      op.setAttribute('values','0;0.9;0.9;0');
+      op.setAttribute('dur', (2.2 + i*0.3) + 's');
+      op.setAttribute('repeatCount','indefinite');
+      op.setAttribute('begin', (i*0.4) + 's');
+      dot.appendChild(motion); dot.appendChild(op);
+      dotsG.appendChild(dot);
+    }
+  });
+})();
+
+/* ─── SECTION 6: COUNTER ANIMATION ─── */
+(function(){
+  const counters = document.querySelectorAll('.bk-count-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const dur = 1500, start = performance.now();
+      function step(now){
+        const pct = Math.min((now-start)/dur, 1);
+        const ease = 1 - Math.pow(1-pct, 3);
+        el.textContent = Math.round(ease * target) + suffix;
+        if (pct < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => obs.observe(c));
+})();
+
+/* ─── CTA MAGNETIC BUTTONS ─── */
+(function(){
+  document.querySelectorAll('.bk-cta-mag-btn').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      if (bkPrefersReduced) return;
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width/2) * 0.12;
+      const dy = (e.clientY - r.top - r.height/2) * 0.12;
+      btn.style.transform = `translate(${dx}px,${dy}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+})();
+
+/* ─── REDUCED MOTION OVERRIDE ─── */
+if (bkPrefersReduced) {
+  document.querySelectorAll('*').forEach(el => {
+    el.style.animationDuration = '0.01ms';
+    el.style.transitionDuration = '0.01ms';
+    el.style.animationIterationCount = '1';
+  });
+}
+</script>
+</body>
+</html>

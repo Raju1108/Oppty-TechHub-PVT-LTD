@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connect — Oppty TechHub Private Limited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════════════════════════════════
+   OPPTY CONNECT PAGE — DESIGN TOKENS (EXACT MATCH)
+═══════════════════════════════════════════ */
+:root{
+  --bg-primary:#F7FAFF;--bg-secondary:#EEF4FF;--bg-card:rgba(255,255,255,0.9);
+  --accent-primary:#FF6B00;--accent-secondary:#FF8533;--accent-glow:rgba(255,107,0,0.15);
+  --text-dark:#071A45;--text-medium:#0F2D6B;--text-light:#5B6F9A;--text-gray:#4A5568;
+  --white:#FFFFFF;--blue-deep:#0C2280;--blue:#1A3BC0;
+  --font-sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  --font-display:'Space Grotesk',var(--font-sans);
+  --font-mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --shadow-sm:0 4px 12px rgba(7,26,69,0.03);
+  --shadow-md:0 8px 24px rgba(7,26,69,0.08);
+  --shadow-hover:0 12px 24px rgba(7,26,69,0.1);
+  --radius-xl:20px;--radius-lg:16px;--radius-md:12px;--radius-sm:8px;
+  --gap:clamp(60px,9vw,120px);
+  --border-glass:1px solid rgba(238,244,255,0.8);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-dark);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:var(--accent-primary);border-radius:3px}
+
+/* ── NAVBAR (identical to all pages) ── */
+.cn-nav-wrapper{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);max-width:980px;z-index:1000;display:flex;justify-content:center}
+.cn-navbar{width:100%;height:56px;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 10px 30px -10px rgba(7,26,69,0.1);transition:all .4s var(--ease)}
+.cn-navbar.scrolled{background:rgba(255,255,255,0.92);box-shadow:0 12px 32px -10px rgba(7,26,69,0.15)}
+.cn-logo-btn{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer}
+.cn-nav-menu{display:flex;list-style:none;gap:20px}
+.cn-nav-link{font-size:13px;font-weight:500;color:var(--text-dark);opacity:.7;transition:opacity .2s,color .2s;padding:6px 4px}
+.cn-nav-link:hover,.cn-nav-item.active .cn-nav-link{opacity:1;color:var(--accent-primary)}
+.cn-nav-item{position:relative}
+.cn-nav-item.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent-primary)}
+.cn-cta-btn{background:var(--text-dark);color:white;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;border:none;box-shadow:0 4px 15px rgba(7,26,69,0.2);transition:.2s var(--ease)}
+.cn-cta-btn:hover{background:var(--accent-primary);transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,0,0.35)}
+
+/* ── UTILITIES ── */
+.cn-wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+.cn-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-primary);margin-bottom:16px}
+.cn-eyebrow::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--accent-primary);flex-shrink:0;animation:cnPulseDot 2s infinite alternate}
+@keyframes cnPulseDot{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+.cn-section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;color:var(--text-dark);letter-spacing:-1px}
+.cn-section-title .cn-accent{color:var(--accent-primary)}
+.cn-section-title .cn-blue{color:var(--blue)}
+.cn-reveal{opacity:0;transform:translateY(30px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.cn-reveal.cn-left{transform:translateX(-30px)}
+.cn-reveal.cn-right{transform:translateX(30px)}
+.cn-reveal.cn-up{transform:translateY(30px)}
+.cn-reveal.cn-in{opacity:1;transform:translate(0)}
+
+/* ═══════════════════════════════════════════
+   SECTION 1 — HERO (100vh, dark, immersive)
+═══════════════════════════════════════════ */
+.cn-hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.cn-hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(135deg,#030d26 0%,#071A45 35%,#0a1e52 65%,#071A45 100%)}
+.cn-hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.cn-hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(7,26,69,0.75) 0%,rgba(7,26,69,0.6) 50%,rgba(7,26,69,0.5) 100%)}
+.cn-hero-beam{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,107,0,0.06) 50%,transparent 80%);animation:cnBeamMove 7s ease-in-out infinite alternate}
+@keyframes cnBeamMove{from{transform:translateX(-10%) skewX(-8deg)}to{transform:translateX(10%) skewX(-8deg)}}
+.cn-hero-grid{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px}
+.cn-hero-inner{position:relative;z-index:10;width:100%;display:flex;align-items:center;justify-content:space-between;gap:48px;padding:130px clamp(18px,5vw,64px) 80px;max-width:1280px;margin:0 auto}
+.cn-hero-left{flex:1;max-width:560px;opacity:0;transform:translateX(-24px);animation:cnSlideInL .9s var(--ease) .2s forwards}
+@keyframes cnSlideInL{to{opacity:1;transform:translateX(0)}}
+.cn-hero-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);backdrop-filter:blur(8px);border-radius:99px;padding:6px 16px}
+.cn-hero-label-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-primary);animation:cnPulseDot 1.8s infinite alternate}
+.cn-hero-h1{font-family:var(--font-display);font-size:clamp(2.3rem,5vw,3.8rem);font-weight:800;line-height:1.06;letter-spacing:-1.5px;color:#fff;margin-bottom:22px}
+.cn-hero-h1 .cn-h1-accent{color:var(--accent-primary)}
+.cn-hero-sub{font-size:clamp(14px,1.6vw,16px);color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:36px;max-width:460px}
+.cn-hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.cn-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent-primary);color:#fff;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,107,0,0.35);transition:.25s var(--ease)}
+.cn-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,0,0.45);background:var(--accent-secondary)}
+.cn-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);color:#fff;padding:14px 28px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:.25s var(--ease)}
+.cn-btn-ghost:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.35);transform:translateY(-2px)}
+
+/* ── Communication Hub (right side) ── */
+.cn-hero-right{flex-shrink:0;width:clamp(280px,34vw,420px);opacity:0;transform:translateX(24px);animation:cnSlideInR .9s var(--ease) .45s forwards}
+@keyframes cnSlideInR{to{opacity:1;transform:translateX(0)}}
+.cn-hub-scene{display:flex;align-items:center;justify-content:center;height:420px;position:relative;user-select:none}
+.cn-hub-svg{width:100%;max-width:420px;height:420px;overflow:visible}
+/* Hub core */
+.cn-hub-ring3{fill:none;stroke:rgba(255,107,0,0.08);stroke-width:1;animation:cnRingExpand 4s ease-in-out infinite}
+.cn-hub-ring2{fill:none;stroke:rgba(255,107,0,0.12);stroke-width:1;animation:cnRingExpand 4s ease-in-out .7s infinite}
+.cn-hub-ring1{fill:none;stroke:rgba(255,107,0,0.18);stroke-width:1;animation:cnRingExpand 4s ease-in-out 1.4s infinite}
+@keyframes cnRingExpand{0%,100%{opacity:.4;r:62}50%{opacity:1;r:68}}
+.cn-hub-fill{fill:rgba(7,26,69,0.8);stroke:rgba(255,107,0,0.4);stroke-width:1.5}
+.cn-hub-glow{fill:rgba(255,107,0,0.15);animation:cnGlowPulse 3s ease-in-out infinite}
+@keyframes cnGlowPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.cn-hub-text{font-family:'Space Grotesk',sans-serif;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+/* Connection lines */
+.cn-conn-line{stroke:rgba(255,255,255,0.06);stroke-width:1;fill:none}
+.cn-conn-line-active{stroke:rgba(255,107,0,0.18);stroke-width:1.5;fill:none;stroke-dasharray:5 8;animation:cnDashFlow 3s linear infinite}
+@keyframes cnDashFlow{to{stroke-dashoffset:-26}}
+/* Orbit nodes */
+.cn-orbit-node{cursor:pointer;transition:all .3s var(--ease)}
+.cn-orbit-node:hover .cn-onode-bg{filter:brightness(1.15);stroke-width:2}
+.cn-onode-bg{fill:rgba(255,255,255,0.07);backdrop-filter:blur(8px);stroke:rgba(255,255,255,0.12);stroke-width:1;transition:all .3s;rx:14;ry:14}
+.cn-onode-bg-active{fill:rgba(255,107,0,0.12);stroke:rgba(255,107,0,0.35)}
+.cn-onode-text{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;fill:rgba(255,255,255,0.85);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cn-onode-icon{font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+/* Travelling data dots */
+.cn-data-dot{fill:var(--accent-primary);opacity:0}
+
+/* ═══════════════════════════════════════════
+   SECTION 2 — CONNECT CHANNELS (6 cards)
+═══════════════════════════════════════════ */
+.cn-channels{background:#fff;padding:var(--gap) 0;overflow:hidden}
+.cn-channels-head{text-align:center;margin-bottom:clamp(44px,6vw,72px)}
+.cn-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+.cn-channel-card{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(28px,3.5vw,40px);position:relative;overflow:hidden;cursor:default;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.cn-channel-card:hover{transform:translateY(-7px);border-color:var(--accent-primary);box-shadow:0 20px 48px rgba(7,26,69,0.1)}
+/* Unique icon container per card */
+.cn-card-icon{width:56px;height:56px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative;overflow:hidden;flex-shrink:0}
+.cn-card-icon svg{width:26px;height:26px;position:relative;z-index:1}
+.cn-card-title{font-family:var(--font-display);font-size:1.15rem;font-weight:800;color:var(--text-dark);margin-bottom:10px}
+.cn-card-desc{font-size:13.5px;color:var(--text-gray);line-height:1.65;margin-bottom:18px}
+.cn-card-action{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent-primary);transition:gap .2s}
+.cn-channel-card:hover .cn-card-action{gap:10px}
+.cn-card-action svg{width:12px;height:12px}
+
+/* CARD 1 — Sales: light beam reveal */
+.cn-card-1 .cn-card-icon{background:rgba(255,107,0,0.1)}
+.cn-card-1 .cn-card-icon svg{stroke:#FF6B00}
+.cn-beam-reveal{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cn-beam-line{position:absolute;top:-30px;left:30%;width:2px;height:130%;background:linear-gradient(180deg,transparent,rgba(255,107,0,0.28),transparent);animation:cnBeamSlide 3.5s ease-in-out infinite}
+.cn-beam-line2{left:65%;animation:cnBeamSlide 3.5s ease-in-out 1.6s infinite;opacity:.5}
+@keyframes cnBeamSlide{0%,100%{transform:translateX(-30px) rotate(12deg) scaleY(.5);opacity:0}50%{transform:translateX(30px) rotate(12deg) scaleY(1);opacity:1}}
+
+/* CARD 2 — Support: glow pulse */
+.cn-card-2 .cn-card-icon{background:rgba(16,185,129,0.1)}
+.cn-card-2 .cn-card-icon svg{stroke:#10B981}
+.cn-glow-pulse{position:absolute;bottom:-14px;right:-14px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,0.2),transparent 70%);animation:cnGlowRing 2.8s ease-in-out infinite}
+.cn-glow-pulse2{width:100px;height:100px;bottom:-28px;right:-28px;animation:cnGlowRing 2.8s ease-in-out .9s infinite}
+@keyframes cnGlowRing{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+
+/* CARD 3 — Partnerships: connection animation */
+.cn-card-3 .cn-card-icon{background:rgba(26,59,192,0.08)}
+.cn-card-3 .cn-card-icon svg{stroke:#1A3BC0}
+.cn-conn-anim{position:absolute;inset:0;pointer-events:none}
+.cn-mini-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(26,59,192,0.25)}
+.cn-mini-dot.cp1{top:18%;left:12%;animation:cnMiniPulse 2.2s ease-in-out infinite}
+.cn-mini-dot.cp2{top:30%;left:75%;animation:cnMiniPulse 2.2s ease-in-out .7s infinite}
+.cn-mini-dot.cp3{top:70%;left:20%;animation:cnMiniPulse 2.2s ease-in-out 1.4s infinite}
+.cn-mini-dot.cp4{top:75%;left:70%;animation:cnMiniPulse 2.2s ease-in-out .35s infinite}
+@keyframes cnMiniPulse{0%,100%{transform:scale(1);opacity:.25}50%{transform:scale(2.2);opacity:.7}}
+.cn-conn-svg{position:absolute;inset:0;width:100%;height:100%}
+.cn-conn-svg line{stroke:rgba(26,59,192,0.1);stroke-width:1;stroke-dasharray:3 5;animation:cnDashFlow 2.5s linear infinite}
+
+/* CARD 4 — Careers: upward path */
+.cn-card-4 .cn-card-icon{background:rgba(99,102,241,0.1)}
+.cn-card-4 .cn-card-icon svg{stroke:#6366F1}
+.cn-grow-anim{position:absolute;bottom:0;left:0;right:0;pointer-events:none}
+.cn-grow-svg{width:100%;height:44px}
+.cn-grow-path{fill:none;stroke:rgba(99,102,241,0.2);stroke-width:1.5;stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 2.5s var(--ease)}
+.cn-channel-card.cn-in .cn-grow-path{stroke-dashoffset:0}
+.cn-grow-dot{fill:#6366F1;opacity:0}
+.cn-channel-card.cn-in .cn-grow-dot{animation:cnGrowDot 2.5s var(--ease) forwards}
+@keyframes cnGrowDot{0%{opacity:0;cx:0}80%{opacity:1}100%{opacity:1}}
+
+/* CARD 5 — Demo: ripple */
+.cn-card-5 .cn-card-icon{background:rgba(245,158,11,0.1)}
+.cn-card-5 .cn-card-icon svg{stroke:#F59E0B}
+.cn-ripple-wrap{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.cn-ripple{position:absolute;border-radius:50%;border:1.5px solid rgba(245,158,11,0.2);animation:cnRippleOut 3s ease-out infinite}
+.cn-ripple:nth-child(1){width:60px;height:60px;animation-delay:0s}
+.cn-ripple:nth-child(2){width:100px;height:100px;animation-delay:.9s}
+.cn-ripple:nth-child(3){width:150px;height:150px;animation-delay:1.8s}
+@keyframes cnRippleOut{0%{opacity:.6;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+
+/* CARD 6 — General: message flow */
+.cn-card-6 .cn-card-icon{background:rgba(236,72,153,0.1)}
+.cn-card-6 .cn-card-icon svg{stroke:#EC4899}
+.cn-msg-flow{position:absolute;bottom:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
+.cn-msg-bubble{height:8px;border-radius:4px;background:rgba(236,72,153,0.15);animation:cnMsgAppear 3s ease-in-out infinite}
+.cn-msg-bubble:nth-child(1){width:42px;animation-delay:0s}
+.cn-msg-bubble:nth-child(2){width:28px;animation-delay:.4s}
+.cn-msg-bubble:nth-child(3){width:36px;animation-delay:.8s}
+@keyframes cnMsgAppear{0%,100%{opacity:.2;transform:scaleX(.6)}40%,60%{opacity:.8;transform:scaleX(1)}}
+
+/* ═══════════════════════════════════════════
+   SECTION 3 — GLOBAL PRESENCE (split screen)
+═══════════════════════════════════════════ */
+.cn-global{background:var(--bg-secondary);padding:var(--gap) 0;overflow:hidden}
+.cn-global-head{text-align:center;margin-bottom:clamp(44px,6vw,72px)}
+.cn-global-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start}
+
+/* LEFT: map viz */
+.cn-map-wrap{position:relative;background:linear-gradient(160deg,#071A45 0%,#0C2280 40%,#0a1540 100%);border-radius:var(--radius-xl);overflow:hidden;padding:clamp(24px,4vw,44px);min-height:440px;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(7,26,69,0.18)}
+.cn-map-svg{width:100%;max-width:480px;height:auto;overflow:visible}
+/* map background dots grid */
+.cn-map-grid{fill:rgba(255,255,255,0.03)}
+/* route line */
+.cn-map-route{fill:none;stroke:rgba(255,107,0,0.3);stroke-width:1.5;stroke-dasharray:8 5;stroke-linecap:round;animation:cnRouteDraw 3s ease-in-out infinite alternate}
+@keyframes cnRouteDraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.cn-map-route-path{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:1}
+/* location markers */
+.cn-loc-outer{fill:rgba(255,107,0,0.12);animation:cnLocPulse 2.5s ease-in-out infinite}
+.cn-loc-mid{fill:rgba(255,107,0,0.25);animation:cnLocPulse 2.5s ease-in-out .5s infinite}
+.cn-loc-inner{fill:var(--accent-primary)}
+@keyframes cnLocPulse{0%,100%{r:14;opacity:.5}50%{r:18;opacity:1}}
+.cn-loc-label{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;fill:rgba(255,255,255,0.8);text-anchor:middle}
+.cn-loc-sublabel{font-family:'Inter',sans-serif;font-size:8px;fill:rgba(255,255,255,0.45);text-anchor:middle}
+/* India label */
+.cn-india-text{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;fill:rgba(255,255,255,0.2);text-anchor:middle}
+/* connection arc between cities */
+.cn-city-arc{fill:none;stroke:rgba(255,107,0,0.22);stroke-width:1;stroke-dasharray:5 6;stroke-linecap:round}
+/* travel dot */
+.cn-travel-dot{fill:rgba(255,107,0,0.9);filter:drop-shadow(0 0 4px rgba(255,107,0,.7))}
+.cn-map-glow{position:absolute;pointer-events:none}
+
+/* RIGHT: location cards */
+.cn-locations{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.cn-loc-card{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(22px,3vw,32px);position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.cn-loc-card:hover{transform:translateY(-5px);border-color:var(--accent-primary);box-shadow:0 16px 40px rgba(7,26,69,0.08)}
+.cn-loc-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cn-loc-badge{width:40px;height:40px;border-radius:10px;background:rgba(255,107,0,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cn-loc-badge svg{width:18px;height:18px;stroke:var(--accent-primary)}
+.cn-loc-city{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--text-dark)}
+.cn-loc-state{font-size:11px;font-weight:600;color:var(--text-light);letter-spacing:.5px}
+.cn-loc-address{font-size:13px;color:var(--text-gray);line-height:1.7}
+.cn-loc-address strong{display:block;color:var(--text-dark);font-weight:600;margin-bottom:2px}
+/* glass reflection effect */
+.cn-loc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.6),transparent);pointer-events:none;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+.cn-loc-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:rgba(255,107,0,0.1);color:var(--accent-primary);padding:4px 12px;border-radius:99px;margin-bottom:10px}
+
+/* ═══════════════════════════════════════════
+   SECTION 4 — CONTACT EXPERIENCE
+═══════════════════════════════════════════ */
+.cn-contact{background:#fff;padding:var(--gap) 0;overflow:hidden}
+.cn-contact-head{text-align:center;margin-bottom:clamp(44px,6vw,72px)}
+.cn-contact-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,72px);align-items:start}
+
+/* LEFT: Form */
+.cn-form-wrap{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(28px,4vw,48px);box-shadow:var(--shadow-sm)}
+.cn-form-title{font-family:var(--font-display);font-size:1.25rem;font-weight:800;color:var(--text-dark);margin-bottom:6px}
+.cn-form-sub{font-size:13px;color:var(--text-light);margin-bottom:28px}
+.cn-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.cn-form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.cn-form-group.cn-full{grid-column:1/-1}
+.cn-form-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-light)}
+.cn-form-input,.cn-form-select,.cn-form-textarea{width:100%;background:#F7FAFF;border:1.5px solid #e8eeff;border-radius:var(--radius-sm);padding:12px 14px;font-family:var(--font-sans);font-size:13.5px;color:var(--text-dark);outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.cn-form-input:focus,.cn-form-select:focus,.cn-form-textarea:focus{border-color:var(--accent-primary);background:#fff;box-shadow:0 0 0 3px rgba(255,107,0,0.08)}
+.cn-form-textarea{resize:vertical;min-height:110px;line-height:1.6}
+.cn-form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%235B6F9A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.cn-form-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent-primary);color:#fff;padding:15px 28px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,107,0,0.3);transition:.25s var(--ease);margin-top:4px;position:relative;overflow:hidden}
+.cn-form-btn:hover{background:var(--accent-secondary);transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,0,0.4)}
+.cn-form-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transform:translateX(-100%)}
+.cn-form-btn:hover::after{animation:cnLightSweep .5s ease forwards}
+@keyframes cnLightSweep{to{transform:translateX(100%)}}
+/* form success state */
+.cn-form-success{display:none;text-align:center;padding:32px;opacity:0;transform:translateY(10px);transition:.4s var(--ease)}
+.cn-form-success.cn-show{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:1;transform:translateY(0)}
+.cn-success-icon{width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,0.1);border:2px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.cn-success-icon svg{width:28px;height:28px;stroke:#10B981}
+.cn-success-title{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--text-dark)}
+.cn-success-sub{font-size:13px;color:var(--text-gray)}
+
+/* RIGHT: animated contact showcase */
+.cn-contact-showcase{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.cn-contact-card{background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-xl);padding:clamp(20px,3vw,28px);display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s}
+.cn-contact-card:hover{transform:translateX(6px);border-color:var(--accent-primary)}
+.cn-contact-icon{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cn-contact-icon svg{width:22px;height:22px}
+.cn-contact-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:3px}
+.cn-contact-value{font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--text-dark)}
+.cn-contact-value a{color:var(--text-dark);transition:color .2s}
+.cn-contact-value a:hover{color:var(--accent-primary)}
+/* message delivery animation */
+.cn-msg-delivery{position:absolute;right:18px;top:50%;transform:translateY(-50%);opacity:0}
+.cn-contact-card:hover .cn-msg-delivery{animation:cnMsgDeliver .5s var(--ease) forwards}
+@keyframes cnMsgDeliver{from{opacity:0;transform:translateY(-50%) translateX(12px)}to{opacity:1;transform:translateY(-50%) translateX(0)}}
+.cn-msg-delivery svg{width:16px;height:16px;stroke:var(--accent-primary)}
+/* Hours card */
+.cn-hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cn-hours-block{background:var(--bg-secondary);border-radius:var(--radius-md);padding:16px;transition:.3s var(--ease)}
+.cn-hours-block:hover{background:#fff;box-shadow:var(--shadow-sm)}
+.cn-hours-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:6px}
+.cn-hours-val{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-dark)}
+.cn-hours-sub{font-size:11px;color:var(--text-light);margin-top:2px}
+/* animated "live" indicator */
+.cn-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,0.4);animation:cnLivePulse 2s ease-in-out infinite;margin-right:6px;vertical-align:middle}
+@keyframes cnLivePulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.4)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+/* email path animation */
+.cn-email-path{position:relative;height:3px;background:rgba(255,107,0,0.08);border-radius:2px;margin-top:8px;overflow:hidden}
+.cn-email-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary));border-radius:2px;animation:cnEmailSend 2.8s ease-in-out infinite}
+@keyframes cnEmailSend{0%{width:0%;opacity:1}80%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+
+/* ═══════════════════════════════════════════
+   SECTION 5 — FAQ
+═══════════════════════════════════════════ */
+.cn-faq{background:linear-gradient(160deg,#F7FAFF 0%,#EEF4FF 55%,#F7FAFF 100%);padding:var(--gap) 0;overflow:hidden}
+.cn-faq-head{text-align:center;margin-bottom:clamp(44px,6vw,72px)}
+.cn-faq-wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.cn-faq-item{border-bottom:1px solid rgba(7,26,69,0.07);overflow:hidden}
+.cn-faq-item:first-child{border-top:1px solid rgba(7,26,69,0.07)}
+.cn-faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--text-dark);transition:color .2s}
+.cn-faq-q:hover{color:var(--accent-primary)}
+.cn-faq-q.cn-open{color:var(--accent-primary)}
+.cn-faq-icon{width:28px;height:28px;border-radius:50%;background:var(--bg-secondary);border:1px solid #e8eeff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s,transform .4s var(--ease)}
+.cn-faq-q.cn-open .cn-faq-icon{background:var(--accent-primary);transform:rotate(45deg)}
+.cn-faq-icon svg{width:12px;height:12px;stroke:var(--text-light);transition:stroke .25s}
+.cn-faq-q.cn-open .cn-faq-icon svg{stroke:#fff}
+.cn-faq-body{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.cn-faq-body.cn-open{max-height:220px}
+.cn-faq-body p{font-size:14px;color:var(--text-gray);line-height:1.75;padding:0 4px 20px}
+
+/* ═══════════════════════════════════════════
+   SECTION 6 — LET'S BUILD TOGETHER CTA
+═══════════════════════════════════════════ */
+.cn-cta{position:relative;padding:var(--gap) 0;overflow:hidden}
+/* animated mesh gradient background */
+.cn-cta-bg{position:absolute;inset:0;background:linear-gradient(135deg,#071A45 0%,#0C2280 35%,#071A45 65%,#0a1540 100%)}
+.cn-cta-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.025) 1px,transparent 1px);background-size:36px 36px}
+.cn-cta-glow-orange{position:absolute;top:-100px;right:-60px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,0.18),transparent 60%);animation:cnGlowDrift 8s ease-in-out infinite alternate;pointer-events:none}
+.cn-cta-glow-blue{position:absolute;bottom:-80px;left:-40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(26,59,192,0.22),transparent 60%);animation:cnGlowDrift 11s ease-in-out infinite alternate-reverse;pointer-events:none}
+@keyframes cnGlowDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,40px) scale(1.1)}}
+/* moving light beams */
+.cn-cta-beam1{position:absolute;top:0;left:20%;width:2px;height:100%;background:linear-gradient(180deg,transparent,rgba(255,107,0,0.12),transparent);animation:cnBeamV 5s ease-in-out infinite;pointer-events:none}
+.cn-cta-beam2{position:absolute;top:0;left:65%;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(255,255,255,0.06),transparent);animation:cnBeamV 7s ease-in-out 2.5s infinite;pointer-events:none}
+@keyframes cnBeamV{0%,100%{opacity:0;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+.cn-cta-inner{position:relative;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,96px);align-items:center}
+
+/* Left text */
+.cn-cta-headline{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-1.5px;color:#fff;margin-bottom:18px}
+.cn-cta-headline .cn-cha{color:var(--accent-primary)}
+.cn-cta-sub{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:36px;max-width:440px}
+.cn-cta-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.cn-cta-mag-btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;padding:14px 28px;border-radius:8px;cursor:pointer;border:none;transition:.25s var(--ease);position:relative;overflow:hidden}
+.cn-cta-mag-btn.cn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 8px 32px rgba(255,107,0,0.35)}
+.cn-cta-mag-btn.cn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,107,0,0.5)}
+.cn-cta-mag-btn.cn-secondary{background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.cn-cta-mag-btn.cn-secondary:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.35);transform:translateY(-3px)}
+.cn-cta-mag-btn::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transform:translateX(-100%)}
+.cn-cta-mag-btn:hover::after{animation:cnLightSweep .5s ease forwards}
+/* Final tagline */
+.cn-cta-taglines{display:flex;flex-direction:column;gap:8px}
+.cn-cta-tag-item{font-family:var(--font-display);font-size:13px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:.5px;transition:.3s}
+.cn-cta-tag-item:hover{color:rgba(255,255,255,0.8);transform:translateX(6px)}
+.cn-cta-tag-item span{color:var(--accent-primary)}
+
+/* Right: collaboration network viz */
+.cn-collab-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.cn-collab-svg{width:100%;max-width:400px;height:auto;overflow:visible}
+/* SVG paths for collaboration nodes */
+.cn-col-path{fill:none;stroke:rgba(255,107,0,0.2);stroke-width:1.5;stroke-dasharray:240;stroke-dashoffset:240}
+.cn-col-path.cn-drawn{animation:cnPathDraw 2.5s var(--ease) forwards}
+@keyframes cnPathDraw{to{stroke-dashoffset:0}}
+.cn-col-node-bg{fill:rgba(255,255,255,0.07);stroke:rgba(255,255,255,0.1);stroke-width:1}
+.cn-col-node-text{font-family:'Space Grotesk',sans-serif;font-size:8.5px;font-weight:700;fill:rgba(255,255,255,0.75);text-anchor:middle;dominant-baseline:central}
+.cn-col-center-bg{fill:rgba(255,107,0,0.12);stroke:rgba(255,107,0,0.3);stroke-width:1}
+.cn-col-center-text{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+/* light trail particles */
+.cn-lt-dot{fill:rgba(255,107,0,0.8);filter:drop-shadow(0 0 3px rgba(255,107,0,.6));opacity:0}
+/* growth ring */
+.cn-growth-ring{fill:none;stroke:rgba(255,107,0,0.1);stroke-width:1;animation:cnGrowRing 4s ease-in-out infinite}
+@keyframes cnGrowRing{0%,100%{r:30;opacity:.3}50%{r:38;opacity:.8}}
+
+/* ═══════════════════════════════════════════
+   FOOTER (exact match from all other pages)
+═══════════════════════════════════════════ */
+.cn-footer{background:var(--text-dark);padding:clamp(56px,6vw,80px) 0 0;position:relative;overflow:hidden}
+.cn-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent-primary),var(--blue))}
+.cn-footer-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr 1.4fr;gap:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,60px);border-bottom:1px solid rgba(255,255,255,0.07)}
+.cn-footer-tag{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.65;margin-bottom:28px}
+.cn-footer-tag .o{color:var(--accent-primary)}
+.cn-f-socials{display:flex;gap:10px}
+.cn-f-soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);transition:.3s var(--ease)}
+.cn-f-soc svg{width:14px;height:14px}
+.cn-f-soc:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:translateY(-3px)}
+.cn-f-col-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:20px}
+.cn-f-links li{margin-bottom:9px}
+.cn-f-links a{font-size:13px;color:rgba(255,255,255,0.35);transition:color .2s,padding-left .2s;display:inline-block}
+.cn-f-links a:hover{color:var(--accent-primary);padding-left:5px}
+.cn-f-contact li{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;color:rgba(255,255,255,0.35)}
+.cn-f-contact svg{width:13px;height:13px;color:var(--accent-primary);flex-shrink:0}
+.cn-f-contact a{color:rgba(255,255,255,0.35);transition:color .2s}
+.cn-f-contact a:hover{color:var(--accent-primary)}
+.cn-footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0 28px;flex-wrap:wrap;gap:12px}
+.cn-f-copy{font-size:11px;color:rgba(255,255,255,0.2)}
+.cn-f-motto{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:1px}
+.cn-f-motto .o{color:var(--accent-primary)}
+.cn-f-motto .w{color:rgba(255,255,255,0.4)}
+
+/* scroll top */
+.cn-scroll-top{position:fixed;bottom:32px;right:32px;z-index:999;width:44px;height:44px;border-radius:50%;background:var(--accent-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 28px var(--accent-glow);opacity:0;transform:translateY(16px) scale(.85);transition:.3s var(--ease)}
+.cn-scroll-top.show{opacity:1;transform:translateY(0) scale(1)}
+.cn-scroll-top:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 40px var(--accent-glow)}
+.cn-scroll-top svg{width:18px;height:18px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1023px){
+  .cn-nav-wrapper{width:calc(100% - 24px)}
+  .cn-nav-menu{display:none}
+  .cn-hero-inner{flex-direction:column;padding-top:110px;gap:40px}
+  .cn-hero-left{max-width:560px}
+  .cn-hero-right{width:100%;max-width:380px;margin:0 auto}
+  .cn-cards-grid{grid-template-columns:1fr 1fr}
+  .cn-global-split{grid-template-columns:1fr}
+  .cn-map-wrap{min-height:320px}
+  .cn-contact-split{grid-template-columns:1fr}
+  .cn-cta-inner{grid-template-columns:1fr}
+  .cn-collab-wrap{display:none}
+  .cn-footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:640px){
+  .cn-cards-grid{grid-template-columns:1fr}
+  .cn-form-row{grid-template-columns:1fr}
+  .cn-hours-grid{grid-template-columns:1fr}
+  .cn-footer-grid{grid-template-columns:1fr}
+  .cn-footer-bottom{flex-direction:column;text-align:center}
+  .cn-cta-btns{flex-direction:column;align-items:flex-start}
+  .cn-hero-btns{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div class="cn-nav-wrapper">
+  <nav class="cn-navbar" id="cnNavbar">
+    <a href="index.html" class="cn-logo-btn">
+      <div style="display:flex;align-items:center;height:32px">
+        <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
+          <path d="M13.5 28.5 L7 35" stroke="#071A45" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M36 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M51 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M64 14.5 H72" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M79 14.5 L84 24.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          <path d="M89 7 H98 V16" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div style="width:1px;height:26px;background:rgba(15,45,107,0.15);margin:0 12px;"></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+          <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--text-dark);text-transform:uppercase;">TechHub</span>
+          <span style="font-size:7.5px;font-weight:600;letter-spacing:.08em;color:var(--text-light);text-transform:uppercase;">Private Limited</span>
+        </div>
+      </div>
+    </a>
+    <ul class="cn-nav-menu">
+    <li class="cn-nav-item">
+        <a href="index.html" class="cn-nav-link">Home</a>
+    </li>
+
+    <li class="cn-nav-item">
+        <a href="products.html" class="cn-nav-link">Products</a>
+    </li>
+
+    <li class="cn-nav-item">
+        <a href="about.html" class="cn-nav-link">About</a>
+    </li>
+
+    <li class="cn-nav-item active">
+        <a href="connect.html" class="cn-nav-link">Connect</a>
+    </li>
+</ul>
+    <div>
+    <button class="cta-button"
+        onclick="window.location.href='book.html'">
+        Book Consultation
+    </button>
+</div>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════ -->
+<section class="cn-hero" id="cnHero">
+  <div class="cn-hero-bg">
+    <canvas id="cnParticleCanvas" class="cn-hero-canvas"></canvas>
+  </div>
+  <div class="cn-hero-overlay"></div>
+  <div class="cn-hero-beam"></div>
+  <div class="cn-hero-grid"></div>
+
+  <div class="cn-hero-inner">
+    <div class="cn-hero-left">
+      <div class="cn-hero-label">
+        <span class="cn-hero-label-dot"></span>
+        CONNECT WITH OPPTY
+      </div>
+      <h1 class="cn-hero-h1">
+        Let's Build Something<br>
+        <span class="cn-h1-accent">Extraordinary Together</span>
+      </h1>
+      <p class="cn-hero-sub">
+        Whether you're exploring our products, seeking strategic guidance, planning a digital transformation or looking for support, our team is ready to help.
+      </p>
+      <div class="cn-hero-btns">
+        <button class="cn-btn-primary" onclick="document.getElementById('cnContactSection').scrollIntoView({behavior:'smooth'})">
+          Book Consultation
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="cn-btn-ghost" onclick="document.getElementById('cnChannels').scrollIntoView({behavior:'smooth'})">
+          Contact Team
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Communication Hub -->
+    <div class="cn-hero-right">
+      <div class="cn-hub-scene" id="cnHubScene">
+        <svg class="cn-hub-svg" id="cnHubSvg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Rings -->
+          <circle cx="210" cy="210" r="62" class="cn-hub-ring3"/>
+          <circle cx="210" cy="210" r="48" class="cn-hub-ring2"/>
+          <circle cx="210" cy="210" r="36" class="cn-hub-ring1"/>
+          <!-- Connection lines injected by JS -->
+          <g id="cnHubLines"></g>
+          <!-- Orbit nodes injected by JS -->
+          <g id="cnHubNodes"></g>
+          <!-- Hub center -->
+          <circle cx="210" cy="210" r="40" class="cn-hub-glow"/>
+          <circle cx="210" cy="210" r="32" class="cn-hub-fill"/>
+          <text x="210" y="206" class="cn-hub-text" font-size="9.5">OPPTY</text>
+          <text x="210" y="218" class="cn-hub-text" font-size="7" opacity=".7">HUB</text>
+          <!-- Data dots -->
+          <g id="cnDataDots"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — CONNECT CHANNELS
+═══════════════════════════════════════ -->
+<section class="cn-channels" id="cnChannels">
+  <div class="cn-wrap">
+    <div class="cn-channels-head cn-reveal cn-up">
+      <div class="cn-eyebrow" style="justify-content:center">WAYS TO CONNECT</div>
+      <h2 class="cn-section-title">Choose The Right <span class="cn-accent">Conversation</span></h2>
+    </div>
+
+    <div class="cn-cards-grid">
+
+      <!-- Card 1: Sales -->
+      <div class="cn-channel-card cn-card-1 cn-reveal cn-up">
+        <div class="cn-beam-reveal" aria-hidden="true">
+          <div class="cn-beam-line"></div>
+          <div class="cn-beam-line cn-beam-line2"></div>
+        </div>
+        <div class="cn-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/>
+          </svg>
+        </div>
+        <div class="cn-card-title">Sales</div>
+        <p class="cn-card-desc">Talk with our team about products, solutions and implementation for your organization.</p>
+        <a href="mailto:info@oppty.in?subject=Sales Inquiry" class="cn-card-action">
+          Start conversation
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Card 2: Support -->
+      <div class="cn-channel-card cn-card-2 cn-reveal cn-up" style="transition-delay:.08s">
+        <div class="cn-glow-pulse" aria-hidden="true"></div>
+        <div class="cn-glow-pulse cn-glow-pulse2" aria-hidden="true"></div>
+        <div class="cn-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="cn-card-title">Support</div>
+        <p class="cn-card-desc">Get technical assistance and product guidance from our expert support team.</p>
+        <a href="mailto:info@oppty.in?subject=Support Request" class="cn-card-action">
+          Get help
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Card 3: Partnerships -->
+      <div class="cn-channel-card cn-card-3 cn-reveal cn-up" style="transition-delay:.16s">
+        <div class="cn-conn-anim" aria-hidden="true">
+          <div class="cn-mini-dot cp1"></div>
+          <div class="cn-mini-dot cp2"></div>
+          <div class="cn-mini-dot cp3"></div>
+          <div class="cn-mini-dot cp4"></div>
+          <svg class="cn-conn-svg" viewBox="0 0 320 180">
+            <line x1="48" y1="36" x2="160" y2="63" class="cn-conn-svg line"/>
+            <line x1="240" y1="27" x2="160" y2="63" class="cn-conn-svg line" style="animation-delay:.6s"/>
+            <line x1="64" y1="108" x2="160" y2="63" class="cn-conn-svg line" style="animation-delay:1.2s"/>
+            <line x1="224" y1="99" x2="160" y2="63" class="cn-conn-svg line" style="animation-delay:1.8s"/>
+          </svg>
+        </div>
+        <div class="cn-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>
+          </svg>
+        </div>
+        <div class="cn-card-title">Partnerships</div>
+        <p class="cn-card-desc">Explore collaboration and business opportunities to grow together.</p>
+        <a href="mailto:info@oppty.in?subject=Partnership Inquiry" class="cn-card-action">
+          Partner with us
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Card 4: Careers -->
+      <div class="cn-channel-card cn-card-4 cn-reveal cn-up" style="transition-delay:.24s">
+        <div class="cn-grow-anim" aria-hidden="true">
+          <svg class="cn-grow-svg" viewBox="0 0 320 44" preserveAspectRatio="none">
+            <path class="cn-grow-path" d="M0 38 Q40 30 80 22 Q120 14 160 16 Q200 18 240 9 Q280 2 320 4"/>
+            <circle class="cn-grow-dot" r="3" fill="#6366F1">
+              <animateMotion dur="2.5s" repeatCount="indefinite" begin="0s">
+                <mpath href="#cnGrowPathRef"/>
+              </animateMotion>
+            </circle>
+          </svg>
+        </div>
+        <div class="cn-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div class="cn-card-title">Careers</div>
+        <p class="cn-card-desc">Join our mission and grow with a team building the future of business software.</p>
+        <a href="mailto:info@oppty.in?subject=Career Opportunity" class="cn-card-action">
+          Join the team
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Card 5: Product Demo -->
+      <div class="cn-channel-card cn-card-5 cn-reveal cn-up" style="transition-delay:.32s">
+        <div class="cn-ripple-wrap" aria-hidden="true">
+          <div class="cn-ripple"></div>
+          <div class="cn-ripple"></div>
+          <div class="cn-ripple"></div>
+        </div>
+        <div class="cn-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10 8 16 12 10 16 10 8"/>
+          </svg>
+        </div>
+        <div class="cn-card-title">Product Demo</div>
+        <p class="cn-card-desc">See the Oppty ecosystem in action with a personalized demonstration.</p>
+        <a href="mailto:info@oppty.in?subject=Product Demo Request" class="cn-card-action">
+          Book a demo
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Card 6: General Inquiry -->
+      <div class="cn-channel-card cn-card-6 cn-reveal cn-up" style="transition-delay:.4s">
+        <div class="cn-msg-flow" aria-hidden="true">
+          <div class="cn-msg-bubble"></div>
+          <div class="cn-msg-bubble"></div>
+          <div class="cn-msg-bubble"></div>
+        </div>
+        <div class="cn-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="cn-card-title">General Inquiry</div>
+        <p class="cn-card-desc">Have a question? Reach out for any queries and we'll get back to you quickly.</p>
+        <a href="mailto:info@oppty.in" class="cn-card-action">
+          Say hello
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — GLOBAL PRESENCE
+═══════════════════════════════════════ -->
+<section class="cn-global" id="cnGlobal">
+  <div class="cn-wrap">
+    <div class="cn-global-head cn-reveal cn-up">
+      <div class="cn-eyebrow" style="justify-content:center">OUR LOCATIONS</div>
+      <h2 class="cn-section-title">Built In India.<br><span class="cn-accent">Designed For Global Impact.</span></h2>
+    </div>
+
+    <div class="cn-global-split">
+
+      <!-- LEFT: Map visualization -->
+      <div class="cn-reveal cn-left">
+        <div class="cn-map-wrap">
+          <svg class="cn-map-svg" viewBox="0 0 480 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background grid dots -->
+            <defs>
+              <pattern id="mapGrid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="1" class="cn-map-grid"/>
+              </pattern>
+              <radialGradient id="hyGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="udGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="480" height="500" fill="url(#mapGrid)"/>
+
+            <!-- Stylized India outline -->
+            <path d="M180 50 L280 50 L320 80 L340 130 L330 180 L310 220 L300 270 L290 310 L270 360 L250 400 L240 440 L230 400 L210 360 L190 310 L175 265 L165 210 L158 165 L160 115 L170 80 Z"
+              fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- State boundaries suggestion -->
+            <path d="M180 150 Q240 145 300 155" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <path d="M170 220 Q240 215 310 225" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <text x="240" y="160" class="cn-india-text" font-size="13" opacity=".18">INDIA</text>
+
+            <!-- Connection arc: Udaipur → Hyderabad -->
+            <path id="cnCityArcPath" d="M 175 215 Q 200 268 235 305" fill="none" stroke="rgba(255,107,0,0.22)" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+
+            <!-- Animated route drawing line -->
+            <path d="M 175 215 Q 200 268 235 305"
+              fill="none" stroke="rgba(255,107,0,0.5)" stroke-width="2" stroke-dasharray="8 6"
+              stroke-linecap="round" class="cn-map-route"/>
+
+            <!-- UDAIPUR marker ~ (175, 215) -->
+            <circle cx="175" cy="215" r="18" fill="url(#udGlow)"/>
+            <circle cx="175" cy="215" r="14" class="cn-loc-outer"/>
+            <circle cx="175" cy="215" r="9" class="cn-loc-mid"/>
+            <circle cx="175" cy="215" r="5" class="cn-loc-inner" filter="url(#glow)"/>
+            <text x="175" y="240" class="cn-loc-label" font-size="10">Udaipur</text>
+            <text x="175" y="252" class="cn-loc-sublabel" font-size="8">Rajasthan</text>
+
+            <!-- HYDERABAD marker ~ (235, 305) -->
+            <circle cx="235" cy="305" r="22" fill="url(#hyGlow)"/>
+            <circle cx="235" cy="305" r="17" class="cn-loc-outer" style="animation-delay:.6s"/>
+            <circle cx="235" cy="305" r="11" class="cn-loc-mid" style="animation-delay:.6s"/>
+            <circle cx="235" cy="305" r="6" class="cn-loc-inner" filter="url(#glow)"/>
+            <text x="235" y="331" class="cn-loc-label" font-size="10">Hyderabad</text>
+            <text x="235" y="343" class="cn-loc-sublabel" font-size="8">Telangana</text>
+
+            <!-- Traveling dot along arc -->
+            <circle r="4" class="cn-travel-dot">
+              <animateMotion dur="3s" repeatCount="indefinite" begin="0.5s">
+                <mpath href="#cnCityArcPath"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+            </circle>
+          </svg>
+        </div>
+      </div>
+
+      <!-- RIGHT: Location cards -->
+      <div class="cn-locations cn-reveal cn-right" style="transition-delay:.12s">
+
+        <!-- Hyderabad -->
+        <div class="cn-loc-card">
+          <div class="cn-loc-tag">Headquarters</div>
+          <div class="cn-loc-header">
+            <div class="cn-loc-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cn-loc-city">Hyderabad</div>
+              <div class="cn-loc-state">Telangana, India</div>
+            </div>
+          </div>
+          <div class="cn-loc-address">
+            <strong>108/43, Vijaya Lakshmi Enclave</strong>
+            1st Floor, PJR Enclave Road<br>
+            Gangaram, ICRISAT Colony<br>
+            Hyderabad, Telangana 500050
+          </div>
+        </div>
+
+        <!-- Udaipur -->
+        <div class="cn-loc-card">
+          <div class="cn-loc-tag">Regional Office</div>
+          <div class="cn-loc-header">
+            <div class="cn-loc-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cn-loc-city">Udaipur</div>
+              <div class="cn-loc-state">Rajasthan, India</div>
+            </div>
+          </div>
+          <div class="cn-loc-address">
+            <strong>Plot No 26, 100 Feet Road</strong>
+            Shobhagpura<br>
+            Udaipur, Rajasthan 313011
+          </div>
+        </div>
+
+        <!-- Contact quick links -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px">
+          <a href="mailto:info@oppty.in" style="display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-md);transition:.3s var(--ease);text-decoration:none" onmouseover="this.style.borderColor='#FF6B00'" onmouseout="this.style.borderColor='#e8eeff'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-light)">Email</div>
+              <div style="font-size:12px;font-weight:700;color:var(--text-dark)">info@oppty.in</div>
+            </div>
+          </a>
+          <a href="tel:+919491209900" style="display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border:1px solid #e8eeff;border-radius:var(--radius-md);transition:.3s var(--ease);text-decoration:none" onmouseover="this.style.borderColor='#FF6B00'" onmouseout="this.style.borderColor='#e8eeff'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-light)">Phone</div>
+              <div style="font-size:12px;font-weight:700;color:var(--text-dark)">+91 94912 09900</div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — CONTACT EXPERIENCE
+═══════════════════════════════════════ -->
+<section class="cn-contact" id="cnContactSection">
+  <div class="cn-wrap">
+    <div class="cn-contact-head cn-reveal cn-up">
+      <div class="cn-eyebrow" style="justify-content:center">START THE CONVERSATION</div>
+      <h2 class="cn-section-title">Tell Us About <span class="cn-accent">Your Vision</span></h2>
+    </div>
+
+    <div class="cn-contact-split">
+
+      <!-- LEFT: Form -->
+      <div class="cn-reveal cn-left">
+        <div class="cn-form-wrap">
+          <div class="cn-form-title">Send a Message</div>
+          <div class="cn-form-sub">We read every message and respond within one business day.</div>
+
+          <div id="cnContactForm">
+            <div class="cn-form-row">
+              <div class="cn-form-group">
+                <label class="cn-form-label">Full Name</label>
+                <input type="text" class="cn-form-input" id="cnName" placeholder="Your name" />
+              </div>
+              <div class="cn-form-group">
+                <label class="cn-form-label">Email Address</label>
+                <input type="email" class="cn-form-input" id="cnEmail" placeholder="you@company.com" />
+              </div>
+            </div>
+            <div class="cn-form-row">
+              <div class="cn-form-group">
+                <label class="cn-form-label">Company</label>
+                <input type="text" class="cn-form-input" id="cnCompany" placeholder="Company name" />
+              </div>
+              <div class="cn-form-group">
+                <label class="cn-form-label">Phone</label>
+                <input type="tel" class="cn-form-input" id="cnPhone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="cn-form-group">
+              <label class="cn-form-label">Service Interested In</label>
+              <select class="cn-form-select cn-form-input" id="cnService">
+                <option value="" disabled selected>Select a service</option>
+                <option>Sales — Products & Solutions</option>
+                <option>Support — Technical Assistance</option>
+                <option>Partnerships — Collaboration</option>
+                <option>Careers — Join the Team</option>
+                <option>Product Demo — See Oppty Live</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="cn-form-group">
+              <label class="cn-form-label">Message</label>
+              <textarea class="cn-form-textarea" id="cnMessage" placeholder="Tell us about your project, challenge or vision..."></textarea>
+            </div>
+            <button class="cn-form-btn" id="cnSubmitBtn" onclick="cnHandleSubmit()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Message
+            </button>
+          </div>
+
+          <div class="cn-form-success" id="cnFormSuccess">
+            <div class="cn-success-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 12 2 2 4-4"/>
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+            </div>
+            <div class="cn-success-title">Message Sent!</div>
+            <div class="cn-success-sub">Thank you. We'll get back to you within one business day.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Info Showcase -->
+      <div class="cn-contact-showcase cn-reveal cn-right" style="transition-delay:.12s">
+
+        <!-- Email -->
+        <div class="cn-contact-card">
+          <div class="cn-contact-icon" style="background:rgba(255,107,0,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cn-contact-label">Email Us</div>
+            <div class="cn-contact-value"><a href="mailto:info@oppty.in">info@oppty.in</a></div>
+            <div class="cn-email-path"></div>
+          </div>
+          <div class="cn-msg-delivery">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="cn-contact-card">
+          <div class="cn-contact-icon" style="background:rgba(26,59,192,0.08)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1A3BC0" stroke-width="2" stroke-linecap="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cn-contact-label">Call Us</div>
+            <div class="cn-contact-value"><a href="tel:+919491209900">+91 9491209900</a></div>
+          </div>
+          <div class="cn-msg-delivery">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+
+        <!-- Working Hours -->
+        <div class="cn-hours-grid">
+          <div class="cn-hours-block">
+            <div class="cn-hours-tag">Business Support</div>
+            <div class="cn-hours-val">Mon — Fri</div>
+            <div class="cn-hours-sub">9:00 AM – 6:00 PM IST</div>
+          </div>
+          <div class="cn-hours-block">
+            <div class="cn-hours-tag">Digital Support</div>
+            <div class="cn-hours-val">
+              <span class="cn-live-dot"></span>24/7 Online
+            </div>
+            <div class="cn-hours-sub">Always available</div>
+          </div>
+        </div>
+
+        <!-- Website -->
+        <div class="cn-contact-card">
+          <div class="cn-contact-icon" style="background:rgba(99,102,241,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>
+            </svg>
+          </div>
+          <div>
+            <div class="cn-contact-label">Visit Website</div>
+            <div class="cn-contact-value"><a href="https://oppty.in" target="_blank" rel="noopener">www.oppty.in</a></div>
+          </div>
+          <div class="cn-msg-delivery">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — FAQ
+═══════════════════════════════════════ -->
+<section class="cn-faq" id="cnFaq">
+  <div class="cn-wrap">
+    <div class="cn-faq-head cn-reveal cn-up">
+      <div class="cn-eyebrow" style="justify-content:center">QUESTIONS</div>
+      <h2 class="cn-section-title">Everything You Need <span class="cn-accent">To Know</span></h2>
+    </div>
+
+    <div class="cn-faq-wrap cn-reveal cn-up" style="transition-delay:.1s">
+
+      <div class="cn-faq-item">
+        <button class="cn-faq-q" onclick="cnToggleFaq(this)">
+          What products does Oppty offer?
+          <div class="cn-faq-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="cn-faq-body"><p>Oppty provides a connected ecosystem including Taskly (task management), Chatly (team communication), Peoplely (HRMS), Cliently (CRM), Meetly (video meetings), Hirely (recruitment ATS), Learnly (learning management) and Supportly (helpdesk). Each product works independently and connects natively with the others.</p></div>
+      </div>
+
+      <div class="cn-faq-item">
+        <button class="cn-faq-q" onclick="cnToggleFaq(this)">
+          Can I schedule a product demo?
+          <div class="cn-faq-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="cn-faq-body"><p>Yes. Our team can provide personalized demonstrations based on your business needs. Simply reach out via the contact form above or email us at info@oppty.in and we'll schedule a session at your convenience.</p></div>
+      </div>
+
+      <div class="cn-faq-item">
+        <button class="cn-faq-q" onclick="cnToggleFaq(this)">
+          Do you support startups and enterprises?
+          <div class="cn-faq-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="cn-faq-body"><p>Yes. The Oppty platform scales from 5-person startups to large enterprises without changing tools or workflows. Our architecture adapts to your organization's size and complexity, ensuring you only pay for what you need.</p></div>
+      </div>
+
+      <div class="cn-faq-item">
+        <button class="cn-faq-q" onclick="cnToggleFaq(this)">
+          How quickly can implementation begin?
+          <div class="cn-faq-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="cn-faq-body"><p>Implementation timelines depend on your specific requirements and the products you select. Our team works closely with you to plan onboarding, data migration and training. Contact us to receive a timeline estimate tailored to your situation.</p></div>
+      </div>
+
+      <div class="cn-faq-item">
+        <button class="cn-faq-q" onclick="cnToggleFaq(this)">
+          Are all products available individually or only as a suite?
+          <div class="cn-faq-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="cn-faq-body"><p>You can start with any individual product and expand over time. Each product is purpose-built to deliver standalone value, and integrates natively when used alongside other Oppty products for a fully connected experience.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 6 — LET'S BUILD TOGETHER
+═══════════════════════════════════════ -->
+<section class="cn-cta" id="cnCta">
+  <div class="cn-cta-bg"></div>
+  <div class="cn-cta-glow-orange"></div>
+  <div class="cn-cta-glow-blue"></div>
+  <div class="cn-cta-beam1"></div>
+  <div class="cn-cta-beam2"></div>
+
+  <div class="cn-wrap">
+    <div class="cn-cta-inner">
+      <!-- Left -->
+      <div class="cn-reveal cn-left">
+        <div class="cn-eyebrow" style="color:rgba(255,255,255,0.45)">LET'S BUILD TOGETHER</div>
+        <h2 class="cn-cta-headline">The Future Starts<br>With A <span class="cn-cha">Conversation</span></h2>
+        <p class="cn-cta-sub">Discover how the Oppty ecosystem can help your organization simplify work, connect teams and accelerate growth.</p>
+        <div class="cn-cta-btns">
+          <button class="cn-cta-mag-btn cn-primary" onclick="document.getElementById('cnContactSection').scrollIntoView({behavior:'smooth'})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Consultation
+          </button>
+          <a href="products.html" class="cn-cta-mag-btn cn-secondary">
+            Explore Platform
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="cn-cta-taglines">
+          <div class="cn-cta-tag-item"><span>One Suite.</span> Infinite Possibilities.</div>
+          <div class="cn-cta-tag-item">Manage <span>Work.</span> Connect <span>Teams.</span></div>
+          <div class="cn-cta-tag-item"><span>Grow</span> Businesses.</div>
+        </div>
+      </div>
+
+      <!-- Right: Collaboration Network -->
+      <div class="cn-collab-wrap cn-reveal cn-right" style="transition-delay:.15s">
+        <svg class="cn-collab-svg" id="cnCollabSvg" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Center hub -->
+          <circle cx="200" cy="190" r="38" class="cn-growth-ring"/>
+          <circle cx="200" cy="190" r="28" class="cn-growth-ring" style="animation-delay:.8s"/>
+          <circle cx="200" cy="190" r="34" class="cn-col-center-bg"/>
+          <text x="200" y="186" class="cn-col-center-text" font-size="8.5">OPPTY</text>
+          <text x="200" y="197" class="cn-col-center-text" font-size="6.5" opacity=".7">ECOSYSTEM</text>
+
+          <!-- Partnership nodes -->
+          <!-- Node 1 top -->
+          <path id="cnp1" d="M200 190 L200 75" class="cn-col-path" stroke="rgba(255,107,0,0.25)"/>
+          <rect x="176" y="52" width="48" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="200" y="70" class="cn-col-node-text" font-size="8">Growth</text>
+
+          <!-- Node 2 top-right -->
+          <path id="cnp2" d="M200 190 L310 105" class="cn-col-path" stroke="rgba(255,107,0,0.2)" style="animation-delay:.3s"/>
+          <rect x="288" y="82" width="52" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="314" y="100" class="cn-col-node-text" font-size="8">Strategy</text>
+
+          <!-- Node 3 right -->
+          <path id="cnp3" d="M200 190 L340 190" class="cn-col-path" stroke="rgba(255,107,0,0.2)" style="animation-delay:.6s"/>
+          <rect x="318" y="172" width="52" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="344" y="190" class="cn-col-node-text" font-size="8">Scale</text>
+
+          <!-- Node 4 bottom-right -->
+          <path id="cnp4" d="M200 190 L305 280" class="cn-col-path" stroke="rgba(255,107,0,0.2)" style="animation-delay:.9s"/>
+          <rect x="283" y="258" width="52" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="309" y="276" class="cn-col-node-text" font-size="8">Impact</text>
+
+          <!-- Node 5 bottom-left -->
+          <path id="cnp5" d="M200 190 L95 280" class="cn-col-path" stroke="rgba(255,107,0,0.2)" style="animation-delay:1.2s"/>
+          <rect x="65" y="258" width="52" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="91" y="276" class="cn-col-node-text" font-size="8">Partner</text>
+
+          <!-- Node 6 left -->
+          <path id="cnp6" d="M200 190 L60 190" class="cn-col-path" stroke="rgba(255,107,0,0.2)" style="animation-delay:1.5s"/>
+          <rect x="30" y="172" width="52" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="56" y="190" class="cn-col-node-text" font-size="8">Build</text>
+
+          <!-- Node 7 top-left -->
+          <path id="cnp7" d="M200 190 L90 105" class="cn-col-path" stroke="rgba(255,107,0,0.2)" style="animation-delay:1.8s"/>
+          <rect x="60" y="82" width="52" height="36" rx="10" class="cn-col-node-bg"/>
+          <text x="86" y="100" class="cn-col-node-text" font-size="8">Innovate</text>
+
+          <!-- Light trail dots (animated along paths) -->
+          <circle r="3" class="cn-lt-dot">
+            <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#cnp1"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.9;0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3" class="cn-lt-dot">
+            <animateMotion dur="2.5s" repeatCount="indefinite" begin=".5s"><mpath href="#cnp3"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" repeatCount="indefinite" begin=".5s"/>
+          </circle>
+          <circle r="3" class="cn-lt-dot">
+            <animateMotion dur="3s" repeatCount="indefinite" begin="1.2s"><mpath href="#cnp5"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.9;0" dur="3s" repeatCount="indefinite" begin="1.2s"/>
+          </circle>
+          <circle r="3" class="cn-lt-dot">
+            <animateMotion dur="2.2s" repeatCount="indefinite" begin=".8s"><mpath href="#cnp7"/></animateMotion>
+            <animate attributeName="opacity" values="0;0.9;0" dur="2.2s" repeatCount="indefinite" begin=".8s"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER (exact copy from all pages)
+═══════════════════════════════════════ -->
+<footer class="cn-footer">
+  <div class="cn-wrap">
+    <div class="cn-footer-grid">
+      <div>
+        <div style="margin-bottom:20px;">
+          <a href="index.html" style="display:inline-flex;text-decoration:none;">
+            <div style="display:flex;align-items:center;height:32px">
+              <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
+                <path d="M13.5 28.5 L7 35" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M36 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M51 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M64 14.5 H72" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M79 14.5 L84 24.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                <path d="M89 7 H98 V16" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <div style="width:1px;height:26px;background:rgba(255,255,255,0.15);margin:0 12px;"></div>
+              <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+                <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.15em;color:#fff;text-transform:uppercase;">TechHub</span>
+                <span style="font-size:7.5px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,0.6);text-transform:uppercase;">Private Limited</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <p class="cn-footer-tag">One Suite. <span class="o">Infinite Possibilities.</span></p>
+        <div class="cn-f-socials">
+          <a href="#" class="cn-f-soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7H10v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="cn-f-soc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" class="cn-f-soc" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="cn-f-soc" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="cn-f-col-title">Company</h4>
+        <ul class="cn-f-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="#">Solutions</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="cn-f-col-title">Products</h4>
+        <ul class="cn-f-links">
+          <li><a href="products.html">Taskly</a></li>
+          <li><a href="products.html">Chatly</a></li>
+          <li><a href="products.html">Peoplely</a></li>
+          <li><a href="products.html">Hirely</a></li>
+          <li><a href="products.html">Cliently</a></li>
+          <li><a href="products.html">Learnly</a></li>
+          <li><a href="products.html">Meetly</a></li>
+          <li><a href="products.html">Supportly</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="cn-f-col-title">Get in Touch</h4>
+        <ul class="cn-f-links cn-f-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+            <a href="https://www.oppty.in" target="_blank" rel="noopener">www.oppty.in</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@oppty.in">info@oppty.in</a>
+          </li>
+        </ul>
+        <div style="margin-top:28px;padding:20px;border-radius:14px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.18)">
+          <p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Ready to start?</p>
+          <a href="https://oppty.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent-primary)">
+            Explore the Suite
+            <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="cn-footer-bottom">
+      <p class="cn-f-copy">© 2026 Oppty TechHub Private Limited. All rights reserved.</p>
+      <p class="cn-f-motto"><span class="o">Innovate.</span><span class="w"> Transform.</span><span class="o"> Empower.</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="cn-scroll-top" id="cnScrollTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+'use strict';
+const cnPrefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── REVEAL OBSERVER ─── */
+const cnRevObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('cn-in');
+      cnRevObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.cn-reveal').forEach(el => cnRevObs.observe(el));
+
+/* ─── NAVBAR SCROLL ─── */
+(function(){
+  const nav = document.getElementById('cnNavbar');
+  if (!nav) return;
+  const fn = () => nav.classList.toggle('scrolled', window.scrollY > 15);
+  fn();
+  window.addEventListener('scroll', fn, { passive: true });
+})();
+
+/* ─── SCROLL TOP ─── */
+(function(){
+  const btn = document.getElementById('cnScrollTop');
+  if (!btn) return;
+  window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 400), { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+/* ─── HERO: PARTICLE CANVAS ─── */
+(function(){
+  const canvas = document.getElementById('cnParticleCanvas');
+  if (!canvas || cnPrefersReduced) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize(){
+    W = canvas.width = canvas.parentElement.offsetWidth;
+    H = canvas.height = canvas.parentElement.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const COLORS = ['rgba(255,107,0,','rgba(26,59,192,','rgba(255,255,255,'];
+  function mk(){
+    const color = COLORS[Math.floor(Math.random()*COLORS.length)];
+    return { x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.4, vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3, alpha:Math.random()*0.45+0.08, color };
+  }
+  for (let i=0;i<100;i++) particles.push(mk());
+
+  function lines(){
+    const maxDist = 110;
+    for (let i=0;i<particles.length;i++){
+      for (let j=i+1;j<particles.length;j++){
+        const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if (d < maxDist){
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(255,255,255,${(1-d/maxDist)*0.04})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    lines();
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x<0||p.x>W) p.vx*=-1;
+      if (p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color + p.alpha + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ─── HERO: COMMUNICATION HUB ─── */
+(function(){
+  const linesG = document.getElementById('cnHubLines');
+  const nodesG = document.getElementById('cnHubNodes');
+  const dotsG  = document.getElementById('cnDataDots');
+  if (!linesG) return;
+
+  const CX = 210, CY = 210, R = 150;
+  const nodes = [
+    { label:'Sales',        icon:'🚀', angle: 270 },
+    { label:'Support',      icon:'🛡️', angle: 315 },
+    { label:'Partnerships', icon:'🌐', angle:   0 },
+    { label:'Careers',      icon:'📈', angle:  45 },
+    { label:'Product Demo', icon:'▶️', angle:  90 },
+    { label:'General',      icon:'💬', angle: 225 }
+  ];
+
+  nodes.forEach((n, i) => {
+    const rad = n.angle * Math.PI / 180;
+    const nx = CX + R * Math.cos(rad);
+    const ny = CY + R * Math.sin(rad);
+    n.nx = nx; n.ny = ny;
+
+    // connection line
+    const isActive = i % 2 === 0;
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1', CX); line.setAttribute('y1', CY);
+    line.setAttribute('x2', nx); line.setAttribute('y2', ny);
+    line.setAttribute('class', isActive ? 'cn-conn-line-active' : 'cn-conn-line');
+    linesG.appendChild(line);
+
+    // node group
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','cn-orbit-node');
+    g.style.transform = `translate(0,0)`;
+
+    const W = 82, H = 44;
+    const rx = nx - W/2, ry = ny - H/2;
+
+    const bg = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    bg.setAttribute('x', rx); bg.setAttribute('y', ry);
+    bg.setAttribute('width', W); bg.setAttribute('height', H);
+    bg.setAttribute('rx','12'); bg.setAttribute('ry','12');
+    bg.setAttribute('class', isActive ? 'cn-onode-bg cn-onode-bg-active' : 'cn-onode-bg');
+    g.appendChild(bg);
+
+    const icon = document.createElementNS('http://www.w3.org/2000/svg','text');
+    icon.setAttribute('x', nx - 20); icon.setAttribute('y', ny + 1);
+    icon.setAttribute('class','cn-onode-icon');
+    icon.textContent = n.icon;
+    g.appendChild(icon);
+
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('x', nx + 14); lbl.setAttribute('y', ny + 1);
+    lbl.setAttribute('class','cn-onode-text');
+    lbl.setAttribute('text-anchor','start');
+    lbl.setAttribute('dominant-baseline','central');
+    lbl.textContent = n.label;
+    g.appendChild(lbl);
+
+    nodesG.appendChild(g);
+
+    // add hover effect
+    g.addEventListener('mouseenter', () => {
+      bg.setAttribute('fill','rgba(255,107,0,0.18)');
+      bg.setAttribute('stroke','rgba(255,107,0,0.5)');
+    });
+    g.addEventListener('mouseleave', () => {
+      bg.setAttribute('fill', isActive ? 'rgba(255,107,0,0.12)' : 'rgba(255,255,255,0.07)');
+      bg.setAttribute('stroke', isActive ? 'rgba(255,107,0,0.35)' : 'rgba(255,255,255,0.12)');
+    });
+
+    // data dot travelling along line
+    if (!cnPrefersReduced) {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('r','3'); dot.setAttribute('fill','rgba(255,107,0,0.9)'); dot.setAttribute('opacity','0');
+
+      const motion = document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      motion.setAttribute('path', `M${CX},${CY} L${nx},${ny}`);
+      motion.setAttribute('dur', (2.2 + i * 0.4) + 's');
+      motion.setAttribute('repeatCount','indefinite');
+      motion.setAttribute('begin', (i * 0.55) + 's');
+
+      const opAnim = document.createElementNS('http://www.w3.org/2000/svg','animate');
+      opAnim.setAttribute('attributeName','opacity');
+      opAnim.setAttribute('values','0;0.9;0.9;0');
+      opAnim.setAttribute('dur', (2.2 + i * 0.4) + 's');
+      opAnim.setAttribute('repeatCount','indefinite');
+      opAnim.setAttribute('begin', (i * 0.55) + 's');
+
+      dot.appendChild(motion); dot.appendChild(opAnim);
+      dotsG.appendChild(dot);
+    }
+  });
+
+  // Mouse parallax on hub
+  if (!cnPrefersReduced) {
+    const scene = document.getElementById('cnHubScene');
+    const svg   = document.getElementById('cnHubSvg');
+    if (scene && svg) {
+      scene.addEventListener('mousemove', e => {
+        const r = scene.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        svg.style.transform = `perspective(1000px) rotateY(${px*10}deg) rotateX(${-py*8}deg)`;
+      });
+      scene.addEventListener('mouseleave', () => { svg.style.transform = ''; });
+    }
+  }
+})();
+
+/* ─── CARDS: OBSERVE FOR CN-IN (career grow path) ─── */
+(function(){
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('cn-in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.cn-channel-card').forEach(c => obs.observe(c));
+})();
+
+/* ─── FAQ ACCORDION ─── */
+function cnToggleFaq(btn){
+  const item   = btn.closest('.cn-faq-item');
+  const body   = item.querySelector('.cn-faq-body');
+  const isOpen = btn.classList.contains('cn-open');
+
+  // close all
+  document.querySelectorAll('.cn-faq-q.cn-open').forEach(q => {
+    q.classList.remove('cn-open');
+    q.closest('.cn-faq-item').querySelector('.cn-faq-body').classList.remove('cn-open');
+  });
+
+  if (!isOpen) {
+    btn.classList.add('cn-open');
+    body.classList.add('cn-open');
+  }
+}
+
+/* ─── CONTACT FORM SUBMIT ─── */
+function cnHandleSubmit(){
+  const name    = document.getElementById('cnName').value.trim();
+  const email   = document.getElementById('cnEmail').value.trim();
+  const message = document.getElementById('cnMessage').value.trim();
+
+  if (!name || !email || !message) {
+    // highlight empty required fields
+    [document.getElementById('cnName'), document.getElementById('cnEmail'), document.getElementById('cnMessage')].forEach(el => {
+      if (!el.value.trim()) {
+        el.style.borderColor = 'rgba(255,107,0,0.6)';
+        el.style.background  = 'rgba(255,107,0,0.04)';
+        setTimeout(() => { el.style.borderColor = ''; el.style.background = ''; }, 2400);
+      }
+    });
+    return;
+  }
+
+  const btn = document.getElementById('cnSubmitBtn');
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '.7';
+  btn.style.pointerEvents = 'none';
+
+  // Simulate send (replace with actual API call)
+  setTimeout(() => {
+    document.getElementById('cnContactForm').style.display = 'none';
+    const success = document.getElementById('cnFormSuccess');
+    success.classList.add('cn-show');
+    // Build mailto as fallback
+    const service = document.getElementById('cnService').value;
+    const phone   = document.getElementById('cnPhone').value;
+    const company = document.getElementById('cnCompany').value;
+    const subject = encodeURIComponent('Oppty Connect — ' + (service || 'General Inquiry'));
+    const body    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${message}`);
+    window.location.href = `mailto:info@oppty.in?subject=${subject}&body=${body}`;
+  }, 900);
+}
+
+/* ─── COLLAB SVG: DRAW PATHS ON ENTER ─── */
+(function(){
+  const svg = document.getElementById('cnCollabSvg');
+  if (!svg) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      svg.querySelectorAll('.cn-col-path').forEach((p, i) => {
+        setTimeout(() => {
+          p.style.transition = `stroke-dashoffset 1.6s cubic-bezier(0.16,1,0.3,1) ${i*0.15}s`;
+          p.style.strokeDashoffset = '0';
+        }, i * 80);
+      });
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  obs.observe(svg);
+})();
+
+/* ─── CTA MAGNETIC BUTTONS ─── */
+(function(){
+  document.querySelectorAll('.cn-cta-mag-btn').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      if (cnPrefersReduced) return;
+      const r  = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width/2) * 0.1;
+      const dy = (e.clientY - r.top - r.height/2) * 0.1;
+      btn.style.transform = `translate(${dx}px,${dy}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+})();
+
+/* ─── REDUCED MOTION OVERRIDE ─── */
+if (cnPrefersReduced) {
+  document.querySelectorAll('*').forEach(el => {
+    el.style.animationDuration    = '0.01ms';
+    el.style.transitionDuration   = '0.01ms';
+    el.style.animationIterationCount = '1';
+  });
+}
+</script>
+</body>
+</html>

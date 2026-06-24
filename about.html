@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Oppty TechHub Private Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       OPPTY ABOUT PAGE — DESIGN TOKENS (EXACT MATCH)
+    ═══════════════════════════════════════════════ */
+    :root {
+      --bg-primary:      #F7FAFF;
+      --bg-secondary:    #EEF4FF;
+      --bg-card:         rgba(255,255,255,0.9);
+      --accent-primary:  #FF6B00;
+      --accent-secondary:#FF8533;
+      --accent-glow:     rgba(255,107,0,0.15);
+      --text-dark:       #071A45;
+      --text-medium:     #0F2D6B;
+      --text-light:      #5B6F9A;
+      --text-gray:       #4A5568;
+      --white:           #FFFFFF;
+      --blue-deep:       #0C2280;
+      --blue:            #1A3BC0;
+      --font-sans:       'Inter','Helvetica Neue',Arial,sans-serif;
+      --font-display:    'Space Grotesk',var(--font-sans);
+      --font-mono:       'JetBrains Mono',monospace;
+      --ease:            cubic-bezier(0.16,1,0.3,1);
+      --shadow-sm:       0 4px 12px rgba(7,26,69,0.03);
+      --shadow-md:       0 8px 24px rgba(7,26,69,0.08);
+      --shadow-hover:    0 12px 24px rgba(7,26,69,0.1);
+      --radius-xl:       20px;
+      --radius-lg:       16px;
+      --radius-md:       12px;
+      --radius-sm:       8px;
+      --gap:             clamp(60px,9vw,120px);
+      --border-glass:    1px solid rgba(238,244,255,0.8);
+    }
+
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+    html { scroll-behavior:smooth; font-size:16px }
+    body { font-family:var(--font-sans); background:var(--bg-primary); color:var(--text-dark); line-height:1.65; overflow-x:hidden; -webkit-font-smoothing:antialiased }
+    a { text-decoration:none; color:inherit }
+    ul { list-style:none }
+    img { max-width:100%; display:block }
+    ::-webkit-scrollbar { width:5px }
+    ::-webkit-scrollbar-track { background:#f1f5f9 }
+    ::-webkit-scrollbar-thumb { background:var(--accent-primary); border-radius:3px }
+
+    /* ── NAVBAR (identical to homepage) ── */
+    .ab-nav-wrapper {
+      position:fixed; top:12px; left:50%; transform:translateX(-50%);
+      width:calc(100% - 48px); max-width:980px; z-index:1000; display:flex; justify-content:center;
+    }
+    .ab-navbar {
+      width:100%; height:56px;
+      background:rgba(255,255,255,0.7);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.5); border-radius:99px;
+      display:flex; align-items:center; justify-content:space-between; padding:0 24px;
+      box-shadow:0 10px 30px -10px rgba(7,26,69,0.1);
+      transition:all .4s var(--ease);
+    }
+    .ab-navbar.scrolled { background:rgba(255,255,255,0.92); box-shadow:0 12px 32px -10px rgba(7,26,69,0.15) }
+    .ab-logo-btn { display:flex; align-items:center; gap:10px; background:none; border:none; cursor:pointer }
+    .ab-nav-menu { display:flex; list-style:none; gap:20px }
+    .ab-nav-link { font-size:13px; font-weight:500; color:var(--text-dark); opacity:.7; transition:opacity .2s,color .2s; padding:6px 4px }
+    .ab-nav-link:hover,.ab-nav-item.active .ab-nav-link { opacity:1; color:var(--accent-primary) }
+    .ab-nav-item { position:relative }
+    .ab-nav-item.active::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:4px; height:4px; border-radius:50%; background:var(--accent-primary) }
+    .ab-cta-btn {
+      background:var(--text-dark); color:white; padding:8px 16px;
+      border-radius:99px; font-size:13px; font-weight:600; cursor:pointer; border:none;
+      box-shadow:0 4px 15px rgba(7,26,69,0.2); transition:.2s var(--ease);
+    }
+    .ab-cta-btn:hover { background:var(--accent-primary); transform:translateY(-1px); box-shadow:0 6px 18px rgba(255,107,0,0.35) }
+
+    /* ── UTILITIES ── */
+    .ab-wrap { max-width:1280px; margin:0 auto; padding:0 clamp(18px,5vw,64px) }
+    .ab-eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+      color:var(--accent-primary); margin-bottom:16px;
+    }
+    .ab-eyebrow::before {
+      content:''; display:block; width:6px; height:6px; border-radius:50%;
+      background:var(--accent-primary); flex-shrink:0; animation:ab-pulseDot 2s infinite alternate;
+    }
+    @keyframes ab-pulseDot { from{opacity:.5;transform:scale(.9)} to{opacity:1;transform:scale(1.1)} }
+
+    .ab-section-title {
+      font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem);
+      font-weight:800; line-height:1.1; color:var(--text-dark); letter-spacing:-1px;
+    }
+    .ab-section-title .ab-accent { color:var(--accent-primary) }
+    .ab-section-title .ab-blue   { color:var(--blue) }
+    .ab-lead { font-size:15px; color:var(--text-gray); line-height:1.6; max-width:540px }
+
+    /* reveal animation system */
+    .ab-reveal {
+      opacity:0; transform:translateY(32px);
+      transition:opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .ab-reveal.ab-left  { transform:translateX(-32px) }
+    .ab-reveal.ab-right { transform:translateX(32px) }
+    .ab-reveal.ab-up    { transform:translateY(32px) }
+    .ab-reveal.ab-scale { transform:scale(.95) }
+    .ab-reveal.ab-in    { opacity:1; transform:translate(0) scale(1) }
+
+    /* ════════════════════════════════════════
+       SECTION 1 — HERO (full-screen video)
+    ════════════════════════════════════════ */
+    .ab-hero {
+      position:relative; min-height:100vh;
+      display:flex; align-items:center; overflow:hidden;
+    }
+    .ab-hero-video-wrap {
+      position:absolute; inset:0; z-index:0; overflow:hidden;
+    }
+    .ab-hero-video-wrap video {
+      width:100%; height:100%; object-fit:cover;
+      transform:scale(1.06);
+      animation:ab-slowZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes ab-slowZoom { from{transform:scale(1.06)} to{transform:scale(1.14)} }
+
+    /* dark navy gradient overlay */
+    .ab-hero-overlay {
+      position:absolute; inset:0; z-index:1;
+      background:linear-gradient(
+        135deg,
+        rgba(7,26,69,0.82) 0%,
+        rgba(7,26,69,0.75) 40%,
+        rgba(7,26,69,0.65) 100%
+      );
+    }
+    /* gradient beam sweep */
+    .ab-hero-beam {
+      position:absolute; inset:0; z-index:2; pointer-events:none;
+      background:linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,107,0,0.07) 50%,
+        transparent 80%
+      );
+      animation:ab-beamMove 6s ease-in-out infinite alternate;
+    }
+    @keyframes ab-beamMove {
+      from { transform:translateX(-10%) skewX(-8deg) }
+      to   { transform:translateX(10%) skewX(-8deg) }
+    }
+
+    /* parallax shimmer grid */
+    .ab-hero-grid {
+      position:absolute; inset:0; z-index:2; pointer-events:none;
+      background-image:radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size:40px 40px;
+    }
+
+    .ab-hero-inner {
+      position:relative; z-index:10; width:100%;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:40px; padding:120px clamp(18px,5vw,64px) 80px;
+      max-width:1280px; margin:0 auto;
+    }
+
+    /* left content */
+    .ab-hero-left {
+      flex:1; max-width:600px;
+      opacity:0; transform:translateX(-24px);
+      animation:ab-slideInL .9s var(--ease) .2s forwards;
+    }
+    @keyframes ab-slideInL { to{opacity:1;transform:translateX(0)} }
+
+    .ab-hero-label {
+      display:inline-flex; align-items:center; gap:8px; margin-bottom:20px;
+      font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+      color:rgba(255,255,255,0.6);
+      border:1px solid rgba(255,255,255,0.15);
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(8px); border-radius:99px; padding:6px 16px;
+    }
+    .ab-hero-label-dot {
+      width:6px; height:6px; border-radius:50%; background:var(--accent-primary);
+      animation:ab-pulseDot 1.8s infinite alternate;
+    }
+
+    .ab-hero-h1 {
+      font-family:var(--font-display); font-size:clamp(2.4rem,5.5vw,4rem);
+      font-weight:800; line-height:1.05; letter-spacing:-1.5px; color:#fff;
+      margin-bottom:20px;
+    }
+    .ab-hero-h1 .ab-h1-accent { color:var(--accent-primary) }
+
+    .ab-hero-sub {
+      font-size:clamp(14px,1.6vw,17px); color:rgba(255,255,255,0.65);
+      line-height:1.7; margin-bottom:32px; max-width:500px;
+    }
+
+    .ab-hero-checks {
+      display:flex; flex-direction:column; gap:10px; margin-bottom:36px;
+    }
+    .ab-hero-check {
+      display:flex; align-items:center; gap:10px;
+      font-size:13px; font-weight:600; color:rgba(255,255,255,0.8);
+    }
+    .ab-hero-check-icon {
+      width:22px; height:22px; border-radius:50%;
+      background:rgba(255,107,0,0.2); border:1px solid rgba(255,107,0,0.4);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--accent-primary); font-size:11px; flex-shrink:0;
+    }
+
+    .ab-hero-btns { display:flex; gap:12px; flex-wrap:wrap }
+    .ab-btn-primary {
+      display:inline-flex; align-items:center; gap:8px;
+      background:var(--accent-primary); color:#fff;
+      padding:13px 26px; border-radius:8px;
+      font-size:14px; font-weight:700; border:none; cursor:pointer;
+      box-shadow:0 6px 24px rgba(255,107,0,0.35);
+      transition:.25s var(--ease);
+    }
+    .ab-btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(255,107,0,0.45); background:var(--accent-secondary) }
+    .ab-btn-ghost {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,0.1); backdrop-filter:blur(8px);
+      color:#fff; padding:13px 26px; border-radius:8px;
+      font-size:14px; font-weight:600;
+      border:1px solid rgba(255,255,255,0.2); cursor:pointer;
+      transition:.25s var(--ease);
+    }
+    .ab-btn-ghost:hover { background:rgba(255,255,255,0.18); border-color:rgba(255,255,255,0.35); transform:translateY(-2px) }
+
+    /* right glass stats panel */
+    .ab-hero-right {
+      flex-shrink:0; width:clamp(220px,26vw,300px);
+      opacity:0; transform:translateX(24px);
+      animation:ab-slideInR .9s var(--ease) .45s forwards;
+    }
+    @keyframes ab-slideInR { to{opacity:1;transform:translateX(0)} }
+
+    .ab-stats-glass {
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:var(--radius-xl);
+      padding:32px 28px; display:flex; flex-direction:column; gap:24px;
+      box-shadow:0 24px 64px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .ab-stat-item { text-align:center }
+    .ab-stat-num {
+      font-family:var(--font-display); font-size:clamp(2.2rem,4vw,3rem);
+      font-weight:800; color:#fff; line-height:1;
+      display:block; margin-bottom:4px;
+    }
+    .ab-stat-num .ab-stat-accent { color:var(--accent-primary) }
+    .ab-stat-label { font-size:12px; font-weight:600; letter-spacing:1px; color:rgba(255,255,255,0.5); text-transform:uppercase }
+    .ab-stat-divider { width:100%; height:1px; background:rgba(255,255,255,0.08) }
+
+    /* counter animation target */
+    .ab-count-up { display:inline-block }
+
+    /* light sweep on glass */
+    .ab-stats-glass::after {
+      content:''; position:absolute; inset:0; border-radius:var(--radius-xl); pointer-events:none;
+      background:linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    }
+    .ab-stats-glass { position:relative; overflow:hidden }
+
+    /* ════════════════════════════════════════
+       SECTION 2 — OUR STORY (white bg)
+    ════════════════════════════════════════ */
+    .ab-story {
+      background:#fff; padding:var(--gap) 0; overflow:hidden;
+    }
+    .ab-story-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(40px,6vw,80px); align-items:center;
+    }
+
+    .ab-story-journey-label {
+      font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+      color:var(--accent-primary); margin-bottom:12px;
+    }
+
+    .ab-story-paragraphs { display:flex; flex-direction:column; gap:16px; margin:24px 0 }
+    .ab-story-paragraphs p { font-size:15px; color:var(--text-gray); line-height:1.75 }
+    .ab-story-paragraphs p strong { color:var(--text-dark) }
+
+    /* Timeline dots on left */
+    .ab-story-timeline {
+      border-left:2px solid rgba(255,107,0,0.2); padding-left:20px;
+      display:flex; flex-direction:column; gap:20px; margin-top:28px;
+    }
+    .ab-tl-item { position:relative }
+    .ab-tl-item::before {
+      content:''; position:absolute; left:-25px; top:4px;
+      width:8px; height:8px; border-radius:50%;
+      background:var(--accent-primary);
+      box-shadow:0 0 0 3px rgba(255,107,0,0.15);
+    }
+    .ab-tl-year { font-size:10px; font-weight:700; color:var(--accent-primary); letter-spacing:1px; margin-bottom:2px }
+    .ab-tl-text { font-size:13px; color:var(--text-gray); line-height:1.5 }
+
+    /* Image carousel right side */
+    .ab-carousel-wrap {
+      position:relative; border-radius:var(--radius-xl); overflow:hidden;
+      height:520px; box-shadow:0 24px 64px rgba(7,26,69,0.12);
+    }
+    .ab-carousel-track {
+      display:flex; height:100%; transition:transform .65s var(--ease); will-change:transform;
+    }
+    .ab-carousel-slide {
+      min-width:100%; height:100%; position:relative; flex-shrink:0;
+    }
+    .ab-carousel-slide img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .65s var(--ease);
+    }
+    .ab-carousel-slide:hover img { transform:scale(1.04) }
+    .ab-carousel-slide-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, transparent 55%, rgba(7,26,69,0.5) 100%);
+    }
+    .ab-carousel-caption {
+      position:absolute; bottom:0; left:0; right:0; padding:20px 22px;
+    }
+    .ab-carousel-caption-tag {
+      display:inline-block; background:rgba(255,107,0,0.9); color:#fff;
+      font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+      padding:4px 10px; border-radius:99px; margin-bottom:6px;
+    }
+    .ab-carousel-caption h4 {
+      font-family:var(--font-display); font-size:16px; font-weight:700; color:#fff;
+    }
+    .ab-carousel-dots {
+      position:absolute; bottom:20px; right:20px;
+      display:flex; flex-direction:column; gap:5px;
+    }
+    .ab-cdot {
+      width:6px; height:6px; border-radius:50%;
+      background:rgba(255,255,255,0.35); cursor:pointer; transition:.3s;
+    }
+    .ab-cdot.active { background:var(--accent-primary); transform:scale(1.4) }
+
+    /* glass reflection overlay */
+    .ab-carousel-wrap::before {
+      content:''; position:absolute; inset:0; z-index:10; pointer-events:none;
+      background:linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+      border-radius:var(--radius-xl);
+    }
+
+    /* ════════════════════════════════════════
+       SECTION 3 — MISSION • VISION • VALUES
+    ════════════════════════════════════════ */
+    .ab-mvv {
+      background:var(--bg-secondary); padding:var(--gap) 0; overflow:hidden;
+    }
+    .ab-mvv-head { text-align:center; margin-bottom:clamp(44px,6vw,72px) }
+
+    .ab-mvv-cards {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    }
+
+    .ab-mvv-card {
+      background:#fff; border-radius:var(--radius-xl);
+      padding:clamp(32px,4vw,44px); position:relative; overflow:hidden;
+      border:1px solid #e8eeff;
+      box-shadow:var(--shadow-sm);
+      transition:transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+      cursor:default;
+    }
+    .ab-mvv-card:hover {
+      transform:translateY(-8px);
+      box-shadow:0 24px 48px rgba(7,26,69,0.1);
+      border-color:var(--accent-primary);
+    }
+
+    /* SVG icon container */
+    .ab-mvv-icon {
+      width:56px; height:56px; border-radius:var(--radius-md);
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:22px; position:relative;
+    }
+    .ab-mvv-icon svg { width:28px; height:28px }
+
+    .ab-mvv-card:nth-child(1) .ab-mvv-icon { background:rgba(26,59,192,0.08) }
+    .ab-mvv-card:nth-child(2) .ab-mvv-icon { background:rgba(255,107,0,0.08) }
+    .ab-mvv-card:nth-child(3) .ab-mvv-icon { background:rgba(16,185,129,0.08) }
+
+    .ab-mvv-title {
+      font-family:var(--font-display); font-size:1.3rem; font-weight:800;
+      color:var(--text-dark); margin-bottom:12px;
+    }
+    .ab-mvv-body { font-size:14px; color:var(--text-gray); line-height:1.75 }
+
+    /* border trace animation */
+    .ab-mvv-card::after {
+      content:''; position:absolute; inset:0; border-radius:var(--radius-xl);
+      border:2px solid transparent;
+      background:linear-gradient(#fff,#fff) padding-box,
+                 linear-gradient(135deg, var(--accent-primary), var(--blue)) border-box;
+      opacity:0; transition:opacity .4s;
+    }
+    .ab-mvv-card:hover::after { opacity:1 }
+
+    /* glow border card 1 */
+    .ab-mvv-card:nth-child(1):hover::after {
+      background:linear-gradient(#fff,#fff) padding-box,
+                 linear-gradient(135deg,var(--blue),var(--blue-deep)) border-box;
+    }
+
+    /* SVG line draw */
+    .ab-draw-svg { position:absolute; top:16px; right:16px; opacity:.06 }
+    .ab-draw-path { stroke-dasharray:300; stroke-dashoffset:300; transition:stroke-dashoffset 1.2s var(--ease) }
+    .ab-mvv-card:hover .ab-draw-path { stroke-dashoffset:0 }
+
+    /* values list */
+    .ab-values-list { display:flex; flex-direction:column; gap:10px; margin-top:16px }
+    .ab-value-item {
+      display:flex; align-items:center; gap:10px;
+      font-size:13px; font-weight:600; color:var(--text-gray);
+      padding:8px 12px; border-radius:8px; background:var(--bg-secondary);
+      transition:.3s var(--ease);
+    }
+    .ab-mvv-card:hover .ab-value-item { color:var(--text-dark) }
+    .ab-value-icon {
+      width:28px; height:28px; border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(255,107,0,0.1); flex-shrink:0; font-size:13px;
+    }
+
+    /* stagger reveal for values */
+    .ab-mvv-card.ab-in .ab-value-item:nth-child(1) { animation:ab-slideUpVal .4s var(--ease) .1s both }
+    .ab-mvv-card.ab-in .ab-value-item:nth-child(2) { animation:ab-slideUpVal .4s var(--ease) .2s both }
+    .ab-mvv-card.ab-in .ab-value-item:nth-child(3) { animation:ab-slideUpVal .4s var(--ease) .3s both }
+    .ab-mvv-card.ab-in .ab-value-item:nth-child(4) { animation:ab-slideUpVal .4s var(--ease) .4s both }
+    @keyframes ab-slideUpVal { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ════════════════════════════════════════
+       SECTION 4 — WHAT MAKES US DIFFERENT
+       (Ecosystem Network Visualization)
+    ════════════════════════════════════════ */
+    .ab-diff {
+      background:#fff; padding:var(--gap) 0; overflow:hidden;
+    }
+    .ab-diff-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(40px,6vw,80px); align-items:center;
+    }
+
+    /* SVG network */
+    .ab-network-wrap {
+      position:relative; display:flex; align-items:center; justify-content:center;
+    }
+    .ab-network-svg { width:100%; max-width:480px; height:auto; overflow:visible }
+
+    /* Connection lines animate */
+    .ab-net-line {
+      stroke:rgba(26,59,192,0.15); stroke-width:1.5;
+      stroke-dasharray:6 4;
+      animation:ab-dashFlow 3s linear infinite;
+    }
+    .ab-net-line-active {
+      stroke:rgba(255,107,0,0.35); stroke-width:2;
+      stroke-dasharray:4 8;
+      animation:ab-dashFlow 2s linear infinite;
+    }
+    @keyframes ab-dashFlow { to { stroke-dashoffset:-20 } }
+
+    /* Flowing particle dots on lines */
+    .ab-net-particle {
+      fill:var(--accent-primary); r:3;
+      animation:ab-particleMove 3s linear infinite;
+    }
+    @keyframes ab-particleMove { 0%{opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{opacity:0} }
+
+    /* Center hub */
+    .ab-hub-group { cursor:default }
+    .ab-hub-outer { fill:rgba(255,107,0,0.08); animation:ab-hubPulse 3s ease-in-out infinite }
+    .ab-hub-mid   { fill:rgba(255,107,0,0.15); animation:ab-hubPulse 3s ease-in-out infinite .5s }
+    .ab-hub-inner { fill:var(--accent-primary) }
+    @keyframes ab-hubPulse {
+      0%,100%{r:42;opacity:.6} 50%{r:48;opacity:1}
+    }
+    .ab-hub-text { font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:800; fill:#fff; letter-spacing:1px; text-anchor:middle; dominant-baseline:central }
+
+    /* Node circles */
+    .ab-node-bg { fill:#fff; stroke:#e8eeff; stroke-width:1.5; transition:all .3s }
+    .ab-node-icon { font-family:'Space Grotesk',sans-serif; font-size:8px; font-weight:700; fill:var(--text-dark); text-anchor:middle; dominant-baseline:central }
+    .ab-node-label { font-family:'Space Grotesk',sans-serif; font-size:9px; font-weight:600; fill:var(--text-gray); text-anchor:middle }
+    .ab-node-group { cursor:default }
+    .ab-node-group:hover .ab-node-bg { stroke:var(--accent-primary); fill:#fff8f5 }
+
+    /* right content */
+    .ab-diff-content .ab-diff-headline {
+      font-family:var(--font-display); font-size:clamp(1.7rem,3.2vw,2.5rem);
+      font-weight:800; line-height:1.15; color:var(--text-dark); margin-bottom:16px; letter-spacing:-.5px;
+    }
+    .ab-diff-content .ab-diff-headline .ab-dh-accent { color:var(--accent-primary) }
+    .ab-diff-desc { font-size:15px; color:var(--text-gray); line-height:1.75; margin-bottom:32px }
+
+    .ab-benefits-list { display:flex; flex-direction:column; gap:12px }
+    .ab-benefit-item {
+      display:flex; align-items:center; gap:12px;
+      padding:12px 16px; border-radius:var(--radius-md);
+      background:var(--bg-secondary); border:1px solid transparent;
+      transition:.3s var(--ease);
+    }
+    .ab-benefit-item:hover { border-color:var(--accent-primary); background:#fff5ee; transform:translateX(4px) }
+    .ab-benefit-icon {
+      width:34px; height:34px; border-radius:8px;
+      background:rgba(255,107,0,0.1); display:flex; align-items:center;
+      justify-content:center; flex-shrink:0;
+    }
+    .ab-benefit-icon svg { width:16px; height:16px; stroke:var(--accent-primary) }
+    .ab-benefit-text { font-size:14px; font-weight:600; color:var(--text-dark) }
+
+    /* glow underline on hover */
+    .ab-benefit-item::after {
+      content:''; display:block; position:absolute; bottom:0; left:16px; right:16px;
+      height:1px; background:var(--accent-primary); transform:scaleX(0); transition:.3s;
+    }
+    .ab-benefit-item { position:relative }
+    .ab-benefit-item:hover::after { transform:scaleX(1) }
+
+    /* ════════════════════════════════════════
+       SECTION 5 — BRAND ESSENCE
+    ════════════════════════════════════════ */
+    .ab-essence {
+      background:linear-gradient(160deg,#F7FAFF 0%,#EEF4FF 50%,#F7FAFF 100%);
+      padding:var(--gap) 0; overflow:hidden;
+    }
+    .ab-essence-head { text-align:center; margin-bottom:clamp(44px,6vw,72px) }
+
+    .ab-essence-cards {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+    }
+    .ab-ess-card {
+      background:#fff; border-radius:var(--radius-xl);
+      padding:clamp(28px,3.5vw,40px) 28px;
+      border:1px solid #e8eeff;
+      box-shadow:var(--shadow-sm);
+      display:flex; flex-direction:column; align-items:flex-start; gap:16px;
+      position:relative; overflow:hidden;
+      transition:transform .4s var(--ease), box-shadow .4s, border-color .4s;
+      cursor:default;
+    }
+    .ab-ess-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(7,26,69,0.1); border-color:var(--accent-primary) }
+
+    .ab-ess-icon-wrap {
+      width:56px; height:56px; border-radius:var(--radius-md);
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+    }
+    .ab-ess-icon-wrap svg { width:26px; height:26px; position:relative; z-index:1 }
+
+    /* card-specific icon bg colors */
+    .ab-ess-card:nth-child(1) .ab-ess-icon-wrap { background:rgba(255,107,0,0.1) }
+    .ab-ess-card:nth-child(2) .ab-ess-icon-wrap { background:rgba(26,59,192,0.1) }
+    .ab-ess-card:nth-child(3) .ab-ess-icon-wrap { background:rgba(16,185,129,0.1) }
+    .ab-ess-card:nth-child(4) .ab-ess-icon-wrap { background:rgba(139,92,246,0.1) }
+
+    .ab-ess-title { font-family:var(--font-display); font-size:1.1rem; font-weight:800; color:var(--text-dark) }
+    .ab-ess-body  { font-size:13px; color:var(--text-gray); line-height:1.65 }
+
+    /* unique per-card canvas animations — rendered via JS */
+    .ab-ess-canvas { position:absolute; inset:0; pointer-events:none; opacity:.55 }
+
+    /* CARD 1 — light beam */
+    .ab-beam-anim { position:absolute; inset:0; pointer-events:none; overflow:hidden }
+    .ab-beam-line {
+      position:absolute; top:-20px; left:50%;
+      width:2px; height:120%; background:linear-gradient(180deg,transparent,rgba(255,107,0,0.3),transparent);
+      animation:ab-beamSlide 3s ease-in-out infinite;
+    }
+    @keyframes ab-beamSlide {
+      0%,100%{transform:translateX(-60px) rotate(15deg) scaleY(.6);opacity:0}
+      50%{transform:translateX(60px) rotate(15deg) scaleY(1);opacity:1}
+    }
+
+    /* CARD 2 — connected nodes */
+    .ab-nodes-anim { position:absolute; inset:0; pointer-events:none }
+    .ab-mini-node {
+      position:absolute; width:6px; height:6px; border-radius:50%;
+      background:rgba(26,59,192,0.3);
+    }
+    .ab-mini-line {
+      position:absolute; height:1px; background:rgba(26,59,192,0.15);
+      transform-origin:left center;
+    }
+    .ab-mini-pulse { animation:ab-nodePulse 2.5s ease-in-out infinite }
+    .ab-mini-pulse2 { animation:ab-nodePulse 2.5s ease-in-out .8s infinite }
+    .ab-mini-pulse3 { animation:ab-nodePulse 2.5s ease-in-out 1.6s infinite }
+    @keyframes ab-nodePulse {
+      0%,100%{transform:scale(1);opacity:.3}
+      50%{transform:scale(1.8);opacity:.7}
+    }
+
+    /* CARD 3 — shield glow */
+    .ab-shield-anim { position:absolute; bottom:-10px; right:-10px; pointer-events:none }
+    .ab-shield-svg { width:80px; height:80px; opacity:.1; animation:ab-shieldGlow 3s ease-in-out infinite }
+    @keyframes ab-shieldGlow {
+      0%,100%{opacity:.08;transform:scale(1)}
+      50%{opacity:.18;transform:scale(1.06)}
+    }
+
+    /* CARD 4 — growing line */
+    .ab-grow-anim { position:absolute; bottom:0; left:0; right:0; pointer-events:none }
+    .ab-grow-svg { width:100%; height:40px }
+    .ab-grow-path {
+      fill:none; stroke:rgba(139,92,246,0.2); stroke-width:2;
+      stroke-dasharray:200; stroke-dashoffset:200;
+    }
+    .ab-ess-card:nth-child(4).ab-in .ab-grow-path {
+      animation:ab-growLine 2.5s var(--ease) .3s forwards;
+    }
+    @keyframes ab-growLine { to{stroke-dashoffset:0} }
+
+    /* ════════════════════════════════════════
+       SECTION 6 — THE FUTURE WE'RE BUILDING
+    ════════════════════════════════════════ */
+    .ab-future {
+      position:relative; padding:var(--gap) 0; overflow:hidden;
+      background:linear-gradient(135deg, #fff 0%, #fff8f4 30%, #EEF4FF 70%, #fff 100%);
+    }
+    /* mesh gradient blobs */
+    .ab-future-blob1 {
+      position:absolute; top:-80px; right:-60px;
+      width:480px; height:480px; border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle,rgba(255,107,0,0.06) 0%,transparent 65%);
+      animation:ab-blobF1 12s ease-in-out infinite alternate;
+    }
+    .ab-future-blob2 {
+      position:absolute; bottom:-60px; left:-40px;
+      width:380px; height:380px; border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle,rgba(99,102,241,0.06) 0%,transparent 65%);
+      animation:ab-blobF2 15s ease-in-out infinite alternate;
+    }
+    @keyframes ab-blobF1 { from{transform:translate(0,0)} to{transform:translate(30px,40px)} }
+    @keyframes ab-blobF2 { from{transform:translate(0,0)} to{transform:translate(-20px,-30px)} }
+
+    .ab-future-inner {
+      position:relative; z-index:2;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(40px,6vw,80px); align-items:center;
+    }
+
+    .ab-future-headline {
+      font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem);
+      font-weight:800; line-height:1.1; color:var(--text-dark); margin-bottom:16px; letter-spacing:-1px;
+    }
+    .ab-future-headline .ab-fh-accent { color:var(--accent-primary) }
+
+    .ab-future-desc { font-size:15px; color:var(--text-gray); line-height:1.75; margin-bottom:28px }
+
+    .ab-future-closing {
+      margin-bottom:36px; padding:20px 22px;
+      background:rgba(255,107,0,0.04); border:1px solid rgba(255,107,0,0.12);
+      border-radius:var(--radius-md); border-left:3px solid var(--accent-primary);
+    }
+    .ab-future-closing p {
+      font-family:var(--font-display); font-size:15px; font-weight:700;
+      color:var(--text-dark); line-height:1.5;
+    }
+    .ab-future-closing p span { color:var(--accent-primary) }
+
+    .ab-future-motto {
+      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px;
+    }
+    .ab-motto-word {
+      font-size:13px; font-weight:700; color:var(--text-light);
+      padding:6px 14px; border-radius:99px;
+      background:#fff; border:1px solid #e8eeff;
+      transition:.3s var(--ease);
+    }
+    .ab-motto-word:hover { background:var(--accent-primary); color:#fff; border-color:var(--accent-primary) }
+
+    .ab-future-btns { display:flex; gap:12px; flex-wrap:wrap }
+    .ab-btn-future-primary {
+      display:inline-flex; align-items:center; gap:8px;
+      background:var(--accent-primary); color:#fff; padding:13px 26px;
+      border-radius:99px; font-size:14px; font-weight:700; border:none; cursor:pointer;
+      box-shadow:0 6px 24px rgba(255,107,0,0.3); transition:.25s var(--ease);
+    }
+    .ab-btn-future-primary:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(255,107,0,0.4) }
+    .ab-btn-future-ghost {
+      display:inline-flex; align-items:center; gap:8px;
+      background:#fff; color:var(--text-dark); padding:13px 26px;
+      border-radius:99px; font-size:14px; font-weight:600;
+      border:1.5px solid #e2e8f0; cursor:pointer; transition:.25s var(--ease);
+    }
+    .ab-btn-future-ghost:hover { border-color:var(--accent-primary); color:var(--accent-primary); transform:translateY(-2px) }
+
+    /* Dashboard showcase right */
+    .ab-dashboard-showcase {
+      position:relative; border-radius:var(--radius-xl); overflow:hidden;
+      box-shadow:0 32px 80px rgba(7,26,69,0.15), 0 0 0 1px rgba(7,26,69,0.05);
+      aspect-ratio:4/3;
+    }
+    .ab-dash-track {
+      display:flex; height:100%;
+      transition:transform .7s var(--ease); will-change:transform;
+    }
+    .ab-dash-slide {
+      min-width:100%; height:100%; position:relative; flex-shrink:0;
+    }
+    .ab-dash-slide img { width:100%; height:100%; object-fit:cover }
+    .ab-dash-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(180deg,transparent 40%,rgba(7,26,69,0.65) 100%);
+    }
+    .ab-dash-label {
+      position:absolute; bottom:0; left:0; right:0; padding:18px 20px;
+    }
+    .ab-dash-product-tag {
+      display:inline-block; background:var(--accent-primary); color:#fff;
+      font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+      padding:3px 10px; border-radius:99px; margin-bottom:5px;
+    }
+    .ab-dash-label h4 { font-family:var(--font-display); font-size:15px; font-weight:700; color:#fff }
+    .ab-dash-label p  { font-size:12px; color:rgba(255,255,255,0.65) }
+
+    /* depth effect */
+    .ab-dashboard-showcase::before {
+      content:''; position:absolute; inset:0; z-index:10; pointer-events:none;
+      background:linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%);
+    }
+    .ab-dashboard-showcase:hover { box-shadow:0 40px 100px rgba(7,26,69,0.18) }
+
+    /* transition indicator dots */
+    .ab-dash-dots {
+      position:absolute; bottom:14px; right:16px; z-index:20;
+      display:flex; gap:5px;
+    }
+    .ab-dd { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,0.3); cursor:pointer; transition:.3s }
+    .ab-dd.active { background:var(--accent-primary); transform:scale(1.5) }
+
+    /* ════════════════════════════════════════
+       CTA SECTION — ANIMATED MESH
+    ════════════════════════════════════════ */
+    .ab-cta {
+      padding:var(--gap) 0; position:relative; overflow:hidden;
+      background:linear-gradient(165deg,#FFF7F0 0%,#FFF0E5 25%,#F7FAFF 60%,#EEF4FF 100%);
+    }
+    .ab-cta::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image:radial-gradient(rgba(255,107,0,0.04) 1px, transparent 1px);
+      background-size:32px 32px;
+    }
+    .ab-cta-glow1 {
+      position:absolute; top:-100px; right:-80px; width:500px; height:500px;
+      border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle,rgba(255,107,0,0.08),transparent 60%);
+      animation:ab-blobF1 12s ease-in-out infinite alternate;
+    }
+    .ab-cta-glow2 {
+      position:absolute; bottom:-80px; left:-60px; width:400px; height:400px;
+      border-radius:50%; pointer-events:none;
+      background:radial-gradient(circle,rgba(99,102,241,0.06),transparent 60%);
+      animation:ab-blobF2 15s ease-in-out infinite alternate;
+    }
+
+    .ab-cta-inner {
+      position:relative; z-index:2;
+      text-align:center; max-width:700px; margin:0 auto;
+    }
+    .ab-cta-headline {
+      font-family:var(--font-display); font-size:clamp(2rem,4.5vw,3.2rem);
+      font-weight:800; line-height:1.1; color:var(--text-dark); margin-bottom:16px; letter-spacing:-1px;
+    }
+    .ab-cta-headline .ab-cha { color:var(--accent-primary) }
+    .ab-cta-sub {
+      font-size:15px; color:var(--text-gray); line-height:1.8; margin-bottom:40px;
+    }
+    .ab-cta-sub strong { display:block; color:var(--text-dark); font-weight:700 }
+
+    .ab-cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap }
+
+    /* magnetic button effect */
+    .ab-cta-mag-btn {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:14px; font-weight:700; padding:14px 28px;
+      border-radius:99px; cursor:pointer; border:none;
+      transition:.25s var(--ease); position:relative;
+    }
+    .ab-cta-mag-btn.ab-primary {
+      background:var(--accent-primary); color:#fff;
+      box-shadow:0 8px 32px rgba(255,107,0,0.3);
+    }
+    .ab-cta-mag-btn.ab-primary:hover { transform:translateY(-3px); box-shadow:0 16px 48px rgba(255,107,0,0.4) }
+    .ab-cta-mag-btn.ab-secondary {
+      background:rgba(255,255,255,0.7); backdrop-filter:blur(10px);
+      color:var(--text-dark); border:1.5px solid rgba(7,26,69,0.12);
+    }
+    .ab-cta-mag-btn.ab-secondary:hover { border-color:var(--accent-primary); color:var(--accent-primary); transform:translateY(-3px) }
+    /* light sweep on btn */
+    .ab-cta-mag-btn::after {
+      content:''; position:absolute; inset:0; border-radius:inherit;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+      transform:translateX(-100%);
+    }
+    .ab-cta-mag-btn:hover::after { animation:ab-lightSweep .5s ease forwards }
+    @keyframes ab-lightSweep { to{transform:translateX(100%)} }
+
+    /* ════════════════════════════════════════
+       FOOTER (exact homepage copy)
+    ════════════════════════════════════════ */
+    .ab-footer {
+      background:var(--text-dark); padding:clamp(56px,6vw,80px) 0 0;
+      position:relative; overflow:hidden;
+    }
+    .ab-footer::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--accent-primary),var(--blue));
+    }
+    .ab-footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1.4fr 1.4fr;
+      gap:clamp(28px,4vw,56px);
+      padding-bottom:clamp(40px,5vw,60px);
+      border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+    .ab-footer-tag { font-size:13px; color:rgba(255,255,255,0.4); line-height:1.65; margin-bottom:28px }
+    .ab-footer-tag .o { color:var(--accent-primary) }
+    .ab-f-socials { display:flex; gap:10px }
+    .ab-f-soc {
+      width:36px; height:36px; border-radius:50%;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,0.45); transition:.3s var(--ease);
+    }
+    .ab-f-soc svg { width:14px; height:14px }
+    .ab-f-soc:hover { background:var(--accent-primary); color:#fff; border-color:var(--accent-primary); transform:translateY(-3px) }
+    .ab-f-col-title { font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:20px }
+    .ab-f-links li { margin-bottom:9px }
+    .ab-f-links a { font-size:13px; color:rgba(255,255,255,0.35); transition:color .2s,padding-left .2s; display:inline-block }
+    .ab-f-links a:hover { color:var(--accent-primary); padding-left:5px }
+    .ab-f-contact li { display:flex; align-items:center; gap:9px; margin-bottom:12px; font-size:13px; color:rgba(255,255,255,0.35) }
+    .ab-f-contact svg { width:13px; height:13px; color:var(--accent-primary); flex-shrink:0 }
+    .ab-f-contact a { color:rgba(255,255,255,0.35); transition:color .2s }
+    .ab-f-contact a:hover { color:var(--accent-primary) }
+    .ab-footer-bottom {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:22px 0 28px; flex-wrap:wrap; gap:12px;
+    }
+    .ab-f-copy { font-size:11px; color:rgba(255,255,255,0.2) }
+    .ab-f-motto { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:1px }
+    .ab-f-motto .o { color:var(--accent-primary) }
+    .ab-f-motto .w { color:rgba(255,255,255,0.4) }
+
+    /* scroll top */
+    .ab-scroll-top {
+      position:fixed; bottom:32px; right:32px; z-index:999;
+      width:44px; height:44px; border-radius:50%;
+      background:var(--accent-primary); border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; color:#fff;
+      box-shadow:0 6px 28px var(--accent-glow);
+      opacity:0; transform:translateY(16px) scale(.85); transition:.3s var(--ease);
+    }
+    .ab-scroll-top.show { opacity:1; transform:translateY(0) scale(1) }
+    .ab-scroll-top:hover { transform:translateY(-3px) scale(1.06); box-shadow:0 12px 40px var(--accent-glow) }
+    .ab-scroll-top svg { width:18px; height:18px }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1023px) {
+      .ab-nav-wrapper { width:calc(100% - 24px) }
+      .ab-nav-menu { display:none }
+      .ab-hero-inner { flex-direction:column; padding-top:100px }
+      .ab-hero-right { width:100%; max-width:360px }
+      .ab-stats-glass { flex-direction:row; gap:20px; padding:20px }
+      .ab-stat-divider { width:1px; height:auto; align-self:stretch }
+      .ab-story-inner   { grid-template-columns:1fr }
+      .ab-carousel-wrap { height:380px }
+      .ab-mvv-cards     { grid-template-columns:1fr }
+      .ab-diff-inner    { grid-template-columns:1fr }
+      .ab-network-svg   { max-width:340px; margin:0 auto }
+      .ab-essence-cards { grid-template-columns:1fr 1fr }
+      .ab-future-inner  { grid-template-columns:1fr }
+      .ab-footer-grid   { grid-template-columns:1fr 1fr; gap:32px }
+    }
+    @media(max-width:640px) {
+      .ab-hero-h1 { font-size:clamp(2rem,8vw,2.4rem) }
+      .ab-mvv-cards     { grid-template-columns:1fr }
+      .ab-essence-cards { grid-template-columns:1fr }
+      .ab-footer-grid   { grid-template-columns:1fr }
+      .ab-footer-bottom { flex-direction:column; text-align:center }
+      .ab-cta-btns      { flex-direction:column; align-items:center }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAVBAR ═══════ -->
+  <div class="ab-nav-wrapper">
+    <nav class="ab-navbar" id="abNavbar">
+      <a href="index.html" class="ab-logo-btn">
+        <div style="display:flex;align-items:center;height:32px">
+          <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
+            <path d="M13.5 28.5 L7 35" stroke="#071A45" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M36 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M51 14 V32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M64 14.5 H72" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M79 14.5 L84 24.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+            <path d="M89 7 H98 V16" stroke="#071A45" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <div style="width:1px;height:26px;background:rgba(15,45,107,0.15);margin:0 12px;"></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+            <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--text-dark);text-transform:uppercase;">TechHub</span>
+            <span style="font-size:7.5px;font-weight:600;letter-spacing:.08em;color:var(--text-light);text-transform:uppercase;">Private Limited</span>
+          </div>
+        </div>
+      </a>
+      <ul class="ab-nav-menu">
+    <li class="ab-nav-item">
+        <a href="index.html" class="ab-nav-link">Home</a>
+    </li>
+
+    <li class="ab-nav-item">
+        <a href="products.html" class="ab-nav-link">Products</a>
+    </li>
+
+    <li class="ab-nav-item active">
+        <a href="about.html" class="ab-nav-link">About</a>
+    </li>
+
+    <li class="ab-nav-item">
+        <a href="connect.html" class="ab-nav-link">Connect</a>
+    </li>
+</ul>
+<div>
+    <button class="cta-button"
+        onclick="window.location.href='book.html'">
+        Book Consultation
+    </button>
+</div>      
+</nav>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1 — HERO
+  ═══════════════════════════════════════ -->
+  <section class="ab-hero" id="abHero">
+    <div class="ab-hero-video-wrap">
+      <!-- Fallback gradient background — video loads on top if available -->
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#071A45 0%,#0C2280 40%,#071A45 70%,#0d1f4a 100%);"></div>
+      <!-- Animated particle canvas fills the space -->
+      <canvas id="abParticleCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+    </div>
+    <div class="ab-hero-overlay"></div>
+    <div class="ab-hero-beam"></div>
+    <div class="ab-hero-grid"></div>
+
+    <div class="ab-hero-inner">
+      <div class="ab-hero-left">
+        <div class="ab-hero-label">
+          <span class="ab-hero-label-dot"></span>
+          ABOUT OPPTY
+        </div>
+        <h1 class="ab-hero-h1">
+          Building The Future<br>
+          Of <span class="ab-h1-accent">Business Software</span>
+        </h1>
+        <p class="ab-hero-sub">
+          We are a technology-driven company building intelligent SaaS solutions that simplify work, connect teams and empower organizations to grow.
+        </p>
+        <div class="ab-hero-checks">
+          <div class="ab-hero-check">
+            <div class="ab-hero-check-icon">✓</div>
+            Technology Driven
+          </div>
+          <div class="ab-hero-check">
+            <div class="ab-hero-check-icon">✓</div>
+            Human Centric
+          </div>
+          <div class="ab-hero-check">
+            <div class="ab-hero-check-icon">✓</div>
+            Future Focused
+          </div>
+        </div>
+        <div class="ab-hero-btns">
+          <button class="ab-btn-primary" onclick="document.getElementById('abStory').scrollIntoView({behavior:'smooth'})">
+            Our Story
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="ab-btn-ghost" onclick="document.getElementById('abCtaSection').scrollIntoView({behavior:'smooth'})">
+            Book Consultation
+          </button>
+        </div>
+      </div>
+
+      <div class="ab-hero-right">
+        <div class="ab-stats-glass">
+          <div class="ab-stat-item">
+            <span class="ab-stat-num"><span class="ab-count-up" data-target="8" data-suffix="+">0</span></span>
+            <span class="ab-stat-label">Integrated Products</span>
+          </div>
+          <div class="ab-stat-divider"></div>
+          <div class="ab-stat-item">
+            <span class="ab-stat-num"><span class="ab-count-up" data-target="100" data-suffix="%">0</span></span>
+            <span class="ab-stat-label">Connected Ecosystem</span>
+          </div>
+          <div class="ab-stat-divider"></div>
+          <div class="ab-stat-item">
+            <span class="ab-stat-num" style="font-size:1.6rem;letter-spacing:-1px;">Future</span>
+            <span class="ab-stat-label">Ready Platform</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2 — OUR STORY
+  ═══════════════════════════════════════ -->
+  <section class="ab-story" id="abStory">
+    <div class="ab-wrap">
+      <div class="ab-story-inner">
+        <!-- left content -->
+        <div class="ab-reveal ab-left">
+          <div class="ab-eyebrow">Our Journey</div>
+          <h2 class="ab-section-title">From Vision To <span class="ab-accent">Ecosystem</span></h2>
+
+          <div class="ab-story-paragraphs">
+            <p>
+              <strong>Oppty TechHub Private Limited</strong> was founded with a simple vision — to simplify the way organizations manage work, connect teams and grow businesses.
+            </p>
+            <p>
+              We recognized that modern businesses rely on multiple disconnected tools, creating complexity, inefficiency and fragmented workflows.
+            </p>
+            <p>
+              To solve this challenge, we created the <strong>Oppty SaaS Ecosystem</strong> — a unified suite of intelligent products designed to work together seamlessly.
+            </p>
+            <p>
+              Today, Oppty continues to build innovative platforms that empower businesses to operate smarter, collaborate better and scale faster.
+            </p>
+          </div>
+
+          <div class="ab-story-timeline">
+            <div class="ab-tl-item">
+              <div class="ab-tl-year">THE VISION</div>
+              <div class="ab-tl-text">Recognized the fragmented tool problem across modern businesses</div>
+            </div>
+            <div class="ab-tl-item">
+              <div class="ab-tl-year">THE BUILD</div>
+              <div class="ab-tl-text">Created 8 integrated SaaS products — each purpose-built, all connected</div>
+            </div>
+            <div class="ab-tl-item">
+              <div class="ab-tl-year">THE ECOSYSTEM</div>
+              <div class="ab-tl-text">Launched Oppty SaaS Suite — One Suite. Infinite Possibilities.</div>
+            </div>
+            <div class="ab-tl-item">
+              <div class="ab-tl-year">THE FUTURE</div>
+              <div class="ab-tl-text">Continuously innovating to empower organizations to grow</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right image carousel -->
+        <div class="ab-reveal ab-right" style="transition-delay:.12s">
+          <div class="ab-carousel-wrap" id="abStoryCarousel">
+            <div class="ab-carousel-track" id="abStoryTrack">
+              <div class="ab-carousel-slide">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="Technology teams"/>
+                <div class="ab-carousel-slide-overlay"></div>
+                <div class="ab-carousel-caption">
+                  <span class="ab-carousel-caption-tag">Technology Teams</span>
+                  <h4>Collaborative Innovation</h4>
+                </div>
+              </div>
+              <div class="ab-carousel-slide">
+                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=700&q=80" alt="Product design"/>
+                <div class="ab-carousel-slide-overlay"></div>
+                <div class="ab-carousel-caption">
+                  <span class="ab-carousel-caption-tag">Product Design</span>
+                  <h4>Human-Centric Experiences</h4>
+                </div>
+              </div>
+              <div class="ab-carousel-slide">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&q=80" alt="Software development"/>
+                <div class="ab-carousel-slide-overlay"></div>
+                <div class="ab-carousel-caption">
+                  <span class="ab-carousel-caption-tag">Software Development</span>
+                  <h4>Engineering Excellence</h4>
+                </div>
+              </div>
+              <div class="ab-carousel-slide">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700&q=80" alt="Innovation labs"/>
+                <div class="ab-carousel-slide-overlay"></div>
+                <div class="ab-carousel-caption">
+                  <span class="ab-carousel-caption-tag">Innovation Labs</span>
+                  <h4>Building The Future</h4>
+                </div>
+              </div>
+            </div>
+            <div class="ab-carousel-dots" id="abStoryDots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3 — MISSION • VISION • VALUES
+  ═══════════════════════════════════════ -->
+  <section class="ab-mvv" id="abMVV">
+    <div class="ab-wrap">
+      <div class="ab-mvv-head">
+        <div class="ab-eyebrow">Our Foundation</div>
+        <h2 class="ab-section-title">Mission · Vision · <span class="ab-accent">Values</span></h2>
+      </div>
+
+      <div class="ab-mvv-cards">
+
+        <!-- Vision card -->
+        <div class="ab-mvv-card ab-reveal ab-up">
+          <!-- background SVG line draw decoration -->
+          <svg class="ab-draw-svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="55" class="ab-draw-path" stroke="#1A3BC0" stroke-width="1"/>
+            <circle cx="60" cy="60" r="38" class="ab-draw-path" stroke="#1A3BC0" stroke-width="1" style="animation-delay:.3s"/>
+          </svg>
+          <div class="ab-mvv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1A3BC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            </svg>
+          </div>
+          <div class="ab-mvv-title">Our Vision</div>
+          <p class="ab-mvv-body">
+            Empowering organizations with intelligent, connected and human-centric solutions to manage work, engage people and grow businesses.
+          </p>
+        </div>
+
+        <!-- Mission card -->
+        <div class="ab-mvv-card ab-reveal ab-up" style="transition-delay:.1s">
+          <svg class="ab-draw-svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <path class="ab-draw-path" d="M60 10 L110 90 L10 90 Z" stroke="#FF6B00" stroke-width="1"/>
+          </svg>
+          <div class="ab-mvv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div class="ab-mvv-title">Our Mission</div>
+          <p class="ab-mvv-body">
+            To simplify the way businesses operate through a unified suite of smart, scalable and secure SaaS products that make every function faster and more effective.
+          </p>
+        </div>
+
+        <!-- Core Values card -->
+        <div class="ab-mvv-card ab-reveal ab-up" style="transition-delay:.2s">
+          <svg class="ab-draw-svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <rect class="ab-draw-path" x="20" y="20" width="80" height="80" rx="12" stroke="#10B981" stroke-width="1"/>
+            <rect class="ab-draw-path" x="38" y="38" width="44" height="44" rx="6" stroke="#10B981" stroke-width="1" style="animation-delay:.4s"/>
+          </svg>
+          <div class="ab-mvv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="ab-mvv-title">Core Values</div>
+          <div class="ab-values-list">
+            <div class="ab-value-item"><div class="ab-value-icon">💡</div>Innovation</div>
+            <div class="ab-value-item"><div class="ab-value-icon">🤝</div>Collaboration</div>
+            <div class="ab-value-item"><div class="ab-value-icon">🛡️</div>Integrity</div>
+            <div class="ab-value-item"><div class="ab-value-icon">🚀</div>Empowerment</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4 — WHAT MAKES US DIFFERENT
+  ═══════════════════════════════════════ -->
+  <section class="ab-diff" id="abDiff">
+    <div class="ab-wrap">
+      <div class="ab-diff-inner">
+
+        <!-- SVG Network Visualization -->
+        <div class="ab-network-wrap ab-reveal ab-left">
+          <svg class="ab-network-svg" id="abNetSvg" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+            <!-- Connection lines from hub (240,240) to each node -->
+            <!-- node positions defined in JS, lines drawn here as base -->
+            <g id="abNetLines"></g>
+            <!-- Nodes rendered in JS -->
+            <g id="abNetNodes"></g>
+            <!-- Center hub -->
+            <g class="ab-hub-group">
+              <circle id="abHubOuter" cx="240" cy="240" r="42" class="ab-hub-outer"/>
+              <circle id="abHubMid" cx="240" cy="240" r="32" class="ab-hub-mid"/>
+              <circle cx="240" cy="240" r="26" class="ab-hub-inner"/>
+              <text x="240" y="236" class="ab-hub-text" font-size="9">OPPTY</text>
+              <text x="240" y="248" class="ab-hub-text" font-size="7" opacity=".8">ECOSYSTEM</text>
+            </g>
+            <!-- Particle dots animate along lines -->
+            <g id="abParticles"></g>
+          </svg>
+        </div>
+
+        <!-- Right content -->
+        <div class="ab-diff-content ab-reveal ab-right" style="transition-delay:.12s">
+          <div class="ab-eyebrow">Our Differentiator</div>
+          <h2 class="ab-diff-headline">
+            More Than Software.<br>
+            A <span class="ab-dh-accent">Connected Business</span> Ecosystem.
+          </h2>
+          <p class="ab-diff-desc">
+            Unlike standalone applications, every Oppty product is designed to work together as a connected ecosystem. This enables organizations to reduce complexity, improve collaboration and create seamless business workflows.
+          </p>
+          <div class="ab-benefits-list" id="abBenefitsList">
+            <div class="ab-benefit-item">
+              <div class="ab-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></div>
+              <span class="ab-benefit-text">One Unified Platform</span>
+            </div>
+            <div class="ab-benefit-item">
+              <div class="ab-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+              <span class="ab-benefit-text">Connected Data Flows</span>
+            </div>
+            <div class="ab-benefit-item">
+              <div class="ab-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg></div>
+              <span class="ab-benefit-text">Simplified Operations</span>
+            </div>
+            <div class="ab-benefit-item">
+              <div class="ab-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+              <span class="ab-benefit-text">Scalable Architecture</span>
+            </div>
+            <div class="ab-benefit-item">
+              <div class="ab-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+              <span class="ab-benefit-text">Human-Centric Design</span>
+            </div>
+            <div class="ab-benefit-item">
+              <div class="ab-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <span class="ab-benefit-text">Enterprise Reliability</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — BRAND ESSENCE
+  ═══════════════════════════════════════ -->
+  <section class="ab-essence" id="abEssence">
+    <div class="ab-wrap">
+      <div class="ab-essence-head ab-reveal ab-up">
+        <div class="ab-eyebrow">Who We Are</div>
+        <h2 class="ab-section-title">Brand <span class="ab-accent">Essence</span></h2>
+      </div>
+
+      <div class="ab-essence-cards">
+
+        <!-- Card 1: Innovation — light beam -->
+        <div class="ab-ess-card ab-reveal ab-up">
+          <div class="ab-beam-anim" aria-hidden="true">
+            <div class="ab-beam-line"></div>
+            <div class="ab-beam-line" style="animation-delay:1.5s;opacity:.5"></div>
+          </div>
+          <div class="ab-ess-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/>
+            </svg>
+          </div>
+          <div class="ab-ess-title">Innovation</div>
+          <p class="ab-ess-body">We embrace creativity and continuous improvement, building solutions that push boundaries and deliver real value.</p>
+        </div>
+
+        <!-- Card 2: Collaboration — connected nodes -->
+        <div class="ab-ess-card ab-reveal ab-up" style="transition-delay:.1s">
+          <div class="ab-nodes-anim" id="abNodesAnim" aria-hidden="true"></div>
+          <div class="ab-ess-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1A3BC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+              <path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <div class="ab-ess-title">Collaboration</div>
+          <p class="ab-ess-body">We believe in teamwork and shared success, building products that bring people together to achieve more.</p>
+        </div>
+
+        <!-- Card 3: Integrity — shield glow -->
+        <div class="ab-ess-card ab-reveal ab-up" style="transition-delay:.2s">
+          <div class="ab-shield-anim" aria-hidden="true">
+            <svg class="ab-shield-svg" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="ab-ess-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="ab-ess-title">Integrity</div>
+          <p class="ab-ess-body">We operate with transparency and accountability, building trust through every product, partnership and promise.</p>
+        </div>
+
+        <!-- Card 4: Empowerment — growing line -->
+        <div class="ab-ess-card ab-reveal ab-up" style="transition-delay:.3s">
+          <div class="ab-grow-anim" aria-hidden="true">
+            <svg class="ab-grow-svg" viewBox="0 0 200 40" preserveAspectRatio="none">
+              <path class="ab-grow-path" d="M0 35 Q25 28 50 20 Q75 12 100 15 Q130 18 150 8 Q175 2 200 4"/>
+            </svg>
+          </div>
+          <div class="ab-ess-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <div class="ab-ess-title">Empowerment</div>
+          <p class="ab-ess-body">We empower people and organizations to grow, creating opportunities and driving positive change through technology.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 6 — THE FUTURE WE'RE BUILDING
+  ═══════════════════════════════════════ -->
+  <section class="ab-future" id="abFuture">
+    <div class="ab-future-blob1"></div>
+    <div class="ab-future-blob2"></div>
+    <div class="ab-wrap">
+      <div class="ab-future-inner">
+
+        <!-- Left content -->
+        <div class="ab-reveal ab-left">
+          <div class="ab-eyebrow">Looking Ahead</div>
+          <h2 class="ab-future-headline">
+            Together We <span class="ab-fh-accent">Build</span> More
+          </h2>
+          <p class="ab-future-desc">
+            Oppty SaaS Suite is more than a collection of products. It is a complete ecosystem built to transform the way businesses work, collaborate and grow.
+          </p>
+          <div class="ab-future-closing">
+            <p>
+              <span>One Suite.</span><br>
+              <span>Infinite Possibilities.</span>
+            </p>
+          </div>
+          <div class="ab-future-motto">
+            <span class="ab-motto-word">Innovate.</span>
+            <span class="ab-motto-word">Transform.</span>
+            <span class="ab-motto-word">Empower.</span>
+          </div>
+          <div class="ab-future-btns">
+            <a href="index.html#products" class="ab-btn-future-primary">
+              Explore Platform
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="ab-btn-future-ghost" onclick="document.getElementById('abCtaSection').scrollIntoView({behavior:'smooth'})">
+              Book Consultation
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: auto-changing dashboard showcase -->
+        <div class="ab-reveal ab-right" style="transition-delay:.12s">
+          <div class="ab-dashboard-showcase">
+            <div class="ab-dash-track" id="abDashTrack">
+              <div class="ab-dash-slide">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80" alt="Taskly"/>
+                <div class="ab-dash-overlay"></div>
+                <div class="ab-dash-label">
+                  <span class="ab-dash-product-tag">TASKLY</span>
+                  <h4>Smart Work Management</h4>
+                  <p>Plan, organize and track every task with clarity</p>
+                </div>
+              </div>
+              <div class="ab-dash-slide">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&q=80" alt="Peoplely"/>
+                <div class="ab-dash-overlay"></div>
+                <div class="ab-dash-label">
+                  <span class="ab-dash-product-tag">PEOPLELY</span>
+                  <h4>HR Made Simple</h4>
+                  <p>Manage people, payroll and performance in one place</p>
+                </div>
+              </div>
+              <div class="ab-dash-slide">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="Cliently"/>
+                <div class="ab-dash-overlay"></div>
+                <div class="ab-dash-label">
+                  <span class="ab-dash-product-tag">CLIENTLY</span>
+                  <h4>CRM That Converts</h4>
+                  <p>Build stronger customer relationships and close more deals</p>
+                </div>
+              </div>
+              <div class="ab-dash-slide">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80" alt="Supportly"/>
+                <div class="ab-dash-overlay"></div>
+                <div class="ab-dash-label">
+                  <span class="ab-dash-product-tag">SUPPORTLY</span>
+                  <h4>Helpdesk Excellence</h4>
+                  <p>Deliver exceptional support with smart ticketing</p>
+                </div>
+              </div>
+            </div>
+            <div class="ab-dash-dots" id="abDashDots"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA SECTION
+  ═══════════════════════════════════════ -->
+  <section class="ab-cta" id="abCtaSection">
+    <div class="ab-cta-glow1"></div>
+    <div class="ab-cta-glow2"></div>
+    <div class="ab-wrap">
+      <div class="ab-cta-inner ab-reveal ab-up">
+        <div class="ab-eyebrow" style="justify-content:center">Ready To Transform</div>
+        <h2 class="ab-cta-headline">
+          Ready To <span class="ab-cha">Transform</span><br>Your Business?
+        </h2>
+        <p class="ab-cta-sub">
+          <strong>Manage Work. Connect Teams. Grow Businesses.</strong>
+          Join organizations that trust Oppty to power their operations every day.
+        </p>
+        <div class="ab-cta-btns">
+          <a href="index.html#products" class="ab-cta-mag-btn ab-primary">
+            Explore Platform
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="ab-cta-mag-btn ab-secondary" onclick="window.location.href='mailto:info@oppty.in'">
+            Book Consultation
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER (exact homepage structure)
+  ═══════════════════════════════════════ -->
+  <footer class="ab-footer">
+    <div class="ab-wrap">
+      <div class="ab-footer-grid">
+        <div>
+          <div style="margin-bottom:20px;">
+            <a href="index.html" style="display:inline-flex;text-decoration:none;">
+              <div style="display:flex;align-items:center;height:32px">
+                <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
+                  <path d="M13.5 28.5 L7 35" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M36 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                  <path d="M36 18.5 C39 18.5 43 20 43 23.5 C43 27 39 28.5 36 28.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M51 14 V32" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                  <path d="M51 18.5 C54 18.5 58 20 58 23.5 C58 27 54 28.5 51 28.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M68 9 V29 C68 31 69 32 71 32" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M64 14.5 H72" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                  <path d="M79 14.5 L84 24.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+                  <path d="M81 31.5 Q84.5 25 86.5 21 L97.5 7.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                  <path d="M89 7 H98 V16" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <div style="width:1px;height:26px;background:rgba(255,255,255,0.15);margin:0 12px;"></div>
+                <div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;">
+                  <span style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.15em;color:#fff;text-transform:uppercase;">TechHub</span>
+                  <span style="font-size:7.5px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,0.6);text-transform:uppercase;">Private Limited</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <p class="ab-footer-tag">One Suite. <span class="o">Infinite Possibilities.</span></p>
+          <div class="ab-f-socials">
+            <a href="#" class="ab-f-soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7H10v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="ab-f-soc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" class="ab-f-soc" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" class="ab-f-soc" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="ab-f-col-title">Company</h4>
+          <ul class="ab-f-links">
+            <li><a href="#">About</a></li>
+            <li><a href="index.html#products">Products</a></li>
+            <li><a href="#">Solutions</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="ab-f-col-title">Products</h4>
+          <ul class="ab-f-links">
+            <li><a href="#">Taskly</a></li>
+            <li><a href="#">Chatly</a></li>
+            <li><a href="#">Peoplely</a></li>
+            <li><a href="#">Hirely</a></li>
+            <li><a href="#">Cliently</a></li>
+            <li><a href="#">Learnly</a></li>
+            <li><a href="#">Meetly</a></li>
+            <li><a href="#">Supportly</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="ab-f-col-title">Get in Touch</h4>
+          <ul class="ab-f-links ab-f-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+              <a href="https://www.oppty.in" target="_blank" rel="noopener">www.oppty.in</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:info@oppty.in">info@oppty.in</a>
+            </li>
+          </ul>
+          <div style="margin-top:28px;padding:20px;border-radius:14px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.18)">
+            <p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Ready to start?</p>
+            <a href="https://oppty.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent-primary)">
+              Explore the Suite
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8H13M8 3L13 8L8 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="ab-footer-bottom">
+        <p class="ab-f-copy">© 2026 Oppty TechHub Private Limited. All rights reserved.</p>
+        <p class="ab-f-motto"><span class="o">Innovate.</span><span class="w"> Transform.</span><span class="o"> Empower.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="ab-scroll-top" id="abScrollTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+  'use strict';
+
+  /* ─── REDUCED MOTION CHECK ─── */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ─── REVEAL OBSERVER ─── */
+  const abRevObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('ab-in');
+        abRevObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.ab-reveal').forEach(el => abRevObs.observe(el));
+
+  /* ─── NAVBAR SCROLL ─── */
+  (function() {
+    const nav = document.getElementById('abNavbar');
+    if (!nav) return;
+    const fn = () => nav.classList.toggle('scrolled', window.scrollY > 15);
+    fn();
+    window.addEventListener('scroll', fn, { passive: true });
+  })();
+
+  /* ─── SCROLL TOP ─── */
+  (function() {
+    const btn = document.getElementById('abScrollTop');
+    if (!btn) return;
+    window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 400), { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  })();
+
+  /* ─── SECTION 1: PARTICLE CANVAS ─── */
+  (function() {
+    const canvas = document.getElementById('abParticleCanvas');
+    if (!canvas || prefersReduced) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize() {
+      W = canvas.width  = canvas.parentElement.offsetWidth;
+      H = canvas.height = canvas.parentElement.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const COLORS = ['rgba(255,107,0,', 'rgba(26,59,192,', 'rgba(255,255,255,'];
+
+    function mkParticle() {
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.5 + 0.1,
+        color
+      };
+    }
+
+    for (let i = 0; i < 90; i++) particles.push(mkParticle());
+
+    // Connection lines between close particles
+    function drawLines() {
+      const maxDist = 120;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d  = Math.sqrt(dx*dx + dy*dy);
+          if (d < maxDist) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255,255,255,${(1 - d/maxDist) * 0.05})`;
+            ctx.lineWidth = 0.6;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      drawLines();
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color + p.alpha + ')';
+        ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  /* ─── SECTION 1: COUNTER ANIMATION ─── */
+  (function() {
+    const counters = document.querySelectorAll('.ab-count-up');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el     = e.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const dur    = 1600;
+        const start  = performance.now();
+        function step(now) {
+          const pct = Math.min((now - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - pct, 3);
+          el.textContent = Math.round(ease * target) + suffix;
+          if (pct < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => obs.observe(c));
+  })();
+
+  /* ─── SECTION 2: STORY CAROUSEL ─── */
+  (function() {
+    const track  = document.getElementById('abStoryTrack');
+    const dotsEl = document.getElementById('abStoryDots');
+    if (!track) return;
+    const slides = track.querySelectorAll('.ab-carousel-slide');
+    const total  = slides.length;
+    let cur = 0, timer;
+
+    // build dots
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'ab-cdot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => go(i));
+      dotsEl.appendChild(d);
+    });
+
+    function go(idx) {
+      cur = (idx % total + total) % total;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dotsEl.querySelectorAll('.ab-cdot').forEach((d, i) => d.classList.toggle('active', i === cur));
+      clearInterval(timer);
+      timer = setInterval(() => go(cur + 1), 3800);
+    }
+
+    // pause on hover
+    track.parentElement.addEventListener('mouseenter', () => clearInterval(timer));
+    track.parentElement.addEventListener('mouseleave', () => { timer = setInterval(() => go(cur + 1), 3800) });
+
+    go(0);
+  })();
+
+  /* ─── SECTION 4: NETWORK SVG VISUALIZATION ─── */
+  (function() {
+    const linesG = document.getElementById('abNetLines');
+    const nodesG = document.getElementById('abNetNodes');
+    const partsG = document.getElementById('abParticles');
+    if (!linesG) return;
+
+    const CX = 240, CY = 240;
+    const products = [
+      { name:'Taskly',    color:'#3B82F6', angle: 270, r: 150 },
+      { name:'Chatly',    color:'#10B981', angle: 315, r: 150 },
+      { name:'Peoplely',  color:'#8B5CF6', angle:   0, r: 150 },
+      { name:'Cliently',  color:'#EF4444', angle:  45, r: 150 },
+      { name:'Meetly',    color:'#F59E0B', angle:  90, r: 150 },
+      { name:'Hirely',    color:'#06B6D4', angle: 135, r: 150 },
+      { name:'Learnly',   color:'#6366F1', angle: 180, r: 150 },
+      { name:'Supportly', color:'#EC4899', angle: 225, r: 150 },
+    ];
+
+    products.forEach((p, i) => {
+      const rad = p.angle * Math.PI / 180;
+      const nx  = CX + p.r * Math.cos(rad);
+      const ny  = CY + p.r * Math.sin(rad);
+      p.nx = nx; p.ny = ny;
+
+      // line
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1', CX); line.setAttribute('y1', CY);
+      line.setAttribute('x2', nx); line.setAttribute('y2', ny);
+      line.setAttribute('class', i % 2 === 0 ? 'ab-net-line' : 'ab-net-line-active');
+      linesG.appendChild(line);
+
+      // node group
+      const g   = document.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('class','ab-node-group');
+
+      const bg  = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      bg.setAttribute('cx', nx); bg.setAttribute('cy', ny); bg.setAttribute('r', '26');
+      bg.setAttribute('class','ab-node-bg');
+      bg.setAttribute('stroke', p.color);
+      g.appendChild(bg);
+
+      // colored dot indicator
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx', nx); dot.setAttribute('cy', ny - 8); dot.setAttribute('r','7');
+      dot.setAttribute('fill', p.color + '22');
+      g.appendChild(dot);
+
+      const dotC = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dotC.setAttribute('cx', nx); dotC.setAttribute('cy', ny - 8); dotC.setAttribute('r','4');
+      dotC.setAttribute('fill', p.color);
+      g.appendChild(dotC);
+
+      const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+      lbl.setAttribute('x', nx); lbl.setAttribute('y', ny + 8);
+      lbl.setAttribute('class','ab-node-label');
+      lbl.textContent = p.name;
+      g.appendChild(lbl);
+
+      nodesG.appendChild(g);
+
+      // animate particle along line
+      if (!prefersReduced) {
+        const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        circle.setAttribute('r','3');
+        circle.setAttribute('fill', p.color);
+        circle.setAttribute('opacity','0');
+
+        const anim = document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+        anim.setAttribute('path', `M${CX},${CY} L${nx},${ny}`);
+        anim.setAttribute('dur', (2 + i * 0.35) + 's');
+        anim.setAttribute('repeatCount','indefinite');
+        anim.setAttribute('begin', (i * 0.4) + 's');
+
+        const animOp = document.createElementNS('http://www.w3.org/2000/svg','animate');
+        animOp.setAttribute('attributeName','opacity');
+        animOp.setAttribute('values','0;0.9;0.9;0');
+        animOp.setAttribute('dur', (2 + i * 0.35) + 's');
+        animOp.setAttribute('repeatCount','indefinite');
+        animOp.setAttribute('begin', (i * 0.4) + 's');
+
+        circle.appendChild(anim);
+        circle.appendChild(animOp);
+        partsG.appendChild(circle);
+      }
+    });
+
+    // hover: highlight nodes
+    nodesG.querySelectorAll('.ab-node-group').forEach((g, i) => {
+      g.addEventListener('mouseenter', () => {
+        g.querySelector('.ab-node-bg').setAttribute('stroke-width','2.5');
+      });
+      g.addEventListener('mouseleave', () => {
+        g.querySelector('.ab-node-bg').setAttribute('stroke-width','1.5');
+      });
+    });
+  })();
+
+  /* ─── SECTION 5: COLLABORATION MINI NODES ANIMATION ─── */
+  (function() {
+    const wrap = document.getElementById('abNodesAnim');
+    if (!wrap || prefersReduced) return;
+    const nodePositions = [
+      { left:'15%', top:'20%', delay:0 },
+      { left:'75%', top:'15%', delay:.8 },
+      { left:'50%', top:'35%', delay:1.6 },
+      { left:'20%', top:'60%', delay:.4 },
+      { left:'80%', top:'55%', delay:1.2 },
+    ];
+    nodePositions.forEach(pos => {
+      const n = document.createElement('div');
+      n.className = 'ab-mini-node ab-mini-pulse';
+      n.style.cssText = `left:${pos.left};top:${pos.top};animation-delay:${pos.delay}s`;
+      wrap.appendChild(n);
+    });
+    // draw lines between them (using pseudo-divs)
+    const pairs = [[0,2],[1,2],[2,3],[2,4],[0,3]];
+    nodePositions.forEach((a, ai) => {
+      nodePositions.forEach((b, bi) => {
+        if (!pairs.find(p => (p[0]===ai && p[1]===bi)||(p[0]===bi && p[1]===ai))) return;
+        const la = parseFloat(a.left)/100 * (wrap.offsetWidth||200);
+        const ta = parseFloat(a.top)/100  * (wrap.offsetHeight||200);
+        const lb = parseFloat(b.left)/100 * (wrap.offsetWidth||200);
+        const tb = parseFloat(b.top)/100  * (wrap.offsetHeight||200);
+        const dx = lb - la, dy = tb - ta;
+        const len = Math.sqrt(dx*dx+dy*dy);
+        const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+        const line = document.createElement('div');
+        line.className = 'ab-mini-line';
+        line.style.cssText = `width:${len}px;left:${la}px;top:${ta}px;transform:rotate(${ang}deg)`;
+        wrap.appendChild(line);
+      });
+    });
+  })();
+
+  /* ─── SECTION 5: BENEFITS STAGGER ─── */
+  (function() {
+    const list = document.getElementById('abBenefitsList');
+    if (!list) return;
+    const items = list.querySelectorAll('.ab-benefit-item');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        items.forEach((item, i) => {
+          setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          }, i * 80);
+        });
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    items.forEach(item => { item.style.opacity = '0'; item.style.transform = 'translateY(12px)'; item.style.transition = 'opacity .5s ease, transform .5s ease'; });
+    obs.observe(list);
+  })();
+
+  /* ─── SECTION 6: DASHBOARD SHOWCASE SLIDER ─── */
+  (function() {
+    const track  = document.getElementById('abDashTrack');
+    const dotsEl = document.getElementById('abDashDots');
+    if (!track) return;
+    const slides = track.querySelectorAll('.ab-dash-slide');
+    const total  = slides.length;
+    let cur = 0, timer;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'ab-dd' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => go(i));
+      dotsEl.appendChild(d);
+    });
+
+    function go(idx) {
+      cur = (idx % total + total) % total;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dotsEl.querySelectorAll('.ab-dd').forEach((d, i) => d.classList.toggle('active', i === cur));
+      clearInterval(timer);
+      timer = setInterval(() => go(cur + 1), 3200);
+    }
+
+    track.parentElement.addEventListener('mouseenter', () => clearInterval(timer));
+    track.parentElement.addEventListener('mouseleave', () => { timer = setInterval(() => go(cur + 1), 3200) });
+
+    go(0);
+  })();
+
+  /* ─── CTA: MAGNETIC BUTTON EFFECT ─── */
+  (function() {
+    document.querySelectorAll('.ab-cta-mag-btn').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        if (prefersReduced) return;
+        const r   = btn.getBoundingClientRect();
+        const dx  = (e.clientX - r.left - r.width  / 2) * 0.12;
+        const dy  = (e.clientY - r.top  - r.height / 2) * 0.12;
+        btn.style.transform = `translate(${dx}px,${dy}px) translateY(-3px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  })();
+
+  /* ─── MVV CARD: trigger ab-in for value stagger ─── */
+  (function() {
+    const cards = document.querySelectorAll('.ab-mvv-card');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('ab-in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(c => obs.observe(c));
+  })();
+
+  /* ─── REDUCED MOTION OVERRIDE ─── */
+  if (prefersReduced) {
+    document.querySelectorAll('*').forEach(el => {
+      el.style.animationDuration    = '0.01ms';
+      el.style.transitionDuration   = '0.01ms';
+      el.style.animationIterationCount = '1';
+    });
+  }
+  </script>
+</body>
+</html>
