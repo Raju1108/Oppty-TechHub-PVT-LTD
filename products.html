@@ -4,32 +4,30 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Products — Oppty TechHub Private Limited</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css2?f[]=satoshi@300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
 <style>
 /* ═══════════════════════════════════════════
-   OPPTY PRODUCTS PAGE — DESIGN TOKENS (EXACT MATCH)
+   OPPTY PRODUCTS PAGE — DESIGN TOKENS
 ═══════════════════════════════════════════ */
 :root{
   --bg-primary:#F7FAFF; --bg-secondary:#EEF4FF; --bg-card:rgba(255,255,255,0.9);
   --accent-primary:#FF6B00; --accent-secondary:#FF8533; --accent-glow:rgba(255,107,0,0.15);
   --text-dark:#071A45; --text-medium:#0F2D6B; --text-light:#5B6F9A; --text-gray:#4A5568;
   --white:#FFFFFF; --blue-deep:#0C2280; --blue:#1A3BC0;
-  --font-sans:'Inter','Helvetica Neue',Arial,sans-serif;
-  --font-display:'Space Grotesk',var(--font-sans);
-  --font-mono:'JetBrains Mono',monospace;
+  --font-sans:'Satoshi','Helvetica Neue',Arial,sans-serif;
+  --font-display:'Satoshi',var(--font-sans);
   --ease:cubic-bezier(0.16,1,0.3,1);
   --shadow-sm:0 4px 12px rgba(7,26,69,0.03);
   --shadow-md:0 8px 24px rgba(7,26,69,0.08);
   --shadow-hover:0 12px 24px rgba(7,26,69,0.1);
   --radius-xl:20px; --radius-lg:16px; --radius-md:12px; --radius-sm:8px;
-  --gap:clamp(60px,9vw,120px);
+  --gap:clamp(48px,7vw,88px);
   --border-glass:1px solid rgba(238,244,255,0.8);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-dark);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-dark);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 ul{list-style:none}
 img{max-width:100%;display:block}
@@ -38,203 +36,244 @@ button{font-family:inherit}
 ::-webkit-scrollbar-track{background:#f1f5f9}
 ::-webkit-scrollbar-thumb{background:var(--accent-primary);border-radius:3px}
 
-/* ── NAVBAR (identical to homepage) ── */
+/* ── NAVBAR ── */
 .pp-nav-wrapper{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);max-width:980px;z-index:1000;display:flex;justify-content:center}
 .pp-navbar{width:100%;height:56px;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 10px 30px -10px rgba(7,26,69,0.1);transition:all .4s var(--ease)}
 .pp-navbar.scrolled{background:rgba(255,255,255,0.92);box-shadow:0 12px 32px -10px rgba(7,26,69,0.15)}
-.pp-logo-btn{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer}
+.pp-logo-btn{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;text-decoration:none}
+.pp-logo-btn img{height:32px;width:auto;display:block}
 .pp-nav-menu{display:flex;list-style:none;gap:20px}
 .pp-nav-link{font-size:13px;font-weight:500;color:var(--text-dark);opacity:.7;transition:opacity .2s,color .2s;padding:6px 4px}
 .pp-nav-link:hover,.pp-nav-item.active .pp-nav-link{opacity:1;color:var(--accent-primary)}
 .pp-nav-item{position:relative}
 .pp-nav-item.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent-primary)}
-.pp-cta-btn{background:var(--text-dark);color:white;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;border:none;box-shadow:0 4px 15px rgba(7,26,69,0.2);transition:.2s var(--ease)}
-.pp-cta-btn:hover{background:var(--accent-primary);transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,0,0.35)}
+.cta-button{background:var(--text-dark);color:white;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;border:none;box-shadow:0 4px 15px rgba(7,26,69,0.2);transition:.2s var(--ease);font-family:var(--font-sans)}
+.cta-button:hover{background:var(--accent-primary);transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,0,0.35)}
 
 /* ── UTILITIES ── */
 .pp-wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
-.pp-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-primary);margin-bottom:16px}
+.pp-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-primary);margin-bottom:14px}
 .pp-eyebrow::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--accent-primary);flex-shrink:0;animation:ppPulseDot 2s infinite alternate}
 @keyframes ppPulseDot{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
-.pp-section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;color:var(--text-dark);letter-spacing:-1px}
+.pp-section-title{font-family:var(--font-display);font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;line-height:1.08;color:var(--text-dark);letter-spacing:-1px}
 .pp-section-title .pp-accent{color:var(--accent-primary)}
 .pp-section-title .pp-blue{color:var(--blue)}
 .pp-lead{font-size:15px;color:var(--text-gray);line-height:1.7;max-width:560px}
-.pp-reveal{opacity:0;transform:translateY(30px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
-.pp-reveal.pp-left{transform:translateX(-30px)}
-.pp-reveal.pp-right{transform:translateX(30px)}
-.pp-reveal.pp-up{transform:translateY(30px)}
+.pp-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.pp-reveal.pp-left{transform:translateX(-24px)}
+.pp-reveal.pp-right{transform:translateX(24px)}
+.pp-reveal.pp-up{transform:translateY(24px)}
 .pp-reveal.pp-in{opacity:1;transform:translate(0)}
-
 @keyframes ppBlobF1{from{transform:translate(0,0)}to{transform:translate(36px,46px)}}
 @keyframes ppBlobF2{from{transform:translate(0,0)}to{transform:translate(-24px,-34px)}}
 
 /* ════════════════════════════════════════
-   SECTION 1 — PRODUCTS HERO
+   HERO
 ════════════════════════════════════════ */
-.pp-hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.pp-hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
 .pp-hero-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden}
 .pp-hero-video-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.pp-hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(7,26,69,0.82) 0%,rgba(7,26,69,0.75) 45%,rgba(7,26,69,0.65) 100%)}
+.pp-hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(7,26,69,0.84) 0%,rgba(7,26,69,0.76) 45%,rgba(7,26,69,0.66) 100%)}
 .pp-hero-beam{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,107,0,0.07) 50%,transparent 80%);animation:ppBeamMove 6s ease-in-out infinite alternate}
 @keyframes ppBeamMove{from{transform:translateX(-10%) skewX(-8deg)}to{transform:translateX(10%) skewX(-8deg)}}
 .pp-hero-grid{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);background-size:40px 40px}
-.pp-hero-inner{position:relative;z-index:10;width:100%;display:flex;align-items:center;justify-content:space-between;gap:48px;padding:130px clamp(18px,5vw,64px) 80px;max-width:1280px;margin:0 auto}
+.pp-hero-inner{position:relative;z-index:10;width:100%;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:110px clamp(18px,5vw,64px) 70px;max-width:1280px;margin:0 auto}
 .pp-hero-left{flex:1;max-width:540px;opacity:0;transform:translateX(-24px);animation:ppSlideInL .9s var(--ease) .2s forwards}
 @keyframes ppSlideInL{to{opacity:1;transform:translateX(0)}}
-.pp-hero-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);backdrop-filter:blur(8px);border-radius:99px;padding:6px 16px}
+.pp-hero-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);backdrop-filter:blur(8px);border-radius:99px;padding:6px 16px}
 .pp-hero-label-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-primary);animation:ppPulseDot 1.8s infinite alternate}
-.pp-hero-h1{font-family:var(--font-display);font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800;line-height:1.08;letter-spacing:-1.5px;color:#fff;margin-bottom:20px}
+.pp-hero-h1{font-family:var(--font-display);font-size:clamp(2.2rem,4.8vw,3.4rem);font-weight:800;line-height:1.08;letter-spacing:-1.5px;color:#fff;margin-bottom:18px}
 .pp-hero-h1 .pp-h1-accent{color:var(--accent-primary)}
-.pp-hero-sub{font-size:clamp(14px,1.6vw,16px);color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:36px;max-width:460px}
+.pp-hero-sub{font-size:clamp(14px,1.5vw,16px);color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:32px;max-width:460px}
 .pp-hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.pp-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent-primary);color:#fff;padding:13px 26px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,107,0,0.35);transition:.25s var(--ease)}
+.pp-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent-primary);color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:var(--font-sans);box-shadow:0 6px 24px rgba(255,107,0,0.35);transition:.25s var(--ease)}
 .pp-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,107,0,0.45);background:var(--accent-secondary)}
-.pp-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);color:#fff;padding:13px 26px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:.25s var(--ease)}
+.pp-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;font-family:var(--font-sans);border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:.25s var(--ease)}
 .pp-btn-ghost:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.35);transform:translateY(-2px)}
 
-/* Interactive Product Stack */
-.pp-hero-right{flex-shrink:0;width:clamp(260px,32vw,400px);opacity:0;transform:translateX(24px);animation:ppSlideInR .9s var(--ease) .45s forwards}
+/* Hero Stack */
+.pp-hero-right{flex-shrink:0;width:clamp(240px,30vw,380px);opacity:0;transform:translateX(24px);animation:ppSlideInR .9s var(--ease) .45s forwards}
 @keyframes ppSlideInR{to{opacity:1;transform:translateX(0)}}
-.pp-stack-scene{perspective:1500px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:460px}
-.pp-stack{position:relative;width:280px;height:330px;transform-style:preserve-3d;transition:transform .25s var(--ease)}
-.pp-stack-layer{position:absolute;left:50%;top:50%;width:100%;height:74px;--c:#3B82F6;
-  transform:translate(-50%,-50%) translateY(calc(var(--i) * 16px)) translateZ(calc(var(--i) * -16px)) rotateX(10deg);
-  transition:transform .5s var(--ease),filter .4s var(--ease),opacity .4s var(--ease);
-  z-index:8;cursor:pointer}
+.pp-stack-scene{perspective:1500px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:420px}
+.pp-stack{position:relative;width:260px;height:310px;transform-style:preserve-3d;transition:transform .25s var(--ease)}
+.pp-stack-layer{position:absolute;left:50%;top:50%;width:100%;height:68px;--c:#3B82F6;
+  transform:translate(-50%,-50%) translateY(calc(var(--i) * 15px)) translateZ(calc(var(--i) * -15px)) rotateX(10deg);
+  transition:transform .5s var(--ease),filter .4s var(--ease),opacity .4s var(--ease);z-index:8;cursor:pointer}
 .pp-stack-layer.pp-z0{z-index:8}.pp-stack-layer.pp-z1{z-index:7}.pp-stack-layer.pp-z2{z-index:6}.pp-stack-layer.pp-z3{z-index:5}
 .pp-stack-layer.pp-z4{z-index:4}.pp-stack-layer.pp-z5{z-index:3}.pp-stack-layer.pp-z6{z-index:2}.pp-stack-layer.pp-z7{z-index:1}
-.pp-layer-glass{height:100%;border-radius:16px;background:rgba(255,255,255,calc(0.92 - var(--i) * 0.05));border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 32px rgba(0,0,0,calc(0.22 + var(--i) * 0.015)),inset 0 1px 0 rgba(255,255,255,0.5);display:flex;align-items:center;gap:13px;padding:0 18px;position:relative;overflow:hidden;transition:box-shadow .4s var(--ease)}
+.pp-layer-glass{height:100%;border-radius:14px;background:rgba(255,255,255,calc(0.92 - var(--i) * 0.05));border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 28px rgba(0,0,0,calc(0.22 + var(--i) * 0.015)),inset 0 1px 0 rgba(255,255,255,0.5);display:flex;align-items:center;gap:12px;padding:0 16px;position:relative;overflow:hidden;transition:box-shadow .4s var(--ease)}
 .pp-layer-glass::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.35) 0%,transparent 55%);pointer-events:none}
-.pp-layer-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--c);flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.18);transition:transform .4s var(--ease)}
-.pp-layer-icon svg{width:17px;height:17px;stroke:#fff}
+.pp-layer-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--c);flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.18);transition:transform .4s var(--ease)}
+.pp-layer-icon svg{width:16px;height:16px;stroke:#fff}
 .pp-layer-text{display:flex;flex-direction:column;line-height:1.25;overflow:hidden}
-.pp-layer-name{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-dark);white-space:nowrap}
+.pp-layer-name{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--text-dark);white-space:nowrap}
 .pp-layer-tag{font-size:10px;font-weight:600;color:var(--text-light);white-space:nowrap;opacity:0;max-height:0;transition:opacity .3s var(--ease) .1s}
 .pp-stack-layer:hover{transform:translate(-50%,-50%) translateY(0) translateZ(58px) rotateX(0deg) scale(1.06) !important;z-index:20 !important}
-.pp-stack-layer:hover .pp-layer-glass{box-shadow:0 22px 48px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.6)}
+.pp-stack-layer:hover .pp-layer-glass{box-shadow:0 20px 44px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.6)}
 .pp-stack-layer:hover .pp-layer-icon{transform:scale(1.08) rotate(-4deg)}
 .pp-stack-layer:hover .pp-layer-tag{opacity:1;max-height:20px}
 .pp-stack-layer.pp-dim{opacity:.5;filter:saturate(.7)}
-.pp-stack-hint{margin-top:18px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:8px}
+.pp-stack-hint{margin-top:16px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:8px}
 .pp-stack-hint svg{width:13px;height:13px}
 
 /* ════════════════════════════════════════
-   SECTION 2 — PRODUCT SHOWCASE
+   ECOSYSTEM SECTION (NEW)
 ════════════════════════════════════════ */
-.pp-showcase{background:#fff;padding:var(--gap) 0;overflow:hidden}
-.pp-show-head{text-align:center;margin-bottom:clamp(48px,7vw,84px)}
-.pp-show-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;padding:clamp(36px,5vw,56px) 0;border-bottom:1px solid #EEF4FF}
+.pp-ecosystem{background:#fff;padding:var(--gap) 0;overflow:hidden}
+.pp-eco-head{text-align:center;margin-bottom:clamp(32px,4vw,52px)}
+.pp-eco-head .pp-eyebrow{justify-content:center}
+.pp-eco-subtitle{font-size:15px;color:var(--text-gray);line-height:1.65;margin-top:10px;max-width:520px;margin-left:auto;margin-right:auto}
+.pp-eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:0}
+.pp-eco-card{background:var(--bg-primary);border:1px solid #E8EEFF;border-radius:var(--radius-lg);padding:22px 20px;position:relative;overflow:hidden;cursor:default;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);opacity:0;transform:translateY(20px)}
+.pp-eco-card.pp-in{opacity:1;transform:translateY(0)}
+.pp-eco-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,107,0,0.06) 0%,transparent 65%);opacity:0;transition:opacity .4s var(--ease);pointer-events:none;border-radius:inherit}
+.pp-eco-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(7,26,69,0.1);border-color:rgba(255,107,0,0.25)}
+.pp-eco-card:hover::before{opacity:1}
+/* glow border on hover */
+.pp-eco-card::after{content:'';position:absolute;inset:-1px;border-radius:calc(var(--radius-lg) + 1px);background:linear-gradient(135deg,rgba(255,107,0,0.4),rgba(26,59,192,0.3));opacity:0;transition:opacity .35s var(--ease);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pp-eco-card:hover::after{opacity:1}
+.pp-eco-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;flex-shrink:0}
+.pp-eco-icon svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2}
+.pp-eco-product-name{font-size:15px;font-weight:800;color:var(--text-dark);margin-bottom:6px;letter-spacing:-.3px}
+.pp-eco-desc{font-size:12.5px;color:var(--text-gray);line-height:1.6;margin-bottom:14px}
+.pp-eco-benefits{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.pp-eco-benefit{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text-dark)}
+.pp-eco-benefit::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.pp-eco-view-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent-primary);padding:0;border:none;background:none;cursor:pointer;font-family:var(--font-sans);transition:gap .2s var(--ease)}
+.pp-eco-view-btn:hover{gap:10px}
+.pp-eco-view-btn svg{width:13px;height:13px}
+
+/* ════════════════════════════════════════
+   PRODUCT SHOWCASE (INTERACTIVE EXPERIENCE CENTER)
+════════════════════════════════════════ */
+.pp-showcase{background:var(--bg-secondary);padding:var(--gap) 0;overflow:hidden}
+.pp-show-head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.pp-show-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,70px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid rgba(26,59,192,0.07)}
 .pp-show-row:last-child{border-bottom:none;padding-bottom:0}
 .pp-show-row.pp-reverse .pp-show-media{order:2}
 .pp-show-row.pp-reverse .pp-show-content{order:1}
 
-.pp-mock-frame{background:#fff;border:1px solid #EEF4FF;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:22px;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.pp-show-media:hover .pp-mock-frame{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
-.pp-mock-dots{display:flex;gap:6px;margin-bottom:16px}
-.pp-mock-dots span{width:9px;height:9px;border-radius:50%;display:block}
+.pp-mock-frame{background:#fff;border:1px solid #E8EEFF;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:20px;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.pp-show-media:hover .pp-mock-frame{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+/* light sweep on hover */
+.pp-mock-frame::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:left .5s var(--ease);pointer-events:none}
+.pp-show-media:hover .pp-mock-frame::after{left:140%}
+.pp-mock-dots{display:flex;gap:6px;margin-bottom:14px}
+.pp-mock-dots span{width:8px;height:8px;border-radius:50%;display:block}
 .pp-mock-dots span:nth-child(1){background:#FF6B6B}
 .pp-mock-dots span:nth-child(2){background:#FFC247}
 .pp-mock-dots span:nth-child(3){background:#3DDC84}
 
+/* product content */
 .pp-show-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
-.pp-show-title{font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;color:var(--text-dark);margin-bottom:14px;letter-spacing:-.5px}
-.pp-show-desc{font-size:14px;color:var(--text-gray);line-height:1.75;margin-bottom:20px;max-width:420px}
-.pp-feature-pills{display:flex;flex-wrap:wrap;gap:10px}
-.pp-feature-pill{font-size:12px;font-weight:600;color:var(--text-dark);background:var(--bg-secondary);border-radius:99px;padding:7px 16px;display:flex;align-items:center;gap:7px}
-.pp-feature-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pc,var(--accent-primary));flex-shrink:0}
+.pp-show-title{font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:800;color:var(--text-dark);margin-bottom:12px;letter-spacing:-.5px}
+.pp-show-desc{font-size:14px;color:var(--text-gray);line-height:1.75;margin-bottom:16px;max-width:420px}
 
-/* ── Taskly kanban ── */
-.pp-kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
-.pp-kcol{background:#F7FAFF;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:7px;min-height:118px}
+/* metrics row */
+.pp-show-metrics{display:flex;gap:20px;margin-bottom:18px;padding:14px;background:var(--bg-secondary);border-radius:var(--radius-md)}
+.pp-metric{display:flex;flex-direction:column;gap:2px}
+.pp-metric-val{font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--text-dark)}
+.pp-metric-lbl{font-size:10px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em}
+
+/* highlights */
+.pp-show-highlights{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.pp-show-highlight{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--text-dark)}
+.pp-show-highlight svg{width:14px;height:14px;flex-shrink:0}
+
+.pp-feature-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pp-feature-pill{font-size:11.5px;font-weight:600;color:var(--text-dark);background:var(--bg-secondary);border-radius:99px;padding:6px 14px;display:flex;align-items:center;gap:6px}
+.pp-feature-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--pc,var(--accent-primary));flex-shrink:0}
+
+/* Kanban */
+.pp-kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;position:relative}
+.pp-kcol{background:#F7FAFF;border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:110px}
 .pp-kcol-title{font-size:9px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1px}
-.pp-kcard{background:#fff;border:1px solid #EEF4FF;border-radius:7px;padding:7px 9px;font-size:10.5px;font-weight:600;color:var(--text-dark);box-shadow:var(--shadow-sm)}
-.pp-kghost{position:absolute;background:#fff;border:1.5px solid #3B82F6;border-radius:7px;padding:7px 9px;font-size:10.5px;font-weight:700;color:#3B82F6;box-shadow:0 8px 20px rgba(59,130,246,.25);top:30px;left:9px;width:calc(33.33% - 17px);opacity:0}
+.pp-kcard{background:#fff;border:1px solid #EEF4FF;border-radius:6px;padding:6px 8px;font-size:10px;font-weight:600;color:var(--text-dark);box-shadow:var(--shadow-sm)}
+.pp-kghost{position:absolute;background:#fff;border:1.5px solid #3B82F6;border-radius:6px;padding:6px 8px;font-size:10px;font-weight:700;color:#3B82F6;box-shadow:0 8px 20px rgba(59,130,246,.25);top:28px;left:8px;width:calc(33.33% - 15px);opacity:0}
 .pp-mock-frame.pp-anim .pp-kghost{animation:ppGhostMove 5s var(--ease) infinite}
 @keyframes ppGhostMove{0%{opacity:0;transform:translateX(0)}8%{opacity:1;transform:translateX(0)}32%{opacity:1;transform:translateX(0)}42%{opacity:1;transform:translateX(108%)}66%{opacity:1;transform:translateX(108%)}76%{opacity:1;transform:translateX(216%)}94%{opacity:1;transform:translateX(216%)}100%{opacity:0;transform:translateX(216%)}}
-.pp-kprogress{height:5px;background:#EEF4FF;border-radius:3px;margin-top:14px;overflow:hidden}
+.pp-kprogress{height:4px;background:#EEF4FF;border-radius:3px;margin-top:12px;overflow:hidden}
 .pp-kprogress-fill{height:100%;width:0%;background:linear-gradient(90deg,#3B82F6,#60a5fa);border-radius:3px;transition:width 1.6s var(--ease) .2s}
 .pp-mock-frame.pp-anim .pp-kprogress-fill{width:72%}
 
-/* ── Chatly thread ── */
-.pp-chat-thread{display:flex;flex-direction:column;gap:9px;min-height:158px}
-.pp-bubble{max-width:78%;font-size:12px;font-weight:500;padding:9px 13px;border-radius:14px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+/* Chat */
+.pp-chat-thread{display:flex;flex-direction:column;gap:8px;min-height:150px}
+.pp-bubble{max-width:78%;font-size:11.5px;font-weight:500;padding:8px 12px;border-radius:13px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .pp-bubble-in{align-self:flex-start;background:#F1F5F9;color:var(--text-dark);border-bottom-left-radius:4px}
 .pp-bubble-out{align-self:flex-end;background:#10B981;color:#fff;border-bottom-right-radius:4px}
 .pp-mock-frame.pp-anim .pp-bubble:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.1s}
 .pp-mock-frame.pp-anim .pp-bubble:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.5s}
 .pp-mock-frame.pp-anim .pp-bubble:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.9s}
-.pp-typing{align-self:flex-start;display:flex;gap:4px;background:#F1F5F9;padding:9px 13px;border-radius:14px;opacity:0;transition:opacity .4s var(--ease) 1.3s}
+.pp-typing{align-self:flex-start;display:flex;gap:4px;background:#F1F5F9;padding:8px 12px;border-radius:13px;opacity:0;transition:opacity .4s var(--ease) 1.3s}
 .pp-mock-frame.pp-anim .pp-typing{opacity:1}
-.pp-typing span{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:ppTypingBounce 1.2s ease-in-out infinite}
+.pp-typing span{width:5px;height:5px;border-radius:50%;background:#94a3b8;animation:ppTypingBounce 1.2s ease-in-out infinite}
 .pp-typing span:nth-child(2){animation-delay:.15s}.pp-typing span:nth-child(3){animation-delay:.3s}
 @keyframes ppTypingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
 
-/* ── Peoplely ── */
-.pp-emp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.pp-emp-card{background:#F7FAFF;border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+/* Peoplely */
+.pp-emp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.pp-emp-card{background:#F7FAFF;border-radius:9px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .pp-mock-frame.pp-anim .pp-emp-card{opacity:1;transform:translateY(0) scale(1)}
 .pp-mock-frame.pp-anim .pp-emp-card:nth-child(1){transition-delay:.05s}.pp-mock-frame.pp-anim .pp-emp-card:nth-child(2){transition-delay:.15s}
 .pp-mock-frame.pp-anim .pp-emp-card:nth-child(3){transition-delay:.25s}.pp-mock-frame.pp-anim .pp-emp-card:nth-child(4){transition-delay:.35s}
-.pp-emp-avatar{width:28px;height:28px;border-radius:50%;background:#8B5CF6;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.pp-emp-card span{font-size:9.5px;font-weight:700;color:var(--text-dark)}
-.pp-emp-card small{font-size:8px;color:#10B981;font-weight:600}
-.pp-attendance-bars{display:flex;align-items:flex-end;gap:6px;height:50px}
-.pp-abar{flex:1;background:linear-gradient(180deg,#8B5CF6,#a78bfa);border-radius:4px 4px 0 0;height:0%;transition:height 1s var(--ease)}
+.pp-emp-avatar{width:26px;height:26px;border-radius:50%;background:#8B5CF6;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pp-emp-card span{font-size:9px;font-weight:700;color:var(--text-dark)}
+.pp-emp-card small{font-size:7.5px;color:#10B981;font-weight:600}
+.pp-attendance-bars{display:flex;align-items:flex-end;gap:5px;height:44px}
+.pp-abar{flex:1;background:linear-gradient(180deg,#8B5CF6,#a78bfa);border-radius:3px 3px 0 0;height:0%;transition:height 1s var(--ease)}
 .pp-mock-frame.pp-anim .pp-abar{height:var(--h)}
 
-/* ── Cliently funnel ── */
-.pp-funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:relative;padding-top:6px}
-.pp-funnel-stage{background:#F7FAFF;border-radius:9px;padding:11px 6px;text-align:center;font-size:9.5px;font-weight:700;color:var(--text-light);display:flex;flex-direction:column;gap:4px;transition:background .3s,color .3s}
-.pp-funnel-stage span{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--text-dark)}
+/* Cliently funnel */
+.pp-funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative;padding-top:5px}
+.pp-funnel-stage{background:#F7FAFF;border-radius:8px;padding:10px 5px;text-align:center;font-size:9px;font-weight:700;color:var(--text-light);display:flex;flex-direction:column;gap:3px}
+.pp-funnel-stage span{font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--text-dark)}
 .pp-mock-frame.pp-anim .pp-funnel-stage:nth-child(1){animation:ppStagePulse 4s ease-in-out infinite}
 .pp-mock-frame.pp-anim .pp-funnel-stage:nth-child(2){animation:ppStagePulse 4s ease-in-out infinite .9s}
 .pp-mock-frame.pp-anim .pp-funnel-stage:nth-child(3){animation:ppStagePulse 4s ease-in-out infinite 1.8s}
 .pp-mock-frame.pp-anim .pp-funnel-stage:nth-child(4){animation:ppStagePulse 4s ease-in-out infinite 2.7s}
 @keyframes ppStagePulse{0%,82%,100%{background:#F7FAFF}10%,30%{background:#FEE2E2}}
-.pp-funnel-dot{position:absolute;top:3px;left:0;width:14px;height:14px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 4px rgba(239,68,68,.18);opacity:0}
+.pp-funnel-dot{position:absolute;top:3px;left:0;width:12px;height:12px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 4px rgba(239,68,68,.18);opacity:0}
 .pp-mock-frame.pp-anim .pp-funnel-dot{animation:ppDotMove 4s ease-in-out infinite}
 @keyframes ppDotMove{0%{opacity:1;left:6%}28%{left:31%}56%{left:56%}84%{left:81%}96%,100%{opacity:0;left:81%}}
 
-/* ── Meetly ── */
-.pp-video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
-.pp-vtile{aspect-ratio:1;background:linear-gradient(145deg,#1e293b,#0f172a);border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative}
-.pp-vinitial{color:#fff;font-size:11px;font-weight:700;opacity:.85}
-.pp-live-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+/* Meetly */
+.pp-video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.pp-vtile{aspect-ratio:1;background:linear-gradient(145deg,#1e293b,#0f172a);border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative}
+.pp-vinitial{color:#fff;font-size:10px;font-weight:700;opacity:.85}
+.pp-live-dot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .pp-mock-frame.pp-anim .pp-live-dot{animation:ppPulseDot 1.2s infinite alternate}
-.pp-audio-bars{display:flex;align-items:flex-end;gap:5px;height:30px;justify-content:center}
+.pp-audio-bars{display:flex;align-items:flex-end;gap:4px;height:26px;justify-content:center}
 .pp-audio-bars span{width:5px;background:#F59E0B;border-radius:3px;height:30%}
 .pp-mock-frame.pp-anim .pp-audio-bars span{animation:ppAudioLevel 1s ease-in-out infinite}
-.pp-audio-bars span:nth-child(1){animation-delay:0s}.pp-audio-bars span:nth-child(2){animation-delay:.15s}
-.pp-audio-bars span:nth-child(3){animation-delay:.3s}.pp-audio-bars span:nth-child(4){animation-delay:.45s}.pp-audio-bars span:nth-child(5){animation-delay:.6s}
+.pp-audio-bars span:nth-child(2){animation-delay:.15s}.pp-audio-bars span:nth-child(3){animation-delay:.3s}.pp-audio-bars span:nth-child(4){animation-delay:.45s}.pp-audio-bars span:nth-child(5){animation-delay:.6s}
 @keyframes ppAudioLevel{0%,100%{height:25%}50%{height:90%}}
 
-/* ── Hirely ── */
-.pp-hire-funnel{display:flex;flex-direction:column;gap:10px}
-.pp-hire-row{position:relative;font-size:11px;font-weight:700;color:var(--text-dark);background:#F7FAFF;border-radius:8px;padding:9px 12px;overflow:hidden;display:flex;justify-content:space-between;z-index:1}
+/* Hirely */
+.pp-hire-funnel{display:flex;flex-direction:column;gap:9px}
+.pp-hire-row{position:relative;font-size:11px;font-weight:700;color:var(--text-dark);background:#F7FAFF;border-radius:8px;padding:8px 11px;overflow:hidden;display:flex;justify-content:space-between;z-index:1}
 .pp-hire-row::before{content:'';position:absolute;inset:0;width:0%;background:linear-gradient(90deg,rgba(6,182,212,.18),rgba(6,182,212,.05));transition:width 1.1s var(--ease);z-index:-1}
 .pp-mock-frame.pp-anim .pp-hire-row::before{width:var(--w)}
 .pp-hire-row b{font-family:var(--font-display);color:#06B6D4}
 
-/* ── Learnly ── */
-.pp-mk-learnly{display:flex;gap:18px;align-items:center}
-.pp-learn-ring-wrap{position:relative;width:84px;height:84px;flex-shrink:0}
+/* Learnly */
+.pp-mk-learnly{display:flex;gap:16px;align-items:center}
+.pp-learn-ring-wrap{position:relative;width:80px;height:80px;flex-shrink:0}
 .pp-learn-ring{width:100%;height:100%;transform:rotate(-90deg)}
 .pp-ring-bg{fill:none;stroke:#EEF4FF;stroke-width:8}
 .pp-ring-fill{fill:none;stroke:#6366F1;stroke-width:8;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.4s var(--ease)}
 .pp-mock-frame.pp-anim .pp-ring-fill{stroke-dashoffset:63}
-.pp-ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--text-dark)}
-.pp-course-list{flex:1;display:flex;flex-direction:column;gap:10px}
-.pp-course-row{display:flex;flex-direction:column;gap:5px}
-.pp-course-row span{font-size:10.5px;font-weight:600;color:var(--text-dark)}
-.pp-course-bar{height:5px;background:#EEF4FF;border-radius:3px;overflow:hidden;position:relative}
+.pp-ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--text-dark)}
+.pp-course-list{flex:1;display:flex;flex-direction:column;gap:9px}
+.pp-course-row{display:flex;flex-direction:column;gap:4px}
+.pp-course-row span{font-size:10px;font-weight:600;color:var(--text-dark)}
+.pp-course-bar{height:4px;background:#EEF4FF;border-radius:3px;overflow:hidden;position:relative}
 .pp-course-bar::after{content:'';position:absolute;inset:0;width:0%;background:linear-gradient(90deg,#6366F1,#818cf8);border-radius:3px;transition:width 1.2s var(--ease)}
 .pp-mock-frame.pp-anim .pp-course-bar::after{width:var(--w)}
 
-/* ── Supportly ── */
-.pp-ticket-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-.pp-ticket-row{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:600;color:var(--text-dark);background:#F7FAFF;border-radius:8px;padding:8px 11px}
-.pp-status{font-size:9px;font-weight:700;padding:3px 9px;border-radius:99px;opacity:0;transform:scale(.7);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+/* Supportly */
+.pp-ticket-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.pp-ticket-row{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:600;color:var(--text-dark);background:#F7FAFF;border-radius:7px;padding:7px 10px}
+.pp-status{font-size:9px;font-weight:700;padding:3px 8px;border-radius:99px;opacity:0;transform:scale(.7);transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .pp-mock-frame.pp-anim .pp-status{opacity:1;transform:scale(1)}
 .pp-mock-frame.pp-anim .pp-ticket-row:nth-child(1) .pp-status{transition-delay:.1s}
 .pp-mock-frame.pp-anim .pp-ticket-row:nth-child(2) .pp-status{transition-delay:.25s}
@@ -242,38 +281,83 @@ button{font-family:inherit}
 .pp-status-open{background:#FEE2E2;color:#DC2626}
 .pp-status-pending{background:#FEF3C7;color:#D97706}
 .pp-status-resolved{background:#D1FAE5;color:#059669}
-.pp-queue-count{display:flex;align-items:baseline;gap:8px;border-top:1px solid #EEF4FF;padding-top:12px}
-.pp-queue-count span{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:#EC4899}
-.pp-queue-count small{font-size:11px;color:var(--text-light);font-weight:600}
+.pp-queue-count{display:flex;align-items:baseline;gap:7px;border-top:1px solid #EEF4FF;padding-top:10px}
+.pp-queue-count span{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:#EC4899}
+.pp-queue-count small{font-size:10.5px;color:var(--text-light);font-weight:600}
 
 /* ════════════════════════════════════════
-   SECTION 3 — PRODUCT EXPERIENCE GALLERY
+   BUILT FOR EVERY TEAM (NEW)
 ════════════════════════════════════════ */
-.pp-gallery{background:#EEF4FF;padding:var(--gap) 0 0;overflow:hidden}
-.pp-gallery-head{margin-bottom:clamp(36px,5vw,60px)}
-.pp-gallery-pin{position:relative}
-.pp-gallery-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.pp-gallery-track{display:flex;gap:28px;padding-left:clamp(18px,5vw,64px);will-change:transform}
-.pp-gallery-card{flex:0 0 clamp(280px,36vw,400px);height:clamp(360px,52vh,480px);border-radius:var(--radius-xl);position:relative;overflow:hidden;box-shadow:0 24px 56px rgba(7,26,69,0.14);transition:transform .25s ease-out,opacity .25s ease-out;transform:scale(.92);opacity:.6}
-.pp-gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease-out}
-.pp-gallery-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,69,0.05) 30%,rgba(7,26,69,0.78) 100%)}
-.pp-gallery-glass{position:absolute;bottom:0;left:0;right:0;padding:22px 22px 24px;color:#fff}
-.pp-gallery-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 11px;border-radius:99px;margin-bottom:9px;color:#071A45}
-.pp-gallery-glass h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:5px}
-.pp-gallery-glass p{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.5}
-.pp-gallery-progress{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);width:min(80%,560px);height:3px;background:rgba(7,26,69,0.1);border-radius:3px;z-index:5}
-.pp-gallery-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--accent-primary));border-radius:3px}
-.pp-gallery-hint{position:absolute;top:28px;right:clamp(18px,5vw,64px);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);display:flex;align-items:center;gap:8px;z-index:5}
-.pp-gallery-hint svg{width:14px;height:14px;animation:ppHintSlide 1.6s ease-in-out infinite}
-@keyframes ppHintSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.pp-teams{background:#fff;padding:var(--gap) 0;overflow:hidden}
+.pp-teams-head{text-align:center;margin-bottom:clamp(32px,4vw,52px)}
+.pp-teams-head .pp-eyebrow{justify-content:center}
+.pp-teams-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pp-team-card{border:1px solid #E8EEFF;border-radius:var(--radius-lg);padding:24px 22px 22px;position:relative;overflow:hidden;cursor:default;background:var(--bg-primary);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .35s var(--ease)}
+.pp-team-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,var(--tc-glow,rgba(255,107,0,0.06)) 0%,transparent 70%);opacity:0;transition:opacity .4s var(--ease);pointer-events:none}
+.pp-team-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(7,26,69,0.1);border-color:var(--tc,var(--accent-primary))}
+.pp-team-card:hover::before{opacity:1}
+/* glass reflection */
+.pp-team-card::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);transition:left .5s var(--ease);pointer-events:none}
+.pp-team-card:hover::after{left:120%}
+.pp-team-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.pp-team-icon svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2}
+.pp-team-name{font-size:15px;font-weight:800;color:var(--text-dark);margin-bottom:4px;letter-spacing:-.2px}
+.pp-team-challenge{font-size:12px;color:var(--text-light);line-height:1.55;margin-bottom:12px}
+.pp-team-solutions{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.pp-team-solution{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text-dark)}
+.pp-team-solution svg{width:12px;height:12px;flex-shrink:0}
+.pp-team-products{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.pp-team-product-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,0.04);color:var(--text-light)}
+.pp-team-result{font-size:11.5px;font-weight:700;color:var(--tc,var(--accent-primary));padding:8px 12px;background:rgba(255,107,0,0.06);border-radius:var(--radius-sm);margin-top:4px}
 
 /* ════════════════════════════════════════
-   SECTION 4 — WHY PRODUCTS WORK BETTER TOGETHER
+   SEE OPPTY IN ACTION (NEW)
+════════════════════════════════════════ */
+.pp-action{background:linear-gradient(160deg,#F7FAFF 0%,#EEF4FF 60%,#F7FAFF 100%);padding:var(--gap) 0;overflow:hidden}
+.pp-action-head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.pp-action-head .pp-eyebrow{justify-content:center}
+.pp-action-layout{position:relative;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:14px;align-items:center}
+.pp-action-side{display:flex;flex-direction:column;gap:14px}
+.pp-action-mini{border:1px solid #E8EEFF;border-radius:var(--radius-md);background:#fff;padding:14px;overflow:hidden;position:relative;transition:transform .35s var(--ease),box-shadow .35s var(--ease);opacity:0;transform:translateX(-20px)}
+.pp-action-mini.pp-right-mini{transform:translateX(20px)}
+.pp-action-mini.pp-in{opacity:1;transform:translateX(0)}
+.pp-action-mini:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 36px rgba(7,26,69,0.12)}
+.pp-action-mini-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;opacity:.75}
+.pp-action-center{border:1px solid #E8EEFF;border-radius:var(--radius-xl);background:#fff;padding:20px;box-shadow:0 20px 56px rgba(7,26,69,0.12);overflow:hidden;position:relative;opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.pp-action-center.pp-in{opacity:1;transform:translateY(0)}
+/* Parallax image zoom on scroll */
+.pp-action-center-inner{overflow:hidden;border-radius:var(--radius-lg)}
+.pp-action-center-inner img{transition:transform .6s var(--ease)}
+.pp-action-center:hover .pp-action-center-inner img{transform:scale(1.04)}
+
+/* dashboard mockup */
+.pp-dash-mock{background:var(--bg-secondary);border-radius:var(--radius-md);padding:14px;min-height:200px}
+.pp-dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pp-dash-title{font-size:11px;font-weight:800;color:var(--text-dark)}
+.pp-dash-badge{font-size:9px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,107,0,0.12);color:var(--accent-primary)}
+.pp-dash-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pp-dash-stat{background:#fff;border-radius:var(--radius-sm);padding:10px 8px;text-align:center}
+.pp-dash-stat-val{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--text-dark)}
+.pp-dash-stat-lbl{font-size:8.5px;color:var(--text-light);font-weight:600}
+.pp-dash-chart{background:#fff;border-radius:var(--radius-sm);padding:10px;height:60px;display:flex;align-items:flex-end;gap:4px}
+.pp-dash-bar{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--accent-primary),rgba(255,107,0,0.4));height:var(--h);transition:height .8s var(--ease)}
+.pp-action-center.pp-in .pp-dash-bar{height:var(--h)}
+
+/* mini dashboard mocks */
+.pp-mini-chart{display:flex;align-items:flex-end;gap:3px;height:36px}
+.pp-mini-bar{flex:1;border-radius:2px 2px 0 0;height:var(--h)}
+.pp-mini-stat{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pp-mini-stat-val{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--text-dark)}
+.pp-mini-stat-delta{font-size:9.5px;font-weight:700;color:#10B981}
+.pp-mini-label{font-size:9px;color:var(--text-light);font-weight:600;margin-bottom:2px}
+
+/* ════════════════════════════════════════
+   WHY PRODUCTS WORK BETTER TOGETHER (NETWORK)
 ════════════════════════════════════════ */
 .pp-network{background:#fff;padding:var(--gap) 0;overflow:hidden}
-.pp-network-head{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
-.pp-network-wrap{display:flex;justify-content:center;margin-bottom:clamp(40px,5vw,60px)}
-.pp-network-svg{width:100%;max-width:620px;height:auto;overflow:visible}
+.pp-network-head{text-align:center;margin-bottom:clamp(32px,4vw,52px)}
+.pp-network-wrap{display:flex;justify-content:center;margin-bottom:clamp(32px,4vw,52px)}
+.pp-network-svg{width:100%;max-width:580px;height:auto;overflow:visible}
 .pp-net-line{stroke:rgba(26,59,192,0.14);stroke-width:1.4;stroke-dasharray:6 4;animation:ppDashFlow 3s linear infinite}
 .pp-net-line-active{stroke:rgba(255,107,0,0.3);stroke-width:1.8;stroke-dasharray:4 8;animation:ppDashFlow 2s linear infinite}
 @keyframes ppDashFlow{to{stroke-dashoffset:-20}}
@@ -281,83 +365,86 @@ button{font-family:inherit}
 .pp-hub-mid{fill:rgba(255,107,0,0.16);animation:ppHubPulse 3s ease-in-out infinite .5s}
 .pp-hub-inner{fill:var(--accent-primary)}
 @keyframes ppHubPulse{0%,100%{r:46;opacity:.6}50%{r:52;opacity:1}}
-.pp-hub-text{font-family:'Space Grotesk',sans-serif;font-weight:800;fill:#fff;letter-spacing:1px;text-anchor:middle;dominant-baseline:central}
+.pp-hub-text{font-family:'Satoshi',sans-serif;font-weight:800;fill:#fff;letter-spacing:1px;text-anchor:middle;dominant-baseline:central}
 .pp-node-bg{fill:#fff;stroke:#e8eeff;stroke-width:1.5;transition:all .3s}
-.pp-node-label{font-family:'Space Grotesk',sans-serif;font-size:9.5px;font-weight:700;fill:var(--text-dark);text-anchor:middle}
+.pp-node-label{font-family:'Satoshi',sans-serif;font-size:9.5px;font-weight:700;fill:var(--text-dark);text-anchor:middle}
 .pp-node-group{cursor:default}
 .pp-node-group:hover .pp-node-bg{stroke-width:2.5}
-.pp-benefits-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.pp-benefit-chip{background:var(--bg-secondary);border-radius:var(--radius-md);padding:18px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .35s var(--ease),background .35s var(--ease)}
-.pp-benefit-chip:hover{transform:translateY(-5px);background:#fff;box-shadow:var(--shadow-hover)}
-.pp-benefit-icon{width:38px;height:38px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
-.pp-benefit-icon svg{width:18px;height:18px;stroke:var(--accent-primary)}
-.pp-benefit-chip span{font-size:11.5px;font-weight:700;color:var(--text-dark);line-height:1.3}
+.pp-benefits-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pp-benefit-chip{background:var(--bg-secondary);border-radius:var(--radius-md);padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;transition:transform .35s var(--ease),background .35s var(--ease)}
+.pp-benefit-chip:hover{transform:translateY(-4px);background:#fff;box-shadow:var(--shadow-hover)}
+.pp-benefit-icon{width:36px;height:36px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+.pp-benefit-icon svg{width:16px;height:16px;stroke:var(--accent-primary)}
+.pp-benefit-chip span{font-size:11px;font-weight:700;color:var(--text-dark);line-height:1.3}
 
 /* ════════════════════════════════════════
-   SECTION 5 — PRODUCT COMPARISON MATRIX
+   COMPARISON MATRIX
 ════════════════════════════════════════ */
 .pp-matrix{background:linear-gradient(160deg,#F7FAFF 0%,#EEF4FF 60%,#F7FAFF 100%);padding:var(--gap) 0}
-.pp-matrix-head{text-align:center;margin-bottom:clamp(40px,5vw,60px)}
+.pp-matrix-head{text-align:center;margin-bottom:clamp(32px,4vw,52px)}
 .pp-matrix-table{background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);overflow:hidden;border:1px solid #EEF4FF}
 .pp-matrix-headrow{display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--text-dark);position:relative}
-.pp-matrix-headrow > div{padding:18px 20px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.6);text-align:center}
+.pp-matrix-headrow > div{padding:16px 18px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.6);text-align:center}
 .pp-matrix-headrow > div:first-child{text-align:left;color:rgba(255,255,255,0.85)}
 .pp-matrix-headrow .pp-mx-oppty-head{color:#fff;background:rgba(255,107,0,0.18)}
-.pp-matrix-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:var(--accent-primary);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff,0 4px 16px var(--accent-glow);z-index:5}
+.pp-matrix-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--accent-primary);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 4px 14px var(--accent-glow);z-index:5}
 .pp-matrix-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-bottom:1px solid #EEF4FF;transition:background .3s var(--ease)}
 .pp-matrix-row:last-child{border-bottom:none}
 .pp-matrix-row:hover{background:var(--bg-secondary)}
-.pp-mx-label{padding:16px 20px;font-size:13px;font-weight:700;color:var(--text-dark);display:flex;align-items:center}
-.pp-mx-cell{padding:16px 12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:600;text-align:center}
+.pp-mx-label{padding:14px 18px;font-size:12.5px;font-weight:700;color:var(--text-dark);display:flex;align-items:center}
+.pp-mx-cell{padding:14px 10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:600;text-align:center}
 .pp-mx-standalone{color:var(--text-light)}
 .pp-mx-oppty-cell{color:var(--accent-primary);position:relative;transition:box-shadow .3s var(--ease)}
-.pp-matrix-row:hover .pp-mx-oppty-cell{box-shadow:inset 0 0 0 2px rgba(255,107,0,0.35)}
-.pp-mx-x{width:16px;height:16px;border-radius:50%;background:#EDF1F9;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
-.pp-mx-check{width:18px;height:18px;flex-shrink:0}
+.pp-matrix-row:hover .pp-mx-oppty-cell{box-shadow:inset 0 0 0 2px rgba(255,107,0,0.3)}
+.pp-mx-x{width:15px;height:15px;border-radius:50%;background:#EDF1F9;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.pp-mx-check{width:17px;height:17px;flex-shrink:0}
 .pp-mx-check circle{fill:none;stroke:var(--accent-primary);stroke-width:2;opacity:.25}
 .pp-mx-check path{fill:none;stroke:var(--accent-primary);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .6s var(--ease)}
 .pp-matrix-row.pp-in .pp-mx-check path{stroke-dashoffset:0}
 
 /* ════════════════════════════════════════
-   SECTION 6 — FUTURE OF BUSINESS SOFTWARE + FINAL CTA
+   FUTURE / TIMELINE
 ════════════════════════════════════════ */
 .pp-future{position:relative;padding:var(--gap) 0;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff8f4 30%,#EEF4FF 70%,#fff 100%)}
-.pp-future-blob1{position:absolute;top:-90px;right:-70px;width:480px;height:480px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,107,0,0.07) 0%,transparent 65%);animation:ppBlobF1 12s ease-in-out infinite alternate}
-.pp-future-blob2{position:absolute;bottom:-70px;left:-50px;width:400px;height:400px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(26,59,192,0.07) 0%,transparent 65%);animation:ppBlobF2 15s ease-in-out infinite alternate}
-.pp-future-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:flex-start}
-.pp-future-headline{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;color:var(--text-dark);margin-bottom:16px;letter-spacing:-1px}
+.pp-future-blob1{position:absolute;top:-90px;right:-70px;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,107,0,0.07) 0%,transparent 65%);animation:ppBlobF1 12s ease-in-out infinite alternate}
+.pp-future-blob2{position:absolute;bottom:-70px;left:-50px;width:360px;height:360px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(26,59,192,0.07) 0%,transparent 65%);animation:ppBlobF2 15s ease-in-out infinite alternate}
+.pp-future-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px);align-items:flex-start}
+.pp-future-headline{font-family:var(--font-display);font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;line-height:1.08;color:var(--text-dark);margin-bottom:14px;letter-spacing:-1px}
 .pp-future-headline .pp-fh-accent{color:var(--accent-primary)}
-.pp-future-desc{font-size:15px;color:var(--text-gray);line-height:1.8;margin-bottom:32px;max-width:440px}
-
-.pp-timeline{position:relative;padding-left:38px}
+.pp-future-desc{font-size:15px;color:var(--text-gray);line-height:1.75;margin-bottom:28px;max-width:440px}
+.pp-timeline{position:relative;padding-left:36px}
 .pp-tl-line{position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:rgba(7,26,69,0.08);overflow:hidden}
 .pp-tl-fill{position:absolute;top:0;left:0;width:100%;height:0%;background:linear-gradient(180deg,var(--accent-primary),var(--blue));transition:height 1.8s var(--ease)}
 .pp-timeline.pp-in .pp-tl-fill{height:100%}
-.pp-tl-trail{position:absolute;left:-2px;width:6px;height:70px;border-radius:3px;background:linear-gradient(180deg,transparent,rgba(255,107,0,.55),transparent);animation:ppTrailMove 3.4s ease-in-out infinite}
+.pp-tl-trail{position:absolute;left:-2px;width:6px;height:64px;border-radius:3px;background:linear-gradient(180deg,transparent,rgba(255,107,0,.55),transparent);animation:ppTrailMove 3.4s ease-in-out infinite}
 @keyframes ppTrailMove{0%{top:-12%}100%{top:100%}}
-.pp-tl-stage{position:relative;padding-bottom:42px;opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.pp-tl-stage{position:relative;padding-bottom:36px;opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .pp-timeline.pp-in .pp-tl-stage:nth-child(2){transition-delay:.05s;opacity:1;transform:translateY(0)}
 .pp-timeline.pp-in .pp-tl-stage:nth-child(3){transition-delay:.3s;opacity:1;transform:translateY(0)}
 .pp-timeline.pp-in .pp-tl-stage:nth-child(4){transition-delay:.55s;opacity:1;transform:translateY(0)}
 .pp-tl-stage:last-child{padding-bottom:0}
-.pp-tl-dot{position:absolute;left:-38px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent-primary);box-shadow:0 0 0 4px rgba(255,107,0,.12)}
+.pp-tl-dot{position:absolute;left:-36px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--accent-primary);box-shadow:0 0 0 4px rgba(255,107,0,.12)}
 .pp-tl-tag{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent-primary)}
-.pp-tl-content h4{font-family:var(--font-display);font-size:1.15rem;font-weight:800;color:var(--text-dark);margin:5px 0 7px}
-.pp-tl-content p{font-size:13px;color:var(--text-gray);line-height:1.65;max-width:380px}
+.pp-tl-content h4{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--text-dark);margin:4px 0 6px}
+.pp-tl-content p{font-size:13px;color:var(--text-gray);line-height:1.6;max-width:380px}
 
-/* CTA */
-.pp-cta{padding:var(--gap) 0 0;position:relative;overflow:hidden;margin-top:clamp(40px,6vw,70px)}
+/* ════════════════════════════════════════
+   CTA
+════════════════════════════════════════ */
+.pp-cta{padding:var(--gap) 0 0;position:relative;overflow:hidden;margin-top:0}
 .pp-cta::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,107,0,0.04) 1px,transparent 1px);background-size:32px 32px}
-.pp-cta-glow1{position:absolute;top:-90px;right:-70px;width:460px;height:460px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,107,0,0.08),transparent 60%);animation:ppBlobF1 12s ease-in-out infinite alternate}
-.pp-cta-glow2{position:absolute;bottom:-70px;left:-50px;width:380px;height:380px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(26,59,192,0.07),transparent 60%);animation:ppBlobF2 15s ease-in-out infinite alternate}
-.pp-cta-inner{position:relative;z-index:2;text-align:center;max-width:680px;margin:0 auto;padding-bottom:clamp(60px,7vw,90px)}
-.pp-cta-headline{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;line-height:1.1;color:var(--text-dark);margin-bottom:16px;letter-spacing:-1px}
+.pp-cta-glow1{position:absolute;top:-90px;right:-70px;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,107,0,0.08),transparent 60%);animation:ppBlobF1 12s ease-in-out infinite alternate}
+.pp-cta-glow2{position:absolute;bottom:-70px;left:-50px;width:360px;height:360px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(26,59,192,0.07),transparent 60%);animation:ppBlobF2 15s ease-in-out infinite alternate}
+/* mesh gradient */
+.pp-cta-mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(255,107,0,0.04) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 20%,rgba(26,59,192,0.05) 0%,transparent 60%)}
+.pp-cta-inner{position:relative;z-index:2;text-align:center;max-width:660px;margin:0 auto;padding-bottom:clamp(52px,6vw,80px)}
+.pp-cta-headline{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,3rem);font-weight:800;line-height:1.08;color:var(--text-dark);margin-bottom:14px;letter-spacing:-1px}
 .pp-cta-headline .pp-cha{color:var(--accent-primary)}
-.pp-cta-sub{font-size:15px;color:var(--text-gray);line-height:1.8;margin-bottom:40px}
+.pp-cta-sub{font-size:15px;color:var(--text-gray);line-height:1.75;margin-bottom:36px}
 .pp-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.pp-cta-mag-btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;padding:14px 28px;border-radius:99px;cursor:pointer;border:none;transition:.25s var(--ease);position:relative;overflow:hidden}
-.pp-cta-mag-btn.pp-primary{background:var(--accent-primary);color:#fff;box-shadow:0 8px 32px rgba(255,107,0,0.3)}
-.pp-cta-mag-btn.pp-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,107,0,0.4)}
+.pp-cta-mag-btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;font-family:var(--font-sans);padding:13px 26px;border-radius:99px;cursor:pointer;border:none;transition:.25s var(--ease);position:relative;overflow:hidden}
+.pp-cta-mag-btn.pp-primary{background:var(--accent-primary);color:#fff;box-shadow:0 8px 28px rgba(255,107,0,0.3)}
+.pp-cta-mag-btn.pp-primary:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(255,107,0,0.4)}
 .pp-cta-mag-btn.pp-secondary{background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);color:var(--text-dark);border:1.5px solid rgba(7,26,69,0.12)}
 .pp-cta-mag-btn.pp-secondary:hover{border-color:var(--accent-primary);color:var(--accent-primary);transform:translateY(-3px)}
 .pp-cta-mag-btn::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%)}
@@ -365,61 +452,71 @@ button{font-family:inherit}
 @keyframes ppLightSweep{to{transform:translateX(100%)}}
 
 /* ════════════════════════════════════════
-   FOOTER (exact homepage copy)
+   FOOTER
 ════════════════════════════════════════ */
-.pp-footer{background:var(--text-dark);padding:clamp(56px,6vw,80px) 0 0;position:relative;overflow:hidden}
+.pp-footer{background:var(--text-dark);padding:clamp(48px,5vw,72px) 0 0;position:relative;overflow:hidden}
 .pp-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--accent-primary),var(--blue))}
-.pp-footer-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr 1.4fr;gap:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,60px);border-bottom:1px solid rgba(255,255,255,0.07)}
-.pp-footer-tag{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.65;margin-bottom:28px}
+.pp-footer-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr 1.4fr;gap:clamp(24px,4vw,48px);padding-bottom:clamp(36px,4vw,52px);border-bottom:1px solid rgba(255,255,255,0.07)}
+.pp-footer-tag{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.65;margin-bottom:24px}
 .pp-footer-tag .o{color:var(--accent-primary)}
 .pp-f-socials{display:flex;gap:10px}
-.pp-f-soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);transition:.3s var(--ease)}
-.pp-f-soc svg{width:14px;height:14px}
+.pp-f-soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);transition:.3s var(--ease)}
+.pp-f-soc svg{width:13px;height:13px}
 .pp-f-soc:hover{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary);transform:translateY(-3px)}
-.pp-f-col-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:20px}
-.pp-f-links li{margin-bottom:9px}
+.pp-f-col-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:18px}
+.pp-f-links li{margin-bottom:8px}
 .pp-f-links a{font-size:13px;color:rgba(255,255,255,0.35);transition:color .2s,padding-left .2s;display:inline-block}
 .pp-f-links a:hover{color:var(--accent-primary);padding-left:5px}
-.pp-f-contact li{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;color:rgba(255,255,255,0.35)}
+.pp-f-contact li{display:flex;align-items:center;gap:9px;margin-bottom:11px;font-size:13px;color:rgba(255,255,255,0.35)}
 .pp-f-contact svg{width:13px;height:13px;color:var(--accent-primary);flex-shrink:0}
 .pp-f-contact a{color:rgba(255,255,255,0.35);transition:color .2s}
 .pp-f-contact a:hover{color:var(--accent-primary)}
-.pp-footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:22px 0 28px;flex-wrap:wrap;gap:12px}
+.pp-footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0 26px;flex-wrap:wrap;gap:12px}
 .pp-f-copy{font-size:11px;color:rgba(255,255,255,0.2)}
 .pp-f-motto{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:1px}
 .pp-f-motto .o{color:var(--accent-primary)}
 .pp-f-motto .w{color:rgba(255,255,255,0.4)}
 
-.pp-scroll-top{position:fixed;bottom:32px;right:32px;z-index:999;width:44px;height:44px;border-radius:50%;background:var(--accent-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 28px var(--accent-glow);opacity:0;transform:translateY(16px) scale(.85);transition:.3s var(--ease)}
+.pp-scroll-top{position:fixed;bottom:28px;right:28px;z-index:999;width:42px;height:42px;border-radius:50%;background:var(--accent-primary);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 28px var(--accent-glow);opacity:0;transform:translateY(16px) scale(.85);transition:.3s var(--ease)}
 .pp-scroll-top.show{opacity:1;transform:translateY(0) scale(1)}
 .pp-scroll-top:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 40px var(--accent-glow)}
-.pp-scroll-top svg{width:18px;height:18px}
+.pp-scroll-top svg{width:17px;height:17px}
 
-/* ── RESPONSIVE ── */
+/* ═══ RESPONSIVE ═══ */
 @media(max-width:1023px){
   .pp-nav-wrapper{width:calc(100% - 24px)}
   .pp-nav-menu{display:none}
-  .pp-hero-inner{flex-direction:column;padding-top:110px;gap:40px}
+  .pp-hero-inner{flex-direction:column;padding-top:100px;gap:36px}
   .pp-hero-left{max-width:560px;text-align:center;align-items:center;display:flex;flex-direction:column}
   .pp-hero-btns{justify-content:center}
+  .pp-eco-grid{grid-template-columns:repeat(2,1fr)}
   .pp-show-row{grid-template-columns:1fr}
   .pp-show-row.pp-reverse .pp-show-media{order:1}
   .pp-show-row.pp-reverse .pp-show-content{order:2}
-  .pp-network-svg{max-width:440px}
+  .pp-teams-grid{grid-template-columns:repeat(2,1fr)}
+  .pp-action-layout{grid-template-columns:1fr;gap:14px}
+  .pp-action-side{flex-direction:row}
+  .pp-action-mini{flex:1}
+  .pp-network-svg{max-width:420px}
   .pp-benefits-grid{grid-template-columns:repeat(3,1fr)}
-  .pp-matrix-headrow > div,.pp-mx-label,.pp-mx-cell{padding:14px 10px;font-size:11px}
-  .pp-future-inner{grid-template-columns:1fr;gap:48px}
-  .pp-footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .pp-future-inner{grid-template-columns:1fr;gap:40px}
+  .pp-footer-grid{grid-template-columns:1fr 1fr;gap:28px}
 }
-@media(max-width:640px){
+@media(max-width:767px){
+  .pp-eco-grid{grid-template-columns:1fr}
+  .pp-teams-grid{grid-template-columns:1fr}
+  .pp-action-side{flex-direction:column}
   .pp-hero-h1{font-size:clamp(1.9rem,8vw,2.3rem)}
   .pp-matrix-headrow,.pp-matrix-row{grid-template-columns:1.3fr .9fr .9fr}
-  .pp-mx-cell{font-size:10px;flex-direction:column;gap:4px}
+  .pp-mx-cell{font-size:10px;flex-direction:column;gap:3px}
   .pp-benefits-grid{grid-template-columns:repeat(2,1fr)}
   .pp-footer-grid{grid-template-columns:1fr}
   .pp-footer-bottom{flex-direction:column;text-align:center}
   .pp-cta-btns{flex-direction:column;align-items:center}
-  .pp-gallery-card{flex:0 0 78vw}
+}
+@media(min-width:1440px){
+  .pp-eco-grid{grid-template-columns:repeat(4,1fr)}
+  .pp-teams-grid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -429,7 +526,9 @@ button{font-family:inherit}
 <div class="pp-nav-wrapper">
   <nav class="pp-navbar" id="ppNavbar">
     <a href="index.html" class="pp-logo-btn">
-      <div style="display:flex;align-items:center;height:32px">
+      <img src="assets/images/oppty-logo.png" alt="Oppty TechHub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <!-- SVG fallback if image missing -->
+      <div style="display:none;align-items:center;height:32px">
         <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="20" cy="22" r="9" stroke="#FF6B00" stroke-width="4.2" fill="none"/>
           <path d="M13.5 28.5 L7 35" stroke="#071A45" stroke-width="4.5" stroke-linecap="round"/>
@@ -451,38 +550,24 @@ button{font-family:inherit}
       </div>
     </a>
     <ul class="pp-nav-menu">
-    <li class="pp-nav-item">
-        <a href="index.html" class="pp-nav-link">Home</a>
-    </li>
-
-    <li class="pp-nav-item active">
-        <a href="products.html" class="pp-nav-link">Products</a>
-    </li>
-
-    <li class="pp-nav-item">
-        <a href="about.html" class="pp-nav-link">About</a>
-    </li>
-
-    <li class="pp-nav-item">
-        <a href="connect.html" class="pp-nav-link">Connect</a>
-    </li>
-</ul>
+      <li class="pp-nav-item"><a href="index.html" class="pp-nav-link">Home</a></li>
+      <li class="pp-nav-item active"><a href="products.html" class="pp-nav-link">Products</a></li>
+      <li class="pp-nav-item"><a href="about.html" class="pp-nav-link">About</a></li>
+      <li class="pp-nav-item"><a href="connect.html" class="pp-nav-link">Connect</a></li>
+    </ul>
     <div>
-    <button class="cta-button"
-        onclick="window.location.href='book.html'">
-        Book Consultation
-    </button>
-</div>
+      <button class="cta-button" onclick="window.location.href='book.html'">Book Consultation</button>
+    </div>
   </nav>
 </div>
 
 <!-- ═══════════════════════════════════════
-     SECTION 1 — PRODUCTS HERO
+     HERO
 ═══════════════════════════════════════ -->
 <section class="pp-hero" id="ppHero">
   <div class="pp-hero-video-wrap">
     <div style="position:absolute;inset:0;background:linear-gradient(135deg,#071A45 0%,#0C2280 40%,#071A45 70%,#0d1f4a 100%);"></div>
-    <canvas id="ppParticleCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+    <canvas id="ppParticleCanvas"></canvas>
   </div>
   <div class="pp-hero-overlay"></div>
   <div class="pp-hero-beam"></div>
@@ -494,9 +579,9 @@ button{font-family:inherit}
       <h1 class="pp-hero-h1">Eight Products.<br><span class="pp-h1-accent">One Connected Platform.</span></h1>
       <p class="pp-hero-sub">A complete suite of intelligent products built to manage work, connect teams and accelerate business growth.</p>
       <div class="pp-hero-btns">
-        <button class="pp-btn-primary" onclick="document.getElementById('ppShowcase').scrollIntoView({behavior:'smooth'})">
+        <button class="pp-btn-primary" onclick="document.getElementById('ppEcosystem').scrollIntoView({behavior:'smooth'})">
           Explore Products
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button class="pp-btn-ghost" onclick="document.getElementById('ppCtaSection').scrollIntoView({behavior:'smooth'})">Book Consultation</button>
       </div>
@@ -504,9 +589,7 @@ button{font-family:inherit}
 
     <div class="pp-hero-right">
       <div class="pp-stack-scene" id="ppStackScene">
-        <div class="pp-stack" id="ppStack">
-          <!-- layers injected by JS -->
-        </div>
+        <div class="pp-stack" id="ppStack"></div>
         <div class="pp-stack-hint">
           <svg viewBox="0 0 20 20" fill="none"><path d="M2 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Hover to explore the suite
@@ -517,12 +600,28 @@ button{font-family:inherit}
 </section>
 
 <!-- ═══════════════════════════════════════
-     SECTION 2 — PRODUCT SHOWCASE
+     EXPLORE THE OPPTY ECOSYSTEM (NEW)
+═══════════════════════════════════════ -->
+<section class="pp-ecosystem" id="ppEcosystem">
+  <div class="pp-wrap">
+    <div class="pp-eco-head pp-reveal pp-up">
+      <div class="pp-eyebrow">Product Suite</div>
+      <h2 class="pp-section-title">Explore The <span class="pp-accent">Oppty Ecosystem</span></h2>
+      <p class="pp-eco-subtitle">Eight products designed to power every part of your business.</p>
+    </div>
+    <div class="pp-eco-grid" id="ppEcoGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     INTERACTIVE PRODUCT EXPERIENCE CENTER
 ═══════════════════════════════════════ -->
 <section class="pp-showcase" id="ppShowcase">
   <div class="pp-wrap">
     <div class="pp-show-head pp-reveal pp-up">
-      <div class="pp-eyebrow" style="justify-content:center">Our Products</div>
+      <div class="pp-eyebrow" style="justify-content:center">Product Experience Center</div>
       <h2 class="pp-section-title">Built For Every <span class="pp-accent">Workflow</span></h2>
     </div>
 
@@ -546,11 +645,20 @@ button{font-family:inherit}
         <div class="pp-show-tag" style="color:#3B82F6">Task Management Platform</div>
         <h3 class="pp-show-title">Taskly</h3>
         <p class="pp-show-desc">Plan projects, assign tasks, monitor progress and improve productivity through a centralized workspace.</p>
-        <div class="pp-feature-pills" style="--pc:#3B82F6">
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">3.4×</span><span class="pp-metric-lbl">Faster Delivery</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">91%</span><span class="pp-metric-lbl">On-Time Rate</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">68%</span><span class="pp-metric-lbl">Less Admin</span></div>
+        </div>
+        <div class="pp-show-highlights">
+          <div class="pp-show-highlight"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 7"/></svg>Kanban, List and Timeline views</div>
+          <div class="pp-show-highlight"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 7"/></svg>Automated deadline reminders</div>
+          <div class="pp-show-highlight"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 7"/></svg>Real-time team progress tracking</div>
+        </div>
+        <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#3B82F6">Project Planning</span>
           <span class="pp-feature-pill" style="--pc:#3B82F6">Workflow Tracking</span>
           <span class="pp-feature-pill" style="--pc:#3B82F6">Deadline Management</span>
-          <span class="pp-feature-pill" style="--pc:#3B82F6">Team Productivity</span>
         </div>
       </div>
     </div>
@@ -571,7 +679,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-left">
         <div class="pp-show-tag" style="color:#10B981">Team Communication</div>
         <h3 class="pp-show-title">Chatly</h3>
-        <p class="pp-show-desc">Enable real-time collaboration with secure messaging, channels and team communication tools.</p>
+        <p class="pp-show-desc">Enable real-time collaboration with secure messaging, channels and team communication tools built for fast-moving teams.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">58%</span><span class="pp-metric-lbl">Fewer Emails</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">2.1×</span><span class="pp-metric-lbl">Faster Replies</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">99.9%</span><span class="pp-metric-lbl">Uptime</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#10B981">Channels</span>
           <span class="pp-feature-pill" style="--pc:#10B981">Secure Messaging</span>
@@ -602,7 +715,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-right">
         <div class="pp-show-tag" style="color:#8B5CF6">HRMS Platform</div>
         <h3 class="pp-show-title">Peoplely</h3>
-        <p class="pp-show-desc">Manage employees, attendance, payroll and workforce operations from a single dashboard.</p>
+        <p class="pp-show-desc">Manage employees, attendance, payroll and workforce operations from a single unified HR dashboard.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">72%</span><span class="pp-metric-lbl">HR Time Saved</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">100%</span><span class="pp-metric-lbl">Compliance</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">4.9★</span><span class="pp-metric-lbl">Employee Score</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#8B5CF6">Attendance</span>
           <span class="pp-feature-pill" style="--pc:#8B5CF6">Payroll</span>
@@ -630,7 +748,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-left">
         <div class="pp-show-tag" style="color:#EF4444">CRM Platform</div>
         <h3 class="pp-show-title">Cliently</h3>
-        <p class="pp-show-desc">Track leads, manage customer relationships and optimize sales performance.</p>
+        <p class="pp-show-desc">Track leads, manage customer relationships and optimize your entire sales pipeline for consistent revenue growth.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">2.8×</span><span class="pp-metric-lbl">Win Rate</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">41%</span><span class="pp-metric-lbl">Shorter Cycle</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">248</span><span class="pp-metric-lbl">Leads Tracked</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#EF4444">Pipeline Tracking</span>
           <span class="pp-feature-pill" style="--pc:#EF4444">Lead Scoring</span>
@@ -658,7 +781,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-right">
         <div class="pp-show-tag" style="color:#F59E0B">Video Meetings</div>
         <h3 class="pp-show-title">Meetly</h3>
-        <p class="pp-show-desc">Host secure meetings and collaborate from anywhere.</p>
+        <p class="pp-show-desc">Host secure, high-quality video meetings and collaborate in real time from anywhere in the world.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">HD</span><span class="pp-metric-lbl">Video Quality</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">250</span><span class="pp-metric-lbl">Max Participants</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">&lt;80ms</span><span class="pp-metric-lbl">Latency</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#F59E0B">HD Video</span>
           <span class="pp-feature-pill" style="--pc:#F59E0B">Screen Share</span>
@@ -685,7 +813,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-left">
         <div class="pp-show-tag" style="color:#06B6D4">Recruitment ATS</div>
         <h3 class="pp-show-title">Hirely</h3>
-        <p class="pp-show-desc">Streamline hiring workflows and identify top talent faster.</p>
+        <p class="pp-show-desc">Streamline your entire hiring workflow and identify top talent faster with intelligent candidate tracking.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">54%</span><span class="pp-metric-lbl">Faster Hire</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">3.2×</span><span class="pp-metric-lbl">More Qualified</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">320</span><span class="pp-metric-lbl">Applicants</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#06B6D4">Candidate Pipeline</span>
           <span class="pp-feature-pill" style="--pc:#06B6D4">Smart Screening</span>
@@ -715,7 +848,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-right">
         <div class="pp-show-tag" style="color:#6366F1">Learning Management</div>
         <h3 class="pp-show-title">Learnly</h3>
-        <p class="pp-show-desc">Deliver training, track progress and improve employee growth.</p>
+        <p class="pp-show-desc">Deliver impactful training, track individual progress and build a culture of continuous employee growth.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">76%</span><span class="pp-metric-lbl">Completion Rate</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">4.8★</span><span class="pp-metric-lbl">Learner Rating</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">2.3×</span><span class="pp-metric-lbl">Skill Growth</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#6366F1">Course Tracking</span>
           <span class="pp-feature-pill" style="--pc:#6366F1">Certifications</span>
@@ -742,7 +880,12 @@ button{font-family:inherit}
       <div class="pp-show-content pp-reveal pp-left">
         <div class="pp-show-tag" style="color:#EC4899">Helpdesk Platform</div>
         <h3 class="pp-show-title">Supportly</h3>
-        <p class="pp-show-desc">Resolve tickets efficiently and deliver exceptional customer support.</p>
+        <p class="pp-show-desc">Resolve customer tickets faster, manage SLAs and deliver exceptional support that builds lasting loyalty.</p>
+        <div class="pp-show-metrics">
+          <div class="pp-metric"><span class="pp-metric-val">38%</span><span class="pp-metric-lbl">Faster Resolve</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">99%</span><span class="pp-metric-lbl">SLA Met</span></div>
+          <div class="pp-metric"><span class="pp-metric-val">4.9★</span><span class="pp-metric-lbl">CSAT Score</span></div>
+        </div>
         <div class="pp-feature-pills">
           <span class="pp-feature-pill" style="--pc:#EC4899">Smart Ticketing</span>
           <span class="pp-feature-pill" style="--pc:#EC4899">SLA Tracking</span>
@@ -755,43 +898,130 @@ button{font-family:inherit}
 </section>
 
 <!-- ═══════════════════════════════════════
-     SECTION 3 — PRODUCT EXPERIENCE GALLERY
+     BUILT FOR EVERY TEAM (NEW)
 ═══════════════════════════════════════ -->
-<section class="pp-gallery" id="ppGallery">
-  <div class="pp-wrap pp-gallery-head">
-    <div class="pp-reveal pp-up">
-      <div class="pp-eyebrow">Product Experience Gallery</div>
-      <h2 class="pp-section-title">See The Suite <span class="pp-accent">In Motion</span></h2>
+<section class="pp-teams" id="ppTeams">
+  <div class="pp-wrap">
+    <div class="pp-teams-head pp-reveal pp-up">
+      <div class="pp-eyebrow">Team Solutions</div>
+      <h2 class="pp-section-title">Built For <span class="pp-accent">Every Team</span></h2>
     </div>
-  </div>
-  <div class="pp-gallery-pin" id="ppGalleryPin">
-    <div class="pp-gallery-sticky">
-      <div class="pp-gallery-hint">Scroll <svg viewBox="0 0 20 20" fill="none"><path d="M2 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="pp-gallery-track" id="ppGalleryTrack">
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80" alt="Taskly"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#3B82F6">TASKLY</span><h4>Plan with clarity</h4><p>Centralized workspace for projects and deadlines</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=80" alt="Chatly"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#10B981">CHATLY</span><h4>Talk in real time</h4><p>Secure channels for instant team collaboration</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&q=80" alt="Peoplely"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#8B5CF6">PEOPLELY</span><h4>HR, simplified</h4><p>People, payroll and performance in one view</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="Cliently"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#EF4444">CLIENTLY</span><h4>Close more deals</h4><p>A pipeline that keeps every lead moving</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=700&q=80" alt="Meetly"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#F59E0B">MEETLY</span><h4>Meet from anywhere</h4><p>Secure, high-quality video for distributed teams</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80" alt="Hirely"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#06B6D4">HIRELY</span><h4>Hire top talent faster</h4><p>A funnel built for speed and precision</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=700&q=80" alt="Learnly"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#6366F1">LEARNLY</span><h4>Grow every skill</h4><p>Training and progress tracking in one portal</p></div></div>
-        <div class="pp-gallery-card"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80" alt="Supportly"/><div class="pp-gallery-overlay"></div><div class="pp-gallery-glass"><span class="pp-gallery-tag" style="background:#EC4899">SUPPORTLY</span><h4>Support that delights</h4><p>Smart ticketing for faster resolutions</p></div></div>
-      </div>
-      <div class="pp-gallery-progress"><div class="pp-gallery-progress-fill" id="ppGalleryFill"></div></div>
+    <div class="pp-teams-grid" id="ppTeamsGrid">
+      <!-- injected by JS -->
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════
-     SECTION 4 — WHY PRODUCTS WORK BETTER TOGETHER
+     SEE OPPTY IN ACTION (NEW)
+═══════════════════════════════════════ -->
+<section class="pp-action" id="ppAction">
+  <div class="pp-wrap">
+    <div class="pp-action-head pp-reveal pp-up">
+      <div class="pp-eyebrow">Live Dashboards</div>
+      <h2 class="pp-section-title">See Oppty <span class="pp-accent">In Action</span></h2>
+    </div>
+    <div class="pp-action-layout">
+      <!-- Left mini screens -->
+      <div class="pp-action-side">
+        <div class="pp-action-mini pp-reveal" id="ppMiniTaskly">
+          <div class="pp-action-mini-label" style="color:#3B82F6">Taskly</div>
+          <div class="pp-mini-stat"><span class="pp-mini-stat-val">24</span><span class="pp-mini-stat-delta">↑ 6 tasks done</span></div>
+          <div class="pp-mini-chart">
+            <div class="pp-mini-bar" style="--h:45%;background:linear-gradient(180deg,#3B82F6,#93c5fd)"></div>
+            <div class="pp-mini-bar" style="--h:70%;background:linear-gradient(180deg,#3B82F6,#93c5fd)"></div>
+            <div class="pp-mini-bar" style="--h:55%;background:linear-gradient(180deg,#3B82F6,#93c5fd)"></div>
+            <div class="pp-mini-bar" style="--h:90%;background:linear-gradient(180deg,#3B82F6,#93c5fd)"></div>
+            <div class="pp-mini-bar" style="--h:65%;background:linear-gradient(180deg,#3B82F6,#93c5fd)"></div>
+          </div>
+        </div>
+        <div class="pp-action-mini pp-reveal" id="ppMiniPeoplely">
+          <div class="pp-action-mini-label" style="color:#8B5CF6">Peoplely</div>
+          <div class="pp-mini-stat"><span class="pp-mini-stat-val">92%</span><span class="pp-mini-stat-delta">Attendance</span></div>
+          <div class="pp-mini-chart">
+            <div class="pp-mini-bar" style="--h:80%;background:linear-gradient(180deg,#8B5CF6,#c4b5fd)"></div>
+            <div class="pp-mini-bar" style="--h:92%;background:linear-gradient(180deg,#8B5CF6,#c4b5fd)"></div>
+            <div class="pp-mini-bar" style="--h:78%;background:linear-gradient(180deg,#8B5CF6,#c4b5fd)"></div>
+            <div class="pp-mini-bar" style="--h:95%;background:linear-gradient(180deg,#8B5CF6,#c4b5fd)"></div>
+            <div class="pp-mini-bar" style="--h:88%;background:linear-gradient(180deg,#8B5CF6,#c4b5fd)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center main dashboard -->
+      <div class="pp-action-center pp-reveal pp-up" id="ppActionCenter">
+        <div class="pp-mock-dots" style="margin-bottom:12px"><span></span><span></span><span></span></div>
+        <div class="pp-action-center-inner">
+          <div class="pp-dash-mock">
+            <div class="pp-dash-header">
+              <span class="pp-dash-title">Oppty Command Center</span>
+              <span class="pp-dash-badge">Live</span>
+            </div>
+            <div class="pp-dash-stat-row">
+              <div class="pp-dash-stat"><div class="pp-dash-stat-val">1,284</div><div class="pp-dash-stat-lbl">Tasks Active</div></div>
+              <div class="pp-dash-stat"><div class="pp-dash-stat-val">98%</div><div class="pp-dash-stat-lbl">Uptime</div></div>
+              <div class="pp-dash-stat"><div class="pp-dash-stat-val">8</div><div class="pp-dash-stat-lbl">Products Live</div></div>
+            </div>
+            <div class="pp-dash-chart">
+              <div class="pp-dash-bar" style="--h:40%"></div>
+              <div class="pp-dash-bar" style="--h:60%"></div>
+              <div class="pp-dash-bar" style="--h:45%"></div>
+              <div class="pp-dash-bar" style="--h:80%"></div>
+              <div class="pp-dash-bar" style="--h:65%"></div>
+              <div class="pp-dash-bar" style="--h:90%"></div>
+              <div class="pp-dash-bar" style="--h:72%"></div>
+              <div class="pp-dash-bar" style="--h:85%"></div>
+            </div>
+            <!-- second row of stats -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px">
+              <div style="background:#fff;border-radius:8px;padding:8px;text-align:center"><div style="font-size:11px;font-weight:800;color:#EF4444">21</div><div style="font-size:8px;color:var(--text-light);font-weight:600">Deals Won</div></div>
+              <div style="background:#fff;border-radius:8px;padding:8px;text-align:center"><div style="font-size:11px;font-weight:800;color:#10B981">47</div><div style="font-size:8px;color:var(--text-light);font-weight:600">Tickets</div></div>
+              <div style="background:#fff;border-radius:8px;padding:8px;text-align:center"><div style="font-size:11px;font-weight:800;color:#F59E0B">6</div><div style="font-size:8px;color:var(--text-light);font-weight:600">Meetings</div></div>
+              <div style="background:#fff;border-radius:8px;padding:8px;text-align:center"><div style="font-size:11px;font-weight:800;color:#6366F1">38</div><div style="font-size:8px;color:var(--text-light);font-weight:600">Hired</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right mini screens -->
+      <div class="pp-action-side">
+        <div class="pp-action-mini pp-right-mini pp-reveal" id="ppMiniCliently">
+          <div class="pp-action-mini-label" style="color:#EF4444">Cliently</div>
+          <div class="pp-mini-stat"><span class="pp-mini-stat-val">$2.4M</span><span class="pp-mini-stat-delta">↑ Pipeline</span></div>
+          <div class="pp-mini-chart">
+            <div class="pp-mini-bar" style="--h:50%;background:linear-gradient(180deg,#EF4444,#fca5a5)"></div>
+            <div class="pp-mini-bar" style="--h:65%;background:linear-gradient(180deg,#EF4444,#fca5a5)"></div>
+            <div class="pp-mini-bar" style="--h:48%;background:linear-gradient(180deg,#EF4444,#fca5a5)"></div>
+            <div class="pp-mini-bar" style="--h:82%;background:linear-gradient(180deg,#EF4444,#fca5a5)"></div>
+            <div class="pp-mini-bar" style="--h:71%;background:linear-gradient(180deg,#EF4444,#fca5a5)"></div>
+          </div>
+        </div>
+        <div class="pp-action-mini pp-right-mini pp-reveal" id="ppMiniSupportly">
+          <div class="pp-action-mini-label" style="color:#EC4899">Supportly</div>
+          <div class="pp-mini-stat"><span class="pp-mini-stat-val">99%</span><span class="pp-mini-stat-delta">SLA Met</span></div>
+          <div class="pp-mini-chart">
+            <div class="pp-mini-bar" style="--h:95%;background:linear-gradient(180deg,#EC4899,#f9a8d4)"></div>
+            <div class="pp-mini-bar" style="--h:88%;background:linear-gradient(180deg,#EC4899,#f9a8d4)"></div>
+            <div class="pp-mini-bar" style="--h:99%;background:linear-gradient(180deg,#EC4899,#f9a8d4)"></div>
+            <div class="pp-mini-bar" style="--h:92%;background:linear-gradient(180deg,#EC4899,#f9a8d4)"></div>
+            <div class="pp-mini-bar" style="--h:97%;background:linear-gradient(180deg,#EC4899,#f9a8d4)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     WHY PRODUCTS WORK BETTER TOGETHER
 ═══════════════════════════════════════ -->
 <section class="pp-network" id="ppNetwork">
   <div class="pp-wrap">
     <div class="pp-network-head pp-reveal pp-up">
       <div class="pp-eyebrow" style="justify-content:center">Connected Ecosystem</div>
-      <h2 class="pp-section-title">Individually Powerful.<br><span class="pp-accent">Together Unstoppable.</span></h2>
+      <h2 class="pp-section-title">Why Products Work <span class="pp-accent">Better Together</span></h2>
     </div>
-    <div class="pp-network-wrap pp-reveal pp-scale">
+    <div class="pp-network-wrap pp-reveal pp-up">
       <svg class="pp-network-svg" id="ppNetSvg" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
         <g id="ppNetLines"></g>
         <g id="ppNetNodes"></g>
@@ -806,24 +1036,24 @@ button{font-family:inherit}
       </svg>
     </div>
     <div class="pp-benefits-grid">
-      <div class="pp-benefit-chip pp-reveal pp-up"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></div><span>Shared Data</span></div>
-      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.05s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div><span>Connected Workflows</span></div>
-      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.1s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg></div><span>Centralized Insights</span></div>
-      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.15s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><span>Cross-Team Collaboration</span></div>
-      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.2s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><span>Unified Experience</span></div>
+      <div class="pp-benefit-chip pp-reveal pp-up"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></div><span>Unified Data</span></div>
+      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.05s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div><span>Shared Workflows</span></div>
+      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.1s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><span>Cross-Team Collaboration</span></div>
+      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.15s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div><span>Automation</span></div>
+      <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.2s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span>Scalability</span></div>
       <div class="pp-benefit-chip pp-reveal pp-up" style="transition-delay:.25s"><div class="pp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span>Enterprise Security</span></div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════
-     SECTION 5 — PRODUCT COMPARISON MATRIX
+     COMPARISON MATRIX
 ═══════════════════════════════════════ -->
 <section class="pp-matrix" id="ppMatrix">
   <div class="pp-wrap">
     <div class="pp-matrix-head pp-reveal pp-up">
-      <div class="pp-eyebrow" style="justify-content:center">The Oppty Advantage</div>
-      <h2 class="pp-section-title">Why Choose <span class="pp-blue">Oppty?</span></h2>
+      <div class="pp-eyebrow" style="justify-content:center">Compare The Difference</div>
+      <h2 class="pp-section-title">Standalone Tools <span class="pp-blue">vs</span> <span class="pp-accent">Oppty Ecosystem</span></h2>
     </div>
     <div class="pp-matrix-table pp-reveal pp-up" id="ppMatrixTable">
       <div class="pp-matrix-headrow">
@@ -832,21 +1062,19 @@ button{font-family:inherit}
         <div class="pp-mx-oppty-head">Oppty Ecosystem</div>
         <div class="pp-matrix-vs">VS</div>
       </div>
-      <!-- rows injected partly by markup, identical structure -->
-      <div class="pp-matrix-row"><div class="pp-mx-label">Cost Efficiency</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Multiple bills</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>One simple plan</div></div>
       <div class="pp-matrix-row"><div class="pp-mx-label">Integration</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Manual syncing</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>Native integration</div></div>
+      <div class="pp-matrix-row"><div class="pp-mx-label">Cost Efficiency</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Multiple bills</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>One simple plan</div></div>
       <div class="pp-matrix-row"><div class="pp-mx-label">User Experience</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Inconsistent UIs</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>One design language</div></div>
       <div class="pp-matrix-row"><div class="pp-mx-label">Automation</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Limited triggers</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>Cross-product automation</div></div>
-      <div class="pp-matrix-row"><div class="pp-mx-label">Scalability</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Re-platforming needed</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>Grows with you</div></div>
+      <div class="pp-matrix-row"><div class="pp-mx-label">Collaboration</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Siloed teams</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>Unified team workspace</div></div>
       <div class="pp-matrix-row"><div class="pp-mx-label">Security</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Varies by vendor</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>Enterprise-grade, suite-wide</div></div>
       <div class="pp-matrix-row"><div class="pp-mx-label">Support</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Multiple help desks</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>One point of contact</div></div>
-      <div class="pp-matrix-row"><div class="pp-mx-label">Visual Design</div><div class="pp-mx-cell pp-mx-standalone"><span class="pp-mx-x">✕</span>Mismatched interfaces</div><div class="pp-mx-cell pp-mx-oppty-cell"><svg class="pp-mx-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>Consistent glass UI</div></div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════
-     SECTION 6 — FUTURE OF BUSINESS SOFTWARE
+     FUTURE / TIMELINE
 ═══════════════════════════════════════ -->
 <section class="pp-future" id="ppFuture">
   <div class="pp-future-blob1"></div>
@@ -878,22 +1106,26 @@ button{font-family:inherit}
 </section>
 
 <!-- ═══════════════════════════════════════
-     FINAL CTA
+     CTA
 ═══════════════════════════════════════ -->
 <section class="pp-cta" id="ppCtaSection">
   <div class="pp-cta-glow1"></div>
   <div class="pp-cta-glow2"></div>
+  <div class="pp-cta-mesh"></div>
   <div class="pp-wrap">
     <div class="pp-cta-inner pp-reveal pp-up">
-      <div class="pp-eyebrow" style="justify-content:center">Ready When You Are</div>
-      <h2 class="pp-cta-headline">Ready To Explore The <span class="pp-cha">Oppty Ecosystem?</span></h2>
+      <div class="pp-eyebrow" style="justify-content:center">Ready To Get Started</div>
+      <h2 class="pp-cta-headline">Ready To Experience The <span class="pp-cha">Oppty Ecosystem?</span></h2>
       <p class="pp-cta-sub">Eight products. One connected platform. See how Oppty can simplify the way your business works.</p>
       <div class="pp-cta-btns">
-        <button class="pp-cta-mag-btn pp-primary" onclick="window.location.href='mailto:info@oppty.in'">
+        <button class="pp-cta-mag-btn pp-primary" onclick="window.location.href='book.html'">
           Book Consultation
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <a href="https://oppty.in" target="_blank" rel="noopener" class="pp-cta-mag-btn pp-secondary">Explore Platform</a>
+        <button class="pp-cta-mag-btn pp-secondary" onclick="window.location.href='mailto:info@oppty.in'">
+          Request Product Demo
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -906,7 +1138,7 @@ button{font-family:inherit}
   <div class="pp-wrap">
     <div class="pp-footer-grid">
       <div>
-        <div style="margin-bottom:20px;">
+        <div style="margin-bottom:18px;">
           <a href="index.html" style="display:inline-flex;text-decoration:none;">
             <div style="display:flex;align-items:center;height:32px">
               <svg width="105" height="42" viewBox="0 0 105 42" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -942,10 +1174,10 @@ button{font-family:inherit}
         <h4 class="pp-f-col-title">Company</h4>
         <ul class="pp-f-links">
           <li><a href="about.html">About</a></li>
-          <li><a href="#">Products</a></li>
+          <li><a href="products.html">Products</a></li>
           <li><a href="#">Solutions</a></li>
           <li><a href="#">Careers</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="connect.html">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -973,7 +1205,7 @@ button{font-family:inherit}
             <a href="mailto:info@oppty.in">info@oppty.in</a>
           </li>
         </ul>
-        <div style="margin-top:28px;padding:20px;border-radius:14px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.18)">
+        <div style="margin-top:24px;padding:18px;border-radius:12px;background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.18)">
           <p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Ready to start?</p>
           <a href="https://oppty.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent-primary)">
             Explore the Suite
@@ -1002,20 +1234,64 @@ const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 /* ─── PRODUCT DATA ─── */
 const PP_PRODUCTS = [
-  { name:'Taskly',    tag:'Task Management', color:'#3B82F6', icon:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m9 12 2 2 4-4"/>' },
-  { name:'Chatly',    tag:'Team Chat',       color:'#10B981', icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
-  { name:'Peoplely',  tag:'HRMS',            color:'#8B5CF6', icon:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
-  { name:'Cliently',  tag:'CRM',             color:'#EF4444', icon:'<path d="M3 3h18v2L14 12v7l-4 3v-10L3 5z"/>' },
-  { name:'Meetly',    tag:'Video Meetings',  color:'#F59E0B', icon:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="3"/>' },
-  { name:'Hirely',    tag:'Recruitment ATS', color:'#06B6D4', icon:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/><path d="m9 14 2 2 4-4"/>' },
-  { name:'Learnly',   tag:'LMS',             color:'#6366F1', icon:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
-  { name:'Supportly', tag:'Helpdesk',        color:'#EC4899', icon:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>' }
+  { name:'Taskly',    tag:'Task Management', color:'#3B82F6', icon:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m9 12 2 2 4-4"/>',
+    desc:'Plan, assign and track projects from a single workspace.',
+    benefits:['Kanban & timeline views','Automated reminders'] },
+  { name:'Chatly',    tag:'Team Chat',       color:'#10B981', icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    desc:'Secure real-time messaging and channels for your team.',
+    benefits:['Organized channels','End-to-end encryption'] },
+  { name:'Peoplely',  tag:'HRMS',            color:'#8B5CF6', icon:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    desc:'Manage employees, attendance, payroll and workforce ops.',
+    benefits:['Automated payroll','Real-time attendance'] },
+  { name:'Cliently',  tag:'CRM',             color:'#EF4444', icon:'<path d="M3 3h18v2L14 12v7l-4 3v-10L3 5z"/>',
+    desc:'Track leads, deals and customer relationships at scale.',
+    benefits:['Visual pipeline','AI lead scoring'] },
+  { name:'Meetly',    tag:'Video Meetings',  color:'#F59E0B', icon:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="3"/>',
+    desc:'HD video meetings with screen sharing and live captions.',
+    benefits:['250 participants','Recording & notes'] },
+  { name:'Hirely',    tag:'Recruitment ATS', color:'#06B6D4', icon:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/><path d="m9 14 2 2 4-4"/>',
+    desc:'Streamline hiring with smart screening and pipeline tools.',
+    benefits:['Auto-screening','Interview scheduling'] },
+  { name:'Learnly',   tag:'LMS',             color:'#6366F1', icon:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    desc:'Deliver training, track progress and grow employee skills.',
+    benefits:['Course certifications','Progress analytics'] },
+  { name:'Supportly', tag:'Helpdesk',        color:'#EC4899', icon:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    desc:'Manage support tickets, SLAs and customer satisfaction.',
+    benefits:['Smart ticket routing','SLA enforcement'] }
+];
+
+/* ─── TEAM DATA ─── */
+const PP_TEAMS = [
+  { name:'Operations', color:'#3B82F6', glow:'rgba(59,130,246,0.08)', icon:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    challenge:'Scattered workflows slow down delivery and create bottlenecks across departments.',
+    solutions:['Centralize all tasks and workflows','Automate cross-team handoffs'],
+    products:['Taskly','Chatly','Meetly'], result:'40% faster project delivery' },
+  { name:'HR', color:'#8B5CF6', glow:'rgba(139,92,246,0.08)', icon:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
+    challenge:'Manual payroll, attendance tracking and hiring processes drain HR bandwidth.',
+    solutions:['Automate payroll and attendance','Streamline recruitment pipeline'],
+    products:['Peoplely','Hirely','Learnly'], result:'72% reduction in HR admin time' },
+  { name:'Sales', color:'#EF4444', glow:'rgba(239,68,68,0.08)', icon:'<path d="M3 3h18v2L14 12v7l-4 3v-10L3 5z"/>',
+    challenge:'Leads falling through the cracks and no clear view of the full sales pipeline.',
+    solutions:['Visual deal pipeline tracking','Automated lead follow-ups'],
+    products:['Cliently','Chatly','Meetly'], result:'2.8× improvement in win rate' },
+  { name:'Support', color:'#EC4899', glow:'rgba(236,72,153,0.08)', icon:'<path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3z"/><path d="M3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>',
+    challenge:'High ticket volumes and slow resolution times damaging customer satisfaction.',
+    solutions:['Smart ticket routing and SLA tracking','Customer satisfaction monitoring'],
+    products:['Supportly','Chatly'], result:'99% SLA compliance achieved' },
+  { name:'Learning', color:'#6366F1', glow:'rgba(99,102,241,0.08)', icon:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>',
+    challenge:'Inconsistent training delivery and no way to track employee skill development.',
+    solutions:['Structured learning paths','Automated certification tracking'],
+    products:['Learnly','Peoplely'], result:'76% average course completion' },
+  { name:'Leadership', color:'#FF6B00', glow:'rgba(255,107,0,0.08)', icon:'<circle cx="12" cy="8" r="4"/><path d="M2 20v-1a6 6 0 016-6h8a6 6 0 016 6v1"/>',
+    challenge:'No single view of business performance across teams and products.',
+    solutions:['Unified cross-product dashboard','Real-time business intelligence'],
+    products:['All 8 Products'], result:'Full business visibility in one view' }
 ];
 
 /* ─── REVEAL OBSERVER ─── */
 const ppRevObs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('pp-in'); ppRevObs.unobserve(e.target); } });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.pp-reveal').forEach(el => ppRevObs.observe(el));
 
 /* ─── NAVBAR SCROLL ─── */
@@ -1040,280 +1316,248 @@ document.querySelectorAll('.pp-reveal').forEach(el => ppRevObs.observe(el));
   const canvas = document.getElementById('ppParticleCanvas');
   if (!canvas || prefersReduced) return;
   const ctx = canvas.getContext('2d');
-  let W, H, particles = [];
+  let W, H;
+  const particles = [];
   function resize(){ W = canvas.width = canvas.parentElement.offsetWidth; H = canvas.height = canvas.parentElement.offsetHeight; }
   resize();
   window.addEventListener('resize', resize, { passive:true });
   const COLORS = ['rgba(255,107,0,','rgba(26,59,192,','rgba(255,255,255,'];
   function mk(){
-    const color = COLORS[Math.floor(Math.random()*COLORS.length)];
-    return { x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.4, vx:(Math.random()-0.5)*0.35, vy:(Math.random()-0.5)*0.35, alpha:Math.random()*0.5+0.1, color };
+    return { x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+0.4, vx:(Math.random()-0.5)*0.35, vy:(Math.random()-0.5)*0.35, alpha:Math.random()*0.5+0.1, color:COLORS[Math.floor(Math.random()*COLORS.length)] };
   }
   for (let i=0;i<90;i++) particles.push(mk());
-  function lines(){
-    const maxDist = 120;
-    for (let i=0;i<particles.length;i++){
-      for (let j=i+1;j<particles.length;j++){
-        const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
-        const d = Math.sqrt(dx*dx+dy*dy);
-        if (d < maxDist){
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(255,255,255,${(1-d/maxDist)*0.05})`;
-          ctx.lineWidth = 0.6;
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-  }
   function tick(){
     ctx.clearRect(0,0,W,H);
-    lines();
+    for (let i=0;i<particles.length;i++){
+      for (let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if (d<120){ ctx.beginPath(); ctx.strokeStyle=`rgba(255,255,255,${(1-d/120)*0.05})`; ctx.lineWidth=0.6; ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.stroke(); }
+      }
+    }
     particles.forEach(p=>{
-      p.x += p.vx; p.y += p.vy;
-      if (p.x<0||p.x>W) p.vx*=-1;
-      if (p.y<0||p.y>H) p.vy*=-1;
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle = p.color + p.alpha + ')';
-      ctx.fill();
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.color+p.alpha+')'; ctx.fill();
     });
     requestAnimationFrame(tick);
   }
   tick();
 })();
 
-/* ─── INTERACTIVE PRODUCT STACK ─── */
+/* ─── PRODUCT STACK ─── */
 (function(){
   const scene = document.getElementById('ppStackScene');
   const stack = document.getElementById('ppStack');
-  if (!scene || !stack) return;
-
-  PP_PRODUCTS.forEach((p, i) => {
+  if (!scene||!stack) return;
+  PP_PRODUCTS.forEach((p,i)=>{
     const layer = document.createElement('div');
-    layer.className = 'pp-stack-layer pp-z' + i;
-    layer.style.setProperty('--i', i);
-    layer.style.setProperty('--c', p.color);
-    layer.innerHTML = `
-      <div class="pp-layer-glass">
-        <div class="pp-layer-icon" style="background:${p.color}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg></div>
-        <div class="pp-layer-text"><span class="pp-layer-name">${p.name}</span><span class="pp-layer-tag">${p.tag}</span></div>
-      </div>`;
+    layer.className='pp-stack-layer pp-z'+i;
+    layer.style.setProperty('--i',i);
+    layer.innerHTML=`<div class="pp-layer-glass"><div class="pp-layer-icon" style="background:${p.color}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg></div><div class="pp-layer-text"><span class="pp-layer-name">${p.name}</span><span class="pp-layer-tag">${p.tag}</span></div></div>`;
     stack.appendChild(layer);
   });
-
   const layers = stack.querySelectorAll('.pp-stack-layer');
-  layers.forEach(layer => {
-    layer.addEventListener('mouseenter', () => {
-      layers.forEach(l => l.classList.toggle('pp-dim', l !== layer));
-    });
-    layer.addEventListener('mouseleave', () => {
-      layers.forEach(l => l.classList.remove('pp-dim'));
-    });
+  layers.forEach(layer=>{
+    layer.addEventListener('mouseenter',()=>layers.forEach(l=>l.classList.toggle('pp-dim',l!==layer)));
+    layer.addEventListener('mouseleave',()=>layers.forEach(l=>l.classList.remove('pp-dim')));
   });
-
   if (!prefersReduced){
-    scene.addEventListener('mousemove', (e) => {
-      const r = scene.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      stack.style.transform = `rotateY(${px*16}deg) rotateX(${-py*12}deg)`;
+    scene.addEventListener('mousemove',e=>{
+      const r=scene.getBoundingClientRect();
+      stack.style.transform=`rotateY(${((e.clientX-r.left)/r.width-0.5)*16}deg) rotateX(${-((e.clientY-r.top)/r.height-0.5)*12}deg)`;
     });
-    scene.addEventListener('mouseleave', () => { stack.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+    scene.addEventListener('mouseleave',()=>{stack.style.transform='';});
   }
 })();
 
-/* ─── SHOWCASE MOCK ANIMATIONS + QUEUE COUNTER ─── */
+/* ─── ECOSYSTEM CARDS ─── */
+(function(){
+  const grid = document.getElementById('ppEcoGrid');
+  if (!grid) return;
+  PP_PRODUCTS.forEach((p,i)=>{
+    const card = document.createElement('div');
+    card.className='pp-eco-card';
+    card.style.transitionDelay=(i*0.07)+'s';
+    card.innerHTML=`
+      <div class="pp-eco-icon" style="background:${p.color}20"><svg viewBox="0 0 24 24" fill="none" stroke="${p.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">${p.icon}</svg></div>
+      <div class="pp-eco-product-name">${p.name}</div>
+      <div class="pp-eco-desc">${p.desc}</div>
+      <div class="pp-eco-benefits">
+        ${p.benefits.map(b=>`<div class="pp-eco-benefit" style="--bc:${p.color}"><span style="width:5px;height:5px;border-radius:50%;background:${p.color};flex-shrink:0;display:block"></span>${b}</div>`).join('')}
+      </div>
+      <button class="pp-eco-view-btn" style="color:${p.color}" onclick="document.getElementById('ppShowcase').scrollIntoView({behavior:'smooth'})">
+        View Product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>`;
+
+    /* spotlight mouse follow */
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+
+    grid.appendChild(card);
+  });
+
+  /* stagger reveal */
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      grid.querySelectorAll('.pp-eco-card').forEach((c,i)=>{
+        setTimeout(()=>c.classList.add('pp-in'),i*70);
+      });
+      obs.unobserve(e.target);
+    });
+  },{threshold:0.1});
+  obs.observe(grid);
+})();
+
+/* ─── TEAM CARDS ─── */
+(function(){
+  const grid = document.getElementById('ppTeamsGrid');
+  if (!grid) return;
+  PP_TEAMS.forEach(t=>{
+    const card = document.createElement('div');
+    card.className='pp-team-card pp-reveal pp-up';
+    card.style.setProperty('--tc',t.color);
+    card.style.setProperty('--tc-glow',t.glow);
+    card.innerHTML=`
+      <div class="pp-team-icon" style="background:${t.color}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg></div>
+      <div class="pp-team-name">${t.name}</div>
+      <div class="pp-team-challenge">${t.challenge}</div>
+      <div class="pp-team-solutions">
+        ${t.solutions.map(s=>`<div class="pp-team-solution"><svg viewBox="0 0 24 24" fill="none" stroke="${t.color}" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 7"/></svg>${s}</div>`).join('')}
+      </div>
+      <div class="pp-team-products">
+        ${t.products.map(p=>`<span class="pp-team-product-tag">${p}</span>`).join('')}
+      </div>
+      <div class="pp-team-result">→ ${t.result}</div>`;
+    grid.appendChild(card);
+  });
+
+  /* re-observe new elements */
+  grid.querySelectorAll('.pp-reveal').forEach(el=>ppRevObs.observe(el));
+})();
+
+/* ─── ACTION SECTION REVEALS ─── */
+(function(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('pp-in');obs.unobserve(e.target);} });
+  },{threshold:0.15});
+  ['ppActionCenter','ppMiniTaskly','ppMiniPeoplely','ppMiniCliently','ppMiniSupportly'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) obs.observe(el);
+  });
+})();
+
+/* ─── SHOWCASE MOCK ANIMATIONS ─── */
 (function(){
   const mocks = document.querySelectorAll('.pp-mock-frame');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
       if (!e.isIntersecting) return;
       e.target.classList.add('pp-anim');
-      if (e.target.dataset.mock === 'supportly'){
-        const el = document.getElementById('ppQueueNum');
-        if (el){
-          const target = 47, dur = 1400, start = performance.now();
-          function step(now){
-            const pct = Math.min((now-start)/dur, 1);
-            el.textContent = Math.round(pct * target);
-            if (pct < 1) requestAnimationFrame(step);
-          }
+      if (e.target.dataset.mock==='supportly'){
+        const el=document.getElementById('ppQueueNum');
+        if(el){
+          const target=47,dur=1400,start=performance.now();
+          function step(now){const pct=Math.min((now-start)/dur,1);el.textContent=Math.round(pct*target);if(pct<1)requestAnimationFrame(step);}
           requestAnimationFrame(step);
         }
       }
       obs.unobserve(e.target);
     });
-  }, { threshold: 0.35 });
-  mocks.forEach(m => obs.observe(m));
-})();
-
-/* ─── HORIZONTAL SCROLL GALLERY (vertical-scroll driven) ─── */
-(function(){
-  const pin = document.getElementById('ppGalleryPin');
-  const track = document.getElementById('ppGalleryTrack');
-  const fill = document.getElementById('ppGalleryFill');
-  if (!pin || !track) return;
-
-  function extraScroll(){
-    const trackWidth = track.scrollWidth;
-    const viewport = window.innerWidth;
-    return Math.max(trackWidth - viewport + 120, 0);
-  }
-  function setHeight(){
-    pin.style.height = (window.innerHeight + extraScroll()) + 'px';
-  }
-  setHeight();
-  window.addEventListener('resize', setHeight, { passive:true });
-
-  function onScroll(){
-    const rect = pin.getBoundingClientRect();
-    const dist = extraScroll();
-    if (dist <= 0) return;
-    let progress = (-rect.top) / dist;
-    progress = Math.min(Math.max(progress, 0), 1);
-    track.style.transform = `translateX(${-progress * dist}px)`;
-    if (fill) fill.style.width = (progress*100) + '%';
-
-    if (!prefersReduced){
-      const cards = track.querySelectorAll('.pp-gallery-card');
-      const vw = window.innerWidth;
-      cards.forEach(card => {
-        const cr = card.getBoundingClientRect();
-        const center = cr.left + cr.width/2;
-        const dCenter = Math.abs(center - vw/2);
-        const maxD = vw/2 + cr.width/2;
-        const closeness = 1 - Math.min(dCenter/maxD, 1);
-        card.style.transform = `scale(${0.9 + closeness*0.12})`;
-        card.style.opacity = (0.55 + closeness*0.45).toFixed(2);
-        const img = card.querySelector('img');
-        if (img) img.style.transform = `scale(${1.08 + closeness*0.08}) translateX(${(center-vw/2)*-0.025}px)`;
-      });
-    }
-  }
-  window.addEventListener('scroll', onScroll, { passive:true });
-  onScroll();
+  },{threshold:0.3});
+  mocks.forEach(m=>obs.observe(m));
 })();
 
 /* ─── ECOSYSTEM NETWORK DIAGRAM ─── */
 (function(){
-  const linesG = document.getElementById('ppNetLines');
-  const nodesG = document.getElementById('ppNetNodes');
-  const partsG = document.getElementById('ppParticles');
+  const linesG=document.getElementById('ppNetLines');
+  const nodesG=document.getElementById('ppNetNodes');
+  const partsG=document.getElementById('ppParticles');
   if (!linesG) return;
-
-  const CX = 280, CY = 280, R = 195;
-  const count = PP_PRODUCTS.length;
-
-  PP_PRODUCTS.forEach((p, i) => {
-    const angle = (360 / count) * i - 90;
-    const rad = angle * Math.PI / 180;
-    const nx = CX + R * Math.cos(rad);
-    const ny = CY + R * Math.sin(rad);
-
-    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1', CX); line.setAttribute('y1', CY);
-    line.setAttribute('x2', nx); line.setAttribute('y2', ny);
-    line.setAttribute('class', i % 2 === 0 ? 'pp-net-line' : 'pp-net-line-active');
+  const CX=280,CY=280,R=195,count=PP_PRODUCTS.length;
+  PP_PRODUCTS.forEach((p,i)=>{
+    const angle=(360/count)*i-90;
+    const rad=angle*Math.PI/180;
+    const nx=CX+R*Math.cos(rad),ny=CY+R*Math.sin(rad);
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',CX);line.setAttribute('y1',CY);line.setAttribute('x2',nx);line.setAttribute('y2',ny);
+    line.setAttribute('class',i%2===0?'pp-net-line':'pp-net-line-active');
     linesG.appendChild(line);
-
-    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
     g.setAttribute('class','pp-node-group');
-
-    const bg = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    bg.setAttribute('cx', nx); bg.setAttribute('cy', ny); bg.setAttribute('r','30');
-    bg.setAttribute('class','pp-node-bg'); bg.setAttribute('stroke', p.color);
+    const bg=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    bg.setAttribute('cx',nx);bg.setAttribute('cy',ny);bg.setAttribute('r','30');
+    bg.setAttribute('class','pp-node-bg');bg.setAttribute('stroke',p.color);
     g.appendChild(bg);
-
-    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    dot.setAttribute('cx', nx); dot.setAttribute('cy', ny-9); dot.setAttribute('r','8');
-    dot.setAttribute('fill', p.color + '22');
-    g.appendChild(dot);
-
-    const dotC = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    dotC.setAttribute('cx', nx); dotC.setAttribute('cy', ny-9); dotC.setAttribute('r','4.5');
-    dotC.setAttribute('fill', p.color);
-    g.appendChild(dotC);
-
-    const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
-    lbl.setAttribute('x', nx); lbl.setAttribute('y', ny+12);
-    lbl.setAttribute('class','pp-node-label');
-    lbl.textContent = p.name;
-    g.appendChild(lbl);
-
-    nodesG.appendChild(g);
-
-    if (!prefersReduced){
-      const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
-      circle.setAttribute('r','3'); circle.setAttribute('fill', p.color); circle.setAttribute('opacity','0');
-      const anim = document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
-      anim.setAttribute('path', `M${CX},${CY} L${nx},${ny}`);
-      anim.setAttribute('dur', (2 + i*0.3) + 's');
-      anim.setAttribute('repeatCount','indefinite');
-      anim.setAttribute('begin', (i*0.35) + 's');
-      const animOp = document.createElementNS('http://www.w3.org/2000/svg','animate');
-      animOp.setAttribute('attributeName','opacity');
-      animOp.setAttribute('values','0;0.9;0.9;0');
-      animOp.setAttribute('dur', (2 + i*0.3) + 's');
-      animOp.setAttribute('repeatCount','indefinite');
-      animOp.setAttribute('begin', (i*0.35) + 's');
-      circle.appendChild(anim); circle.appendChild(animOp);
-      partsG.appendChild(circle);
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx',nx);dot.setAttribute('cy',ny-9);dot.setAttribute('r','8');
+    dot.setAttribute('fill',p.color+'22');g.appendChild(dot);
+    const dotC=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dotC.setAttribute('cx',nx);dotC.setAttribute('cy',ny-9);dotC.setAttribute('r','4.5');
+    dotC.setAttribute('fill',p.color);g.appendChild(dotC);
+    const lbl=document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('x',nx);lbl.setAttribute('y',ny+12);lbl.setAttribute('class','pp-node-label');lbl.textContent=p.name;
+    g.appendChild(lbl);nodesG.appendChild(g);
+    if(!prefersReduced){
+      const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('r','3');circle.setAttribute('fill',p.color);circle.setAttribute('opacity','0');
+      const anim=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      anim.setAttribute('path',`M${CX},${CY} L${nx},${ny}`);
+      anim.setAttribute('dur',(2+i*0.3)+'s');anim.setAttribute('repeatCount','indefinite');anim.setAttribute('begin',(i*0.35)+'s');
+      const animOp=document.createElementNS('http://www.w3.org/2000/svg','animate');
+      animOp.setAttribute('attributeName','opacity');animOp.setAttribute('values','0;0.9;0.9;0');
+      animOp.setAttribute('dur',(2+i*0.3)+'s');animOp.setAttribute('repeatCount','indefinite');animOp.setAttribute('begin',(i*0.35)+'s');
+      circle.appendChild(anim);circle.appendChild(animOp);partsG.appendChild(circle);
     }
-  });
-
-  nodesG.querySelectorAll('.pp-node-group').forEach(g => {
-    g.addEventListener('mouseenter', () => g.querySelector('.pp-node-bg').setAttribute('stroke-width','2.5'));
-    g.addEventListener('mouseleave', () => g.querySelector('.pp-node-bg').setAttribute('stroke-width','1.5'));
   });
 })();
 
-/* ─── COMPARISON MATRIX: row reveal + checkmark draw ─── */
+/* ─── MATRIX ROW REVEAL ─── */
 (function(){
-  const table = document.getElementById('ppMatrixTable');
-  if (!table) return;
-  const rows = table.querySelectorAll('.pp-matrix-row');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      rows.forEach((row, i) => setTimeout(() => row.classList.add('pp-in'), i*90));
+  const table=document.getElementById('ppMatrixTable');
+  if(!table) return;
+  const rows=table.querySelectorAll('.pp-matrix-row');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      rows.forEach((row,i)=>setTimeout(()=>row.classList.add('pp-in'),i*80));
       obs.unobserve(e.target);
     });
-  }, { threshold: 0.15 });
+  },{threshold:0.15});
   obs.observe(table);
 })();
 
-/* ─── FUTURE TIMELINE REVEAL ─── */
+/* ─── TIMELINE REVEAL ─── */
 (function(){
-  const tl = document.getElementById('ppTimeline');
-  if (!tl) return;
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting){ tl.classList.add('pp-in'); obs.unobserve(e.target); } });
-  }, { threshold: 0.25 });
+  const tl=document.getElementById('ppTimeline');
+  if(!tl) return;
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){tl.classList.add('pp-in');obs.unobserve(e.target);}});
+  },{threshold:0.25});
   obs.observe(tl);
 })();
 
-/* ─── CTA: MAGNETIC BUTTON EFFECT ─── */
+/* ─── MAGNETIC CTA BUTTONS ─── */
 (function(){
-  document.querySelectorAll('.pp-cta-mag-btn').forEach(btn => {
-    btn.addEventListener('mousemove', e => {
-      if (prefersReduced) return;
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - r.left - r.width/2) * 0.12;
-      const dy = (e.clientY - r.top - r.height/2) * 0.12;
-      btn.style.transform = `translate(${dx}px,${dy}px) translateY(-3px)`;
+  document.querySelectorAll('.pp-cta-mag-btn').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{
+      if(prefersReduced) return;
+      const r=btn.getBoundingClientRect();
+      btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.12}px,${(e.clientY-r.top-r.height/2)*0.12}px) translateY(-3px)`;
     });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
   });
 })();
 
-/* ─── REDUCED MOTION OVERRIDE ─── */
-if (prefersReduced){
-  document.querySelectorAll('*').forEach(el => {
-    el.style.animationDuration = '0.01ms';
-    el.style.transitionDuration = '0.01ms';
-    el.style.animationIterationCount = '1';
+/* ─── REDUCED MOTION ─── */
+if(prefersReduced){
+  document.querySelectorAll('*').forEach(el=>{
+    el.style.animationDuration='0.01ms';
+    el.style.transitionDuration='0.01ms';
+    el.style.animationIterationCount='1';
   });
 }
 </script>
